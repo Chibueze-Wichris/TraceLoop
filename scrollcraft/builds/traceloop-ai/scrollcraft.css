@@ -1,0 +1,173 @@
+/* scrollcraft.css — tokens and mechanism. Theme by overriding the six colour
+   and two font tokens in the page. Do not restyle the [data-sc-*] selectors;
+   they are the mechanism. */
+
+:root {
+  /* six roles, one accent */
+  --sc-canvas: #0A0807;
+  --sc-surface: #14110E;
+  --sc-ink: #F2EDE2;
+  --sc-ink-soft: #9A9184;
+  --sc-accent: #E8A33D;
+  --sc-accent-ink: #14110E;
+
+  /* two faces */
+  --sc-font-display: "Archivo", system-ui, sans-serif;
+  --sc-font-text: "Geist", system-ui, sans-serif;
+
+  /* 4px-base spacing scale */
+  --sc-1: 4px;  --sc-2: 8px;  --sc-3: 12px; --sc-4: 16px;
+  --sc-5: 24px; --sc-6: 32px; --sc-7: 48px; --sc-8: 64px;
+  --sc-9: 80px; --sc-10: 104px; --sc-11: 128px;
+  --sc-gutter: clamp(1rem, 4vw, 4rem);
+  --sc-section: clamp(4rem, 9vw, 8rem);
+  --sc-measure: 62ch;
+
+  /* type ramp */
+  --sc-t-2xl: 1.6rem;
+  --sc-t-xl: 2.25rem;
+  --sc-t-lg: 3rem;
+  --sc-t-4xl: 3.4rem;
+  --sc-t-5xl: 4.5rem;
+  --sc-t-6xl: 6rem;
+  --sc-track-tight: -0.02em;
+  --sc-track-normal: 0;
+
+  /* motion */
+  --sc-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* depth */
+  --sc-edge: rgba(255, 255, 255, 0.06);
+  --sc-shadow-color: rgba(0, 0, 0, 0.55);
+  --sc-e1: 0 1px 2px var(--sc-shadow-color);
+  --sc-e2: 0 2px 6px var(--sc-shadow-color), 0 12px 28px -18px var(--sc-shadow-color);
+  --sc-e3: 0 4px 12px var(--sc-shadow-color), 0 24px 56px -32px var(--sc-shadow-color);
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--sc-canvas);
+  color: var(--sc-ink);
+  font-family: var(--sc-font-text);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* grain: a flat dark ground bands on real displays */
+.sc-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* global scroll progress, published by the engine */
+[data-sc-progress] {
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 0;
+  height: 2px;
+  background: var(--sc-accent);
+  z-index: 60;
+}
+
+/* the pinned stage: sticks for the act's span, slides in and out a viewport */
+.sc-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+}
+
+.sc-copy { position: relative; z-index: 2; }
+
+/* type */
+.sc-display {
+  font-family: var(--sc-font-display);
+  font-weight: 700;
+  letter-spacing: var(--sc-track-tight);
+  line-height: 1.02;
+  margin: 0;
+  text-wrap: balance;
+}
+.sc-display--xl { font-size: var(--sc-t-5xl); }
+.sc-display--lg { font-size: var(--sc-t-lg); }
+.sc-display--md { font-size: var(--sc-t-xl); }
+.sc-display--sm { font-size: var(--sc-t-2xl); }
+
+.sc-body {
+  margin: 0;
+  max-width: var(--sc-measure);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.sc-lede {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  max-width: var(--sc-measure);
+  margin: 0;
+}
+
+/* layout helpers */
+.sc-wrap {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding-inline: var(--sc-gutter);
+}
+.sc-stack > * + * { margin-top: var(--sc-5); }
+
+/* entrance: opacity + a 14px rise, children staggered via --i */
+.sc-in {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 620ms var(--sc-ease-out),
+    transform 620ms var(--sc-ease-out);
+  transition-delay: calc(var(--i, 0) * 1ms);
+}
+.sc-in.is-in { opacity: 1; transform: none; }
+
+/* scrims: density where the copy sits, never a full-frame overlay */
+.sc-scrim { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.sc-scrim--lead {
+  background: linear-gradient(180deg, rgba(10, 8, 7, 0.82) 0%, rgba(10, 8, 7, 0.45) 45%, rgba(10, 8, 7, 0) 100%);
+}
+.sc-scrim--trail {
+  background: linear-gradient(0deg, rgba(10, 8, 7, 0.85) 0%, rgba(10, 8, 7, 0.35) 50%, rgba(10, 8, 7, 0) 100%);
+}
+.sc-scrim--band {
+  background: linear-gradient(180deg, rgba(10, 8, 7, 0) 0%, rgba(10, 8, 7, 0) 55%, rgba(10, 8, 7, 0.8) 100%);
+}
+
+/* browser surfaces */
+::selection { background: var(--sc-accent); color: var(--sc-accent-ink); }
+* { caret-color: var(--sc-accent); }
+:focus-visible {
+  outline: 2px solid var(--sc-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: var(--sc-canvas); }
+::-webkit-scrollbar-thumb { background: #2a241d; border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3228; }
+
+.tabular { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-in { opacity: 1; transform: none; transition: none; }
+}

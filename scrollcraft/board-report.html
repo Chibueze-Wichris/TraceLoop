@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceLoop AI · Board Meeting</title>
+<style>
+  :root {
+    --paper: #f6f3ee;
+    --ink: #17140f;
+    --ink-soft: #5c564c;
+    --line: #ddd6cb;
+    --accent: #b8860b;
+    --panel: #15120d;
+    --panel-ink: #f2ece0;
+    --panel-soft: #a89f8e;
+    --card: #fffdf9;
+    --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 Georgia, "Iowan Old Style", serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+  .eyebrow {
+    font: 600 12px/1 var(--mono);
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0 0 1.5rem;
+    font-weight: 700;
+  }
+  .question {
+    border-left: 3px solid var(--accent);
+    padding: .2rem 0 .2rem 1.2rem;
+    color: var(--ink-soft);
+    font-style: italic;
+    margin-bottom: 3rem;
+    max-width: 60ch;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 1px 2px rgba(23,20,15,.04), 0 12px 28px -20px rgba(23,20,15,.35);
+  }
+  .card-head { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+  .monogram {
+    flex: none;
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    display: grid; place-items: center;
+    color: #fff;
+    font: 700 15px/1 var(--mono);
+    letter-spacing: .02em;
+  }
+  .m-mp { background: #2f5d8a; }
+  .m-twt { background: #8a3b2f; }
+  .m-bt { background: #4a6b3a; }
+  .m-ak { background: #5a4a8a; }
+  .m-an { background: #8a6a2f; }
+  .name { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+  .lens { font-size: .85rem; color: var(--ink-soft); font-style: italic; }
+  .card p { margin: .6rem 0; max-width: 72ch; }
+  .card ul { margin: .6rem 0; padding-left: 1.3rem; max-width: 72ch; }
+  .card li { margin: .35rem 0; }
+  .stamp {
+    font: 600 11px/1 var(--mono);
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-top: 1.2rem;
+    display: block;
+  }
+  .synthesis {
+    background: var(--panel);
+    color: var(--panel-ink);
+    border-radius: 10px;
+    padding: 2.5rem;
+    margin-top: 2rem;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--panel);
+    font: 700 11px/1 var(--mono);
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    padding: .5rem .8rem;
+    border-radius: 4px;
+    margin-bottom: 1.2rem;
+  }
+  .synthesis h2 { font-size: 1.5rem; margin: 0 0 1rem; letter-spacing: -0.01em; }
+  .synthesis p { color: var(--panel-ink); max-width: 72ch; }
+  .synthesis b { color: #fff; }
+  .synthesis .soft { color: var(--panel-soft); }
+  @media (max-width: 640px) {
+    .wrap { padding: 2.5rem 1.2rem 4rem; }
+    .card, .synthesis { padding: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">Board of Advisers · Panel Meeting</div>
+  <h1>TraceLoop AI: the $0 build</h1>
+  <p class="question">Can we build TraceLoop AI — a driver-chasing agent assembled entirely from free tools and APIs — and a landing page that proves it, with no feature creep?</p>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="monogram m-mp">MP</div>
+      <div>
+        <div class="name">Matt Pocock</div>
+        <div class="lens">Lens · typed seams, deep modules, tracer bullets</div>
+      </div>
+    </div>
+    <p>You attached my own grill-me skill, so I will use it. The first thing I see in this plan is a pipeline, and every handoff in it is a seam: Gmail trigger to message, driver reply to parse, parse to ETA, ETA to sheet row, sheet to customer draft. A seam you do not type is a seam you will debug at 2am.</p>
+    <p>The parse step is where the chaos enters. Define a discriminated union for a <em>DriverReply</em> — eta, status, location, raw text, confidence — and make the model emit JSON against it, never free prose. A typed contract is the difference between an agent that updates a row and one that writes "just passed Birmingham" into the ETA column.</p>
+    <p>Shadow mode is not a rollout phase. It is a test harness with a human in it. Ship one tracer bullet first: one load, one driver, one channel, end to end. If you reach for a dashboard before that vertical slice runs, you are building a shallow module — a wide interface over no implementation — and I will tell you to delete it.</p>
+    <span class="stamp">Would reject · a unified dashboard portal</span>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="monogram m-twt">TW</div>
+      <div>
+        <div class="name">Tech With Tim</div>
+        <div class="lens">Lens · a working loop on free APIs, no frameworks</div>
+      </div>
+    </div>
+    <p>The plan is right, but the danger is over-tooling it. This loop is about sixty lines of plain Python: watch the inbox, send the check-in, parse the reply, write the row. No agent framework, no vector database, nothing to install. One channel live beats three on a diagram.</p>
+    <p>On "entirely free" I want to be honest with you, because the page cannot carry a claim I cannot verify. Telegram's Bot API is genuinely free, end to end. Gmail and Sheets via Google Apps Script and the Sheets API are free. WhatsApp is not clean — the Business API gives you a free conversation window, then bills you. Put Telegram and Gmail at the core, and treat WhatsApp as a documented extension with its real price on it.</p>
+    <p>For the model, the free tiers that actually work today: a fast cloud tier with a real free quota and JSON/structured-output mode for the parse step. Design the loop to queue, not to fail loudly, when a quota runs out at 3am.</p>
+    <span class="stamp">Would reject · any paid tool the $0 claim quietly depends on</span>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="monogram m-bt">BT</div>
+      <div>
+        <div class="name">Brad Travesy</div>
+        <div class="lens">Lens · shipping, the page itself, free deployment</div>
+      </div>
+    </div>
+    <p>The landing page is the front door and it ships free. Static HTML on a free host, no framework weight, fast on a phone — because dispatchers check status on their phones at 2am, and if the page is heavy or breaks at narrow widths, the whole pitch dies before the second screen.</p>
+    <p>The "watch it run" section has to be real. A div-built fake dashboard is the fastest way to look like every other AI SaaS page on the internet. Either show a recorded run of the actual loop or show the loop's output as real markup. Real semantic HTML, real reading order, one label per intent — the nav and the close say the same thing.</p>
+    <p>And I will audit the bill of materials before any $0 claim goes on the page. Every tool named in the stack gets its free tier verified, not assumed. A claim that turns out to need a paid plan mid-build is a rebuild of the trust, not a line edit.</p>
+    <span class="stamp">Would reject · fake dashboards, fake terminals, heavy SPA weight</span>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="monogram m-ak">AK</div>
+      <div>
+        <div class="name">Andrej Kaparthy</div>
+        <div class="lens">Lens · LLMs as runtime, verifiable tasks, context as lever</div>
+      </div>
+    </div>
+    <p>The reason this works at $0 is that the job is verifiable. Parsing "just passed Birmingham, 45 mins out" into a structured ETA is exactly the class of task that automates fastest, because you can grade the output objectively. That is the moat. Build on it deliberately.</p>
+    <p>In Software 3.0 the context window is the lever, and the system prompt is the product. Give the model the load row, the driver's last reply, and a strict output schema. Do not give it the whole sheet. Write the tool contracts — send message, update row, draft email — as specs before prompts, and put a test on every agent step, because verification is what makes agent output trustworthy.</p>
+    <p>Keep a human in the loop with a dial, not a switch: the agent owns logging and flagging; a human signs off before anything reaches a customer. And every action the agent takes is logged and replayable — if it cannot show what it did, it is not an agent, it is a black box with a nice page.</p>
+    <span class="stamp">Would reject · calling it an agent if it cannot show its work</span>
+  </div>
+
+  <div class="card">
+    <div class="card-head">
+      <div class="monogram m-an">AN</div>
+      <div>
+        <div class="name">Andrew Ng</div>
+        <div class="lens">Lens · evals, quick wins, start small</div>
+      </div>
+    </div>
+    <p>The JTBD framing is right, and I would keep it tight. Pick the one process that runs every week, manual and repetitive: chasing drivers. My advice is always the same: start small, deliver a quick win, and let one success teach you what the next project is.</p>
+    <p>Write the eval before the first prompt. Three numbers: does the parsed ETA beat the dispatcher's manual estimate, how many minutes does a chase cost the agent versus the human, and what fraction of customer drafts need a human edit. The 5–10 interviews in the plan are the right diligence, not an optional extra — they are how you find the real metric.</p>
+    <p>Shadow mode is exactly the right first step, and it is not just a safety measure. A working loop, even modest, builds the confidence that makes the next step possible. One caution for the page: no number goes on it without a measurement behind it. The emotional job is real, but measure it rather than asserting it, and the page will carry more weight for the restraint.</p>
+    <span class="stamp">Would reject · AI-washing the page with invented statistics</span>
+  </div>
+
+  <div class="synthesis">
+    <div class="badge">Chairman's verdict</div>
+    <h2>The board on building TraceLoop AI at $0</h2>
+    <p><b>Where the board agrees.</b> One narrow job, one loop, human-in-the-loop from day one. Pocock, Kaparthy and Ng all land on shadow mode independently, and they are right that it is not a phase — it is the harness the whole thing is tested through. Travesy and Tim agree the $0 claim is only as good as the slow audit of every free tier behind it.</p>
+    <p><b>Where the board clashes.</b> Pocock says type the interfaces first; Tim says ship a working loop on one channel and let the types catch up. The resolution is the tracer bullet: one end-to-end pass on one channel, with the seam contracts typed from that first run. The types come from the working loop, not from a diagram. On channels, Tim's caveat wins: Telegram and Gmail are the honest $0 core; WhatsApp is documented, not load-bearing.</p>
+    <p><b>Blind spot.</b> The board under-weighted the 3am failure mode. Free-tier rate limits and the moment a wrong ETA reaches a VIP customer are the two things that can kill this quietly. The safety story — the agent acts only where its work is logged and reversible, and a human signs off on anything customer-facing — is not a rollout phase. It is the product. The page's credibility also rests on real numbers from the shadow run, which do not exist yet.</p>
+    <p><b>The recommendation.</b> Build the loop for one channel, one sheet, one free model tier, with typed contracts and human sign-off on customer sends. Run it in shadow for a week and measure ETA accuracy and minutes saved. Build the landing page as the live surface that shows exactly that loop running, with real numbers from the shadow run on it.</p>
+    <p class="soft"><b>First move.</b> Answer the four questions in the grill — the page's structure, its one belief, its peak moment, and the single action — then the brief is written and the page is built.</p>
+  </div>
+
+</div>
+</body>
+</html>
