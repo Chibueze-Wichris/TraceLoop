@@ -53,53 +53,34 @@
 <main>
 
 <!-- ============ 1 · SPLIT ESTABLISHED ============ -->
-<section class="act act--hero" id="split" data-act="flow" data-nav="split" data-phase="split">
-  <div class="split">
-    <div class="pane pane--hand hero">
-      <div class="plane plane--grid" aria-hidden="true"></div>
-      <div class="pane__inner" data-reveal>
-        <p class="label">Harding Freight &middot; 18:41</p>
-        <h1 class="display display--hero">Forty one messages.<br>No ETA.</h1>
-        <p class="lede">TRL 4482 is booked into Trafford Park for 19:00. Marek is past Stoke, the customer has asked twice, and the answer is spread across four apps and a phone that is ringing out.</p>
-        <div class="slips" aria-label="Three unread messages about the same load">
-          <div class="slip" style="--drift:-14">
-            <span class="slip__meta mono">Gmail &middot; Priya &middot; 18:41</span>
-            <span class="slip__text">Where is my load? TRL 4482</span>
-            <span class="slip__badge">unread</span>
-          </div>
-          <div class="slip" style="--drift:6">
-            <span class="slip__meta mono">Telegram &middot; ops &middot; 18:38</span>
-            <span class="slip__text">??</span>
-          </div>
-          <div class="slip" style="--drift:-4">
-            <span class="slip__meta mono">WhatsApp &middot; Marek &middot; 18:43</span>
-            <span class="slip__text">jestem po Stoke, jakies 45 min</span>
-            <span class="slip__badge">unread &middot; 1</span>
-          </div>
-        </div>
+<section class="act act--hero act--single act--canvas" id="split" data-act="flow" data-layout="single" data-nav="split" data-phase="the gap">
+  <div class="wrap wrap--hero hero">
+    <div class="plane plane--grid" aria-hidden="true"></div>
+    <p class="label">Harding Freight &middot; 18:41 &middot; TRL 4482</p>
+    <h1 class="display display--hero">Forty one messages.<br>No ETA.</h1>
+    <p class="lede">TRL 4482 is booked into Trafford Park for 19:00. Marek is past Stoke, the customer has asked twice, and the answer is spread across four apps and a phone that is ringing out.</p>
+    <div class="slips slips--row" aria-label="Three unread messages about the same load">
+      <div class="slip" style="--drift:-14">
+        <span class="slip__meta mono">Gmail &middot; Priya &middot; 18:41</span>
+        <span class="slip__text">Where is my load? TRL 4482</span>
+        <span class="slip__badge">unread</span>
       </div>
-      <span class="plane plane--desk" aria-hidden="true"></span>
+      <div class="slip" style="--drift:6">
+        <span class="slip__meta mono">Telegram &middot; ops &middot; 18:38</span>
+        <span class="slip__text">??</span>
+      </div>
+      <div class="slip" style="--drift:-4">
+        <span class="slip__meta mono">WhatsApp &middot; Marek &middot; 18:43</span>
+        <span class="slip__text">jestem po Stoke, jakies 45 min</span>
+        <span class="slip__badge">unread &middot; 1</span>
+      </div>
     </div>
-
-    <div class="pane pane--loop hero">
-      <div class="plane plane--grid plane--grid-loop" aria-hidden="true"></div>
-      <div class="pane__inner" data-reveal style="--i:2">
-        <p class="label label--accent">TraceLoop &middot; the same minute</p>
-        <h2 class="display display--hero">One trace.<br>The answer in the row.</h2>
-        <p class="lede">Marek replies in Polish, on WhatsApp, because that is where he already is. Eleven seconds later the sheet carries 19:26, #ops knows the load is 26 minutes late, and a customer draft waits for one person to press send.</p>
-        <div class="mini" aria-hidden="true">
-          <span class="mini__node is-on"><span class="mono">18:41</span> question</span>
-          <span class="mini__link"></span>
-          <span class="mini__node is-on"><span class="mono">18:43</span> reply</span>
-          <span class="mini__link"></span>
-          <span class="mini__node is-on"><span class="mono">18:43</span> parse</span>
-          <span class="mini__link"></span>
-          <span class="mini__node is-on"><span class="mono">18:45</span> draft</span>
-        </div>
-        <a class="cta" href="#run" data-cta>Run the night</a>
-        <p class="aside mono">The sandbox is real. The loads are not.</p>
-      </div>
-      <span class="plane plane--desk" aria-hidden="true"></span>
+    <div class="hero__answer">
+      <p class="label label--accent">the same minute, by trace</p>
+      <p class="hero__line">One trace. The answer in the row.</p>
+      <p class="hero__body">Marek replies in Polish, on WhatsApp, because that is where he already is. Eleven seconds later the sheet carries 19:26, #ops knows the load is 26 minutes late, and a draft waits for one person to press send.</p>
+      <a class="cta" href="#run" data-cta>Run the night</a>
+      <p class="hero__note mono">The sandbox is real. The loads are not.</p>
     </div>
   </div>
 </section>

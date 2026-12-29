@@ -20,7 +20,7 @@
      The rail: seven stops, stamped as they are passed.
      ============================================================ */
   const NAV_LABELS = {
-    split: "the split", chase: "the chase", quiet: "47 minutes", loop: "the loop",
+    split: "the gap", chase: "the chase", quiet: "47 minutes", loop: "the loop",
     board: "the board", cost: "\u00a30", run: "run the night",
   };
   const sections = $$("[data-nav]");

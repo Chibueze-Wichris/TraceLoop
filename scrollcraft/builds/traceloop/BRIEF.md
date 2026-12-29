@@ -35,7 +35,7 @@ Carried in from the original brief and kept, because they are the job rather tha
 
 ## 3. Journey, beat by beat
 
-1. **Split established.** The same minute, written twice. Left, warm and cluttered: 41 messages, three slips, no ETA. Right, quiet and precise: one trace, one row, one draft.
+1. **The gap.** One stage: "Forty one messages. No ETA." over three unread messages that each carry a piece of the answer, then an amber rule and the same minute resolved, "One trace. The answer in the row.", with the one action.
 2. **Recognition.** The chase, on one ground and one column: the statement on the left, nine messages growing on the right, and one amber line at the end that says what the same hour cost the loop.
 3. **The cost.** Authored silence, full width: 47 / 11 / 4 / 2 / 1 reading across the page, and one sentence beneath.
 4. **The turn (peak).** The split returns, because here the comparison *is* the layout: one playhead from 18:41 to 19:28, the manual column filling with dead ends, the loop column resolving and stopping at 18:51.
@@ -100,7 +100,7 @@ Families used: parallax, pin, flow, count, reveal, plus two bespoke interactions
 
 Total: **7 acts, 11.2 viewport-heights at 1440 × 900** (measured: 10,036 px document, 900 px viewport; 11.0 at 1920 × 1080; 11.2 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.9**, board 0.97, cost 1.13, close 2.10.
 
-**Where the split lives.** It is used at the head (the thesis) and at the peak (the same load run twice), and at the close, where it collapses. The four acts between them are single-column, full-bleed sections on one ground each. The chrome agrees: on those acts the seam, the two margin labels and the caliper step back to nothing, so the page alternates between a divided frame and a whole one. Repeating the split for seven acts was the version this replaced (see §13).
+**Where the split lives.** Only at the replay, and at the close, where it collapses. The head and the four middle acts are single-column, full-bleed sections on one ground each. The chrome agrees: on those acts the seam, the two margin labels and the caliper step back to nothing, so the page alternates between a divided frame and a whole one. Repeating the split for seven acts was the version this replaced (see §13).
 
 ## 10. Authored silence
 
@@ -131,3 +131,18 @@ What changed:
 - **The bill** is a full-width ledger with the ceilings right-aligned, then the limits in two columns.
 - **The chrome steps back** on every single-column act: seam, margin labels and caliper fade to nothing, and return at the peak. The caliper therefore lands harder when the replay starts.
 - The split survives where it is the argument: the opening frame (two ways of working, same minute) and the replay (two columns, one clock), and at the close, where the manual half leaves the frame.
+
+## 14. Revision, 29 December (second)
+
+The owner asked next: *"remove the split screen at the head"*. The head was still the last place the two grounds met side by side outside the replay.
+
+What changed:
+
+- **The head is one stage** on the canvas ground: label, "Forty one messages. No ETA." at display size, the lede, the three unread messages in a row at staggered heights, then the amber rule with "One trace. The answer in the row.", one paragraph, **Run the night**, and the note.
+- **The two headlines became one headline and one line.** The loop's half of the old head is now the resolution of the same block rather than a competing column, which also shortens the read before the first action.
+- **The slips left the stack.** They were three absolute cards at parallax offsets; they are now a row of three at slightly different heights, still drifting with the pointer, so the desk reads without a column structure.
+- **The copy that only worked as a column came out**: the second lede was folded into the answer paragraph, and the four minute chips ("18:41 question, 18:43 reply, 18:43 parse, 18:45 draft") were cut. The replay introduces those times properly.
+- **The first rail stop is renamed** from "the split" to "the gap", and the head's phase label with it.
+- The pointer depth survives: the grid plane still moves under the cursor, and the slips drift with it.
+
+The split now exists in exactly one place, the replay, plus the close, where it closes.
