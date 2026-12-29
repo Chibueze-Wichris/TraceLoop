@@ -777,3 +777,99 @@ html{scrollbar-width:thin;scrollbar-color:#2A343A var(--canvas)}
   html{scroll-behavior:smooth}
   @media (max-width:899px){html{scroll-behavior:smooth}}
 }
+
+
+/* ============================================================
+   single-column acts
+   the split is reserved for the opening frame and the replay;
+   everything between them is one ground, one column, full width
+   ============================================================ */
+.act--single{position:relative;overflow:clip}
+.act--warm{background:var(--hand);color:var(--hand-ink)}
+.act--cool{background:var(--loop);color:var(--ink)}
+.act--canvas{background:var(--canvas);color:var(--ink)}
+.act--single::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:
+    linear-gradient(to right,rgba(240,231,217,.05) 1px,transparent 1px),
+    linear-gradient(to bottom,rgba(240,231,217,.033) 1px,transparent 1px);
+  background-size:96px 96px;opacity:.5;
+}
+.act--single .wrap{position:relative;z-index:2;width:100%;max-width:1180px;margin-inline:auto;padding-inline:var(--gutter)}
+.act--single .wrap{padding-block:clamp(64px,9.5vh,124px)}
+.act--single #chase .stage{justify-content:center}
+#chase .wrap{
+  max-width:1180px;
+  display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);
+  gap:clamp(28px,4.4vw,72px);align-items:center;
+}
+#chase .stage{justify-content:center}
+.chase__head{max-width:420px}
+.chase__note{margin-top:var(--s5);font-size:var(--t-s);line-height:1.6;color:var(--hand-soft);max-width:34ch}
+.chase__log{min-width:0}
+.single__head{margin-bottom:clamp(26px,4vh,44px)}
+
+/* the chase, one column: the wall of messages, then one line */
+.feed--wide{max-width:1000px}
+.feed--wide li{grid-template-columns:92px 1fr;padding:12px 0;font-size:var(--t-l);line-height:1.4}
+.feed--wide .t{padding-top:4px}
+.turn{
+  margin-top:clamp(20px,3.2vh,34px);padding-top:clamp(14px,2vh,20px);
+  border-top:1px solid var(--accent-line);max-width:1000px;
+  display:flex;align-items:baseline;gap:clamp(12px,2vw,26px);flex-wrap:wrap;
+}
+.turn .mono{font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+.turn p{font-size:var(--t-l);color:#FDF3E4;letter-spacing:-.01em}
+.turn p span{margin-left:10px;color:var(--hand-soft);font-size:9.5px;letter-spacing:.14em}
+.turn[data-cue]{opacity:var(--c,0);transform:translate3d(0,calc((1 - var(--c,0)) * 12px),0)}
+
+/* 47 minutes, one column: the figures read across the page */
+.figures--row{grid-template-columns:repeat(5,1fr);gap:0 18px;text-align:left;margin-bottom:clamp(30px,5vh,58px)}
+.figures--row li{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:16px 0 0;border-top:1px solid var(--line)}
+.figures--row .figures__n{font-size:clamp(44px,6.6vw,92px);color:var(--ink)}
+.figures--row .figures__u{min-width:0;color:var(--ink-soft)}
+.quiet__copy{display:grid;gap:var(--s5);max-width:780px}
+
+/* the board, one column: the vetoes read across, the memos run down */
+.vetoes--row{grid-template-columns:repeat(5,1fr);gap:0 24px;max-width:none;margin-top:0}
+.vetoes--row li{display:block;border-top:1px solid var(--line-loop);border-bottom:0;padding:13px 0 0;font-size:var(--t-s);line-height:1.45;color:rgba(233,229,221,.86)}
+.vetoes--row li .mono{display:block;margin-bottom:7px;color:var(--accent)}
+.vetoes--row li.is-lit{color:#fff;padding-left:0;border-bottom:0;border-top-color:var(--accent)}
+.vetoes--row li.is-lit .mono{color:var(--accent)}
+.board__label{margin-top:clamp(30px,5vh,54px)}
+#board .aside{max-width:60ch}
+#board .board{margin-top:14px}
+
+/* the bill, one column */
+#cost .ledger{margin-top:var(--s4);max-width:1040px}
+.cost__limits{margin-top:clamp(34px,5.4vh,58px);border-top:1px solid var(--line-hand);padding-top:clamp(20px,3vh,32px)}
+.cost__limits .display--md{margin-top:8px}
+.limits--two{grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px);margin-top:var(--s5)}
+.cost__limits .strike{margin-top:clamp(20px,3vh,30px)}
+
+@media (min-width:900px){
+  /* the chrome belongs to the split, so it steps back on the single acts */
+  .chrome__seam,.chrome__cap{transition:opacity .45s var(--ease)}
+  .caliper{transition:opacity .45s var(--ease),transform .1s linear}
+  body.is-single .chrome__seam,body.is-single .chrome__cap,body.is-single .caliper{opacity:0!important}
+  body.is-single .caliper{pointer-events:none}
+}
+
+@media (max-width:899px){
+  .act--single .wrap{padding-inline:var(--gutter)}
+  .act--single .wrap{padding-block:clamp(56px,8vh,80px)}
+  .single__head{margin-bottom:clamp(22px,3.4vh,32px)}
+  .figures--row{grid-template-columns:1fr 1fr;gap:0 16px;margin-bottom:clamp(26px,4vh,40px)}
+  .figures--row .figures__n{font-size:clamp(40px,12vw,64px)}
+  .figures--row li:nth-child(5){grid-column:1 / -1}
+  .feed--wide li{grid-template-columns:52px 1fr;gap:var(--s3);font-size:var(--t-m)}
+  #chase .wrap{display:block}
+  .chase__head{max-width:none;margin-bottom:26px}
+  .chase__note{max-width:none}
+  .turn{gap:8px}
+  .turn p{font-size:var(--t-m)}
+  .vetoes--row{grid-template-columns:1fr}
+  .vetoes--row li{padding:11px 0 11px;border-top:1px solid var(--line-loop)}
+  .limits--two{grid-template-columns:1fr}
+  .cost__limits{border-top:0;padding-top:0}
+}

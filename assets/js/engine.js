@@ -554,7 +554,9 @@
         const r = a.el.getBoundingClientRect();
         const stageH = a.stage.offsetHeight || vh;
         const travel = a.el.offsetHeight - stageH;
-        const p = travel > 8 ? clamp(-r.top / travel) : (r.top <= 0 ? 1 : 0);
+        /* no pin (a phone, or a static act): the cues still arrive as it scrolls in */
+        const p = travel > 8 ? clamp(-r.top / travel)
+          : clamp((vh - r.top) / Math.max(vh * 0.92, a.el.offsetHeight * 0.86));
         a.el.style.setProperty("--p", p.toFixed(4));
 
         if (a.cues) {
@@ -606,6 +608,7 @@
         item.li.classList.toggle("is-current", isCurrent);
         item.li.classList.toggle("is-passed", item.section.getBoundingClientRect().top <= vh * 0.5);
       });
+      document.body.classList.toggle("is-single", currentNav && currentNav.dataset.layout === "single");
       const phaseEl = $("[data-phase]");
       if (phaseEl && currentNav && phaseEl.textContent !== (currentNav.dataset.phase || "")) {
         phaseEl.textContent = currentNav.dataset.phase || "";

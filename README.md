@@ -20,12 +20,12 @@ The page also works from `file://`, since everything is relative and nothing is 
 
 ## What is on the page
 
-1. **The split.** The same minute written twice: a warm, cluttered dispatch desk on the left, a quiet trace console on the right, and a seam between them carrying a live arrival time with its margin of error.
-2. **The chase.** Nine messages, two calls, one guess.
-3. **47 minutes.** What the hour cost, counted.
-4. **The same load, run twice.** The peak: one scrubable clock from 18:41 to 19:28 over two columns. The left fills with dead ends, the right resolves once and stops changing, and the caliper on the seam closes from ±38 minutes to ±4.
-5. **The board.** Five memos from five people, and the vetoes that came out of them.
-6. **What £0 buys.** The ledger of free ceilings, the date the terms were read, and what breaks first.
+1. **The split.** The same minute written twice: a warm, cluttered dispatch desk on the left, a quiet trace console on the right, and a seam between them carrying a live arrival time with its margin of error. The split is used here and at the peak, and nowhere else: the four acts between them are single-column, full-width sections, and the seam and the margin labels step back while they are on screen.
+2. **The chase.** Nine messages, two calls, one guess, on one ground: the statement on the left, the log growing on the right, and one amber line at the end for the hour the loop needed.
+3. **47 minutes.** What the hour cost, five figures reading across the page.
+4. **The same load, run twice.** The peak, and the second and last split: one scrubable clock from 18:41 to 19:28 over two columns. The left fills with dead ends, the right resolves once and stops changing, and the caliper on the seam closes from ±38 minutes to ±4.
+5. **The board.** Five vetoes across the page, then five memos from five people, opened one at a time.
+6. **What £0 buys.** The ledger of free ceilings as a full-width bill, the date the terms were read, and what breaks first.
 7. **Run the night.** A working sandbox: paste a driver's message in Polish, English or Spanish, and the page parses it, writes the row, sets the ETA, decides the band, and drafts the customer email. Nothing is sent; the send button stays disabled until a human approves, and the status line says so.
 
 ## The demo
@@ -62,7 +62,7 @@ assets/css/site.css     all styles, one file, ground and instrument tokens at th
 assets/js/night.js      sample night, lane data, parser, status mapping
 assets/js/engine.js     rail, cues, caliper, replay, ruler, board, sandbox, close
 assets/fonts/           Archivo and JetBrains Mono, self-hosted, latin subsets
-scrollcraft/            the build brief, the score table and the fingerprint row
+scrollcraft/            the build brief, the score table and the fingerprint row (BRIEF.md §13 records the revision that removed the split from most of the page)
 lab/                    screenshots and verification artifacts (not part of the site)
 ```
 

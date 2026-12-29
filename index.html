@@ -105,40 +105,28 @@
 </section>
 
 <!-- ============ 2 · RECOGNITION ============ -->
-<section class="act" id="chase" data-act="pin" data-nav="chase" data-phase="the chase">
+<section class="act act--single act--warm" id="chase" data-act="pin" data-layout="single" data-nav="chase" data-phase="the chase">
   <div class="stage">
-    <div class="split">
-      <div class="pane pane--hand">
-        <div class="pane__inner">
-          <p class="label">Harding Freight &middot; by hand</p>
-          <h2 class="display display--md">Nine messages.<br>Two calls. One guess.</h2>
-          <p class="tally" data-reveal><span class="mono">elapsed</span> 46:00 <span class="mono muted">four apps, zero confirmations</span></p>
-          <ol class="feed feed--hand" aria-label="What the dispatcher did, in order">
-            <li class="is-queued" data-cue="0.02 0.14"><span class="mono t">18:41</span><span class="feed__text">Customer asks for the load. Dawn opens WhatsApp Web.</span></li>
-            <li class="is-queued" data-cue="0.14 0.27"><span class="mono t">18:47</span><span class="feed__text">Calls Marek. No answer.</span></li>
-            <li class="is-queued" data-cue="0.27 0.40"><span class="mono t">18:53</span><span class="feed__text">"Where are you?" Sent. Two blue ticks.</span></li>
-            <li class="is-queued" data-cue="0.40 0.53"><span class="mono t">19:02</span><span class="feed__text">Same question again, on Telegram, in case.</span></li>
-            <li class="is-queued" data-cue="0.53 0.66"><span class="mono t">19:08</span><span class="feed__text">Second call. Voicemail.</span></li>
-            <li class="is-queued" data-cue="0.66 0.80"><span class="mono t">19:14</span><span class="feed__text">A 38 second voice note arrives in Polish.</span></li>
-            <li class="is-queued" data-cue="0.80 1.01"><span class="mono t">19:27</span><span class="feed__text">Dawn plays it twice, guesses 40 minutes, types the email from memory, sends.</span></li>
-          </ol>
-        </div>
+    <div class="wrap">
+      <div class="chase__head">
+        <p class="label">Harding Freight &middot; by hand &middot; 18:41 to 19:28</p>
+        <h2 class="display display--md">Nine messages. Two calls. One guess.</h2>
+        <p class="tally" data-reveal><span class="mono">elapsed</span> 46:00 <span class="mono muted">four apps, zero confirmations</span></p>
+        <p class="chase__note">Every one of these is a message a person sent and then waited on. None of them carries a number the customer could use.</p>
       </div>
-
-      <div class="pane pane--loop">
-        <div class="pane__inner">
-          <p class="label label--accent">TraceLoop &middot; by trace</p>
-          <h2 class="display display--md">One question.<br>One reply. One row.</h2>
-          <p class="tally tally--accent" data-reveal><span class="mono">elapsed</span> 10:00 <span class="mono muted">one decision, by a person</span></p>
-          <ol class="feed feed--loop" aria-label="What the loop did, in order">
-            <li class="is-queued" data-cue="0.02 0.14"><span class="mono t">18:41</span><span class="feed__text">Gmail arrives. "TRL 4482" matches the row.</span></li>
-            <li class="is-queued" data-cue="0.14 0.27"><span class="mono t">18:41</span><span class="feed__text">WhatsApp check-in in Polish, on the number Marek saved.</span></li>
-            <li class="is-queued" data-cue="0.27 0.42"><span class="mono t">18:43</span><span class="feed__text">"jakies 45 min" parses to 45 minutes, past Stoke, traffic at J16.</span></li>
-            <li class="is-queued" data-cue="0.42 0.56"><span class="mono t">18:43</span><span class="feed__text">Row updated: ETA 19:26. Booked 19:00. Late by 26.</span></li>
-            <li class="is-queued" data-cue="0.56 0.70"><span class="mono t">18:44</span><span class="feed__text">#ops gets one line, not a paragraph.</span></li>
-            <li class="is-queued" data-cue="0.70 0.86"><span class="mono t">18:45</span><span class="feed__text">A customer draft is saved. Nothing sends.</span></li>
-            <li class="is-queued" data-cue="0.86 1.01"><span class="mono t">18:51</span><span class="feed__text">Dawn reads one line and presses send.</span></li>
-          </ol>
+      <div class="chase__log">
+        <ol class="feed feed--wide" aria-label="What the dispatcher did, in order">
+        <li class="is-queued" data-cue="0.02 0.14"><span class="mono t">18:41</span><span class="feed__text">Customer asks for the load. Dawn opens WhatsApp Web.</span></li>
+        <li class="is-queued" data-cue="0.14 0.27"><span class="mono t">18:47</span><span class="feed__text">Calls Marek. No answer.</span></li>
+        <li class="is-queued" data-cue="0.27 0.40"><span class="mono t">18:53</span><span class="feed__text">"Where are you?" Sent. Two blue ticks.</span></li>
+        <li class="is-queued" data-cue="0.40 0.53"><span class="mono t">19:02</span><span class="feed__text">Same question again, on Telegram, in case.</span></li>
+        <li class="is-queued" data-cue="0.53 0.66"><span class="mono t">19:08</span><span class="feed__text">Second call. Voicemail.</span></li>
+        <li class="is-queued" data-cue="0.66 0.80"><span class="mono t">19:14</span><span class="feed__text">A 38 second voice note arrives in Polish.</span></li>
+        <li class="is-queued" data-cue="0.80 0.93"><span class="mono t">19:27</span><span class="feed__text">Dawn plays it twice, guesses 40 minutes, types the email from memory, sends.</span></li>
+        </ol>
+        <div class="turn" data-cue="0.86 1.01">
+        <span class="mono">the same hour, by trace</span>
+        <p>One question, one reply, one row. <span class="mono muted">elapsed 10:00 &middot; one decision, by a person</span></p>
         </div>
       </div>
     </div>
@@ -146,18 +134,16 @@
 </section>
 
 <!-- ============ 3 · AUTHORED SILENCE ============ -->
-<section class="act act--quiet" id="quiet" data-act="flow" data-nav="quiet" data-phase="47 minutes">
-  <div class="split">
-    <div class="pane pane--hand quiet__hand">
-      <ul class="figures" aria-label="What the hour cost">
-        <li><span class="figures__n">47</span><span class="figures__u mono">minutes</span></li>
-        <li><span class="figures__n">11</span><span class="figures__u mono">messages</span></li>
-        <li><span class="figures__n">4</span><span class="figures__u mono">apps</span></li>
-        <li><span class="figures__n">2</span><span class="figures__u mono">calls</span></li>
-        <li><span class="figures__n">1</span><span class="figures__u mono">guess</span></li>
-      </ul>
-    </div>
-    <div class="pane pane--loop quiet__loop">
+<section class="act act--single act--canvas act--quiet" id="quiet" data-act="flow" data-layout="single" data-nav="quiet" data-phase="47 minutes">
+  <div class="wrap">
+    <ul class="figures figures--row" aria-label="What the hour cost">
+      <li><span class="figures__n">47</span><span class="figures__u mono">minutes</span></li>
+      <li><span class="figures__n">11</span><span class="figures__u mono">messages</span></li>
+      <li><span class="figures__n">4</span><span class="figures__u mono">apps</span></li>
+      <li><span class="figures__n">2</span><span class="figures__u mono">calls</span></li>
+      <li><span class="figures__n">1</span><span class="figures__u mono">guess</span></li>
+    </ul>
+    <div class="quiet__copy">
       <p class="quiet__line" data-reveal>Between 18:41 and 19:28 the customer asked twice. The first answer they got was a guess.</p>
       <p class="quiet__sub" data-reveal style="--i:1">Nobody bills for this hour. It is the hour that loses the account.</p>
     </div>
@@ -243,27 +229,22 @@
 </section>
 
 <!-- ============ 5 · THE BOARD ============ -->
-<section class="act flow" id="board" data-act="flow" data-nav="board" data-phase="the board">
-  <div class="split split--flow">
-    <div class="pane pane--hand">
-      <div class="pane__inner">
-        <p class="label">Five people, five vetoes</p>
-        <h2 class="display display--md">Everything the board<br>would not let us build.</h2>
-        <ol class="vetoes" data-vetoes>
+<section class="act act--single act--cool" id="board" data-act="flow" data-layout="single" data-nav="board" data-phase="the board">
+  <div class="wrap">
+    <header class="single__head">
+      <p class="label label--accent">Five people, five vetoes</p>
+      <h2 class="display display--lg">Everything the board would not let us build.</h2>
+    </header>
+        <ol class="vetoes vetoes--row" data-vetoes>
           <li data-veto="pocock"><span class="mono">01</span> Free text in a status cell.</li>
           <li data-veto="tim"><span class="mono">02</span> A portal the driver has to learn.</li>
           <li data-veto="brad"><span class="mono">03</span> A dashboard nobody opens twice.</li>
           <li data-veto="karpathy"><span class="mono">04</span> Automatic send to a customer.</li>
           <li data-veto="ng"><span class="mono">05</span> Fine tuning before the data is clean.</li>
         </ol>
-        <p class="aside">Memos are written in the public teaching style of each person. They are not quotations.</p>
-      </div>
-    </div>
-
-    <div class="pane pane--loop">
-      <div class="pane__inner">
-        <p class="label label--accent">The board</p>
-        <ul class="board">
+    <p class="aside">Memos are written in the public teaching style of each person. They are not quotations.</p>
+    <p class="label label--accent board__label">The board</p>
+<ul class="board">
           <li class="board__row" data-member="pocock">
             <button class="board__name" aria-expanded="true" aria-controls="m-pocock" data-member-btn>
               <span class="board__person">Matt Pocock</span>
@@ -328,19 +309,17 @@
             </div>
           </li>
         </ul>
-      </div>
-    </div>
   </div>
 </section>
 
 <!-- ============ 6 · WHAT £0 ACTUALLY BUYS ============ -->
-<section class="act flow" id="cost" data-act="flow" data-nav="cost" data-phase="£0">
-  <div class="split split--flow">
-    <div class="pane pane--hand">
-      <div class="pane__inner">
-        <p class="label">The bill</p>
-        <h2 class="display display--md">£0 a month,<br>ceilings named.</h2>
-        <table class="ledger">
+<section class="act act--single act--warm" id="cost" data-act="flow" data-layout="single" data-nav="cost" data-phase="£0">
+  <div class="wrap">
+    <header class="single__head">
+      <p class="label">The bill</p>
+      <h2 class="display display--lg">£0 a month, ceilings named.</h2>
+    </header>
+<table class="ledger">
           <caption class="sr">Free tier ceilings for each tool in the loop</caption>
           <thead>
             <tr><th scope="col">Tool</th><th scope="col">Job</th><th scope="col">Ceiling</th></tr>
@@ -356,22 +335,17 @@
             <tr data-reveal><td>GitHub Pages</td><td>this page</td><td class="num">free for business use</td></tr>
           </tbody>
         </table>
-        <p class="aside mono">Read from each provider's published terms on 29 December 2026. They move. Re-check before you promise a ceiling to a customer.</p>
-      </div>
-    </div>
-
-    <div class="pane pane--loop">
-      <div class="pane__inner">
-        <p class="label label--accent">What breaks first</p>
-        <h2 class="display display--md">The limits are the design.</h2>
-        <ul class="limits">
+    <p class="aside mono">Read from each provider's published terms on 29 December 2026. They move. Re-check before you promise a ceiling to a customer.</p>
+    <div class="cost__limits">
+      <p class="label label--accent">What breaks first</p>
+      <h3 class="display display--md">The limits are the design.</h3>
+      <ul class="limits limits--two">
           <li data-reveal><span class="mono">01</span><div><strong>Six minutes per run.</strong> Apps Script kills a single execution at six minutes. The loop must finish a load in seconds or it is the wrong loop.</div></li>
           <li data-reveal><span class="mono">02</span><div><strong>Template approval.</strong> WhatsApp business messages need approved templates. The first message to a new driver is the slow part, not the AI.</div></li>
           <li data-reveal><span class="mono">03</span><div><strong>Rate limits at peak.</strong> A free tier is fine at 18:41 and uncertain at month end. The loop queues and retries, and says so in the row.</div></li>
           <li data-reveal><span class="mono">04</span><div><strong>One human.</strong> The draft waits for Dawn. If Dawn is on the phone, the customer waits 90 seconds, not 47 minutes.</div></li>
         </ul>
-        <p class="strike" data-reveal><span class="mono">Not built</span> portal &middot; driver app &middot; analytics &middot; fine tuning &middot; a second AI</p>
-      </div>
+      <p class="strike" data-reveal><span class="mono">Not built</span> portal &middot; driver app &middot; analytics &middot; fine tuning &middot; a second AI</p>
     </div>
   </div>
 </section>

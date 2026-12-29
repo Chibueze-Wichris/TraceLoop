@@ -36,11 +36,11 @@ Carried in from the original brief and kept, because they are the job rather tha
 ## 3. Journey, beat by beat
 
 1. **Split established.** The same minute, written twice. Left, warm and cluttered: 41 messages, three slips, no ETA. Right, quiet and precise: one trace, one row, one draft.
-2. **Recognition.** The chase: nine messages, two calls, one guess, against a loop that needs one reply.
-3. **The cost.** Authored silence: 47 / 11 / 4 / 2 / 1 against a near-empty stage, and one sentence.
-4. **The turn (peak).** The same load, run twice, on one playhead from 18:41 to 19:28. The manual column fills with dead ends; the loop column resolves and stops changing at 18:51.
-5. **Substance.** The board, five memos, five vetoes. This is the "why it holds up" beat.
-6. **Range.** What £0 buys, with the ceilings named, and what breaks first.
+2. **Recognition.** The chase, on one ground and one column: the statement on the left, nine messages growing on the right, and one amber line at the end that says what the same hour cost the loop.
+3. **The cost.** Authored silence, full width: 47 / 11 / 4 / 2 / 1 reading across the page, and one sentence beneath.
+4. **The turn (peak).** The split returns, because here the comparison *is* the layout: one playhead from 18:41 to 19:28, the manual column filling with dead ends, the loop column resolving and stopping at 18:51.
+5. **Substance.** The board, one column: the five vetoes read across the page, then the five memos open one at a time beneath them.
+6. **Range.** What £0 buys, one column: the ledger as a full-width bill, then the ceilings that break first.
 7. **Commitment.** The manual half slides away and the visitor is handed an input.
 
 ## 4. The feeling curve (written before the acts existed)
@@ -89,16 +89,18 @@ It is bespoke code in the page (`setGate`, `scramble`, the `--u` jaw mapping), n
 | Act | Device | Why this one |
 |---|---|---|
 | 1 Split | `parallax` (planes, pointer depth) + two held grounds | the two ways of working in one frame, with the seam as a third object between them |
-| 2 Chase | `pin` + cued log + `count` | the log grows while nothing is answered |
-| 3 Cost | `flow` + `count` (real scenario figures) | silence; numbers against an empty stage |
+| 2 Chase | `pin` + cued log, statement beside a log | the log grows while nothing is answered |
+| 3 Cost | `flow` + `count` (real scenario figures) | silence; numbers reading across an otherwise empty band |
 | 4 Loop | `pin` + a bespoke scroll playhead + pointer scrub + `count` | the peak: one clock, two columns, the largest span on the page |
 | 5 Board | `flow` + disclosure (accordion, keyboard) | information, short stagger, no cards |
-| 6 Cost of £0 | `reveal` (staggered wipes) | information, short stagger |
+| 6 Cost of £0 | `flow` + `reveal` (staggered row wipes) | information, short stagger |
 | 7 Close | `pin` + transform-only door + live input | the collapse resolves into something the visitor operates |
 
 Families used: parallax, pin, flow, count, reveal, plus two bespoke interactions (the playhead, the caliper). No family twice in a row. No `scrub` at all: there is no footage, and inventing one would have meant generating a world this brand does not need.
 
-Total: **7 acts, 10.8 viewport-heights at 1440 × 900** (measured: 9,721 px document, 900 px viewport; 11.4 viewport-heights on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.84, **loop 3.9**, board 0.72, cost 0.78, close 2.10.
+Total: **7 acts, 11.2 viewport-heights at 1440 × 900** (measured: 10,036 px document, 900 px viewport; 11.0 at 1920 × 1080; 11.2 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.9**, board 0.97, cost 1.13, close 2.10.
+
+**Where the split lives.** It is used at the head (the thesis) and at the peak (the same load run twice), and at the close, where it collapses. The four acts between them are single-column, full-bleed sections on one ground each. The chrome agrees: on those acts the seam, the two margin labels and the caliper step back to nothing, so the page alternates between a divided frame and a whole one. Repeating the split for seven acts was the version this replaced (see §13).
 
 ## 10. Authored silence
 
@@ -108,10 +110,24 @@ Total: **7 acts, 10.8 viewport-heights at 1440 × 900** (measured: 9,721 px docu
 
 ## 11. Fingerprint gate
 
-The registry (`scrollcraft/FINGERPRINTS.md`) was empty before this build, so the gate has nothing to clear: this is the first row. Against each future row this build must differ on at least four of six dimensions. What it claims, for the next build to avoid: split stage grammar, seam-as-chrome with a caliper, a 7-act 10.8vh shape whose peak is a scroll playhead, a close that is a door slide into a live form, and the caliper signature move.
+The registry (`scrollcraft/FINGERPRINTS.md`) was empty before this build, so the gate has nothing to clear: this is the first row. Against each future row this build must differ on at least four of six dimensions. What it claims, for the next build to avoid: split stage grammar used only at the head and the peak, seam-as-chrome with a caliper, a 7-act 11.2vh shape whose longest act is a scroll playhead, a close that is a door slide into a live form, and the caliper signature move.
 
 ## 12. Verification, and its limits
 
 Verified with headless Chromium (Playwright) at 390 × 844, 1024 × 768, 1280 × 800, 1440 × 900 and 1920 × 1080: layout, no horizontal overflow, hero headlines at two lines, the sandbox fitting without an inner scroll at every size, the act sequence and spans, the parser's five sample outcomes, the board accordion and its tied veto, the ruler drag and arrow keys, the rail jumps, the sandbox's approve and copy states, reduced motion, and a tab-order pass.
 
 Not verified: a physical iPhone or Android device (no real video is used, so the usual iOS clip lifecycle does not apply, but touch scrolling and Low Power Mode were not tested), Safari and Firefox rendering, and any automation on a real phone. Screen-reader output was not tested with a real user.
+
+## 13. Revision, 29 December
+
+The owner asked, after the first build: *"remove the split screen on most of the pages"*. The first build held the split for all seven acts, which read as a template rather than an argument.
+
+What changed:
+
+- **Acts 2, 3, 5 and 6** are now single-column sections on one ground each: the chase (warm), 47 minutes (canvas), the board (cool), the bill (warm). They keep their content but lose the second ground, the second label and the seam.
+- **The chase** became an editorial pair: the statement and its note on the left, the growing log on the right, and a single amber line where the loop's answer lands. Its second feed (seven rows of the loop's own events) was cut, because the peak shows those turns in full and repeating them here diluted both.
+- **47 minutes** now reads across the full width: five figures on their own rules, then the statement.
+- **The board** puts the five vetoes in a row above the memos, so the refusals arrive before the people who made them.
+- **The bill** is a full-width ledger with the ceilings right-aligned, then the limits in two columns.
+- **The chrome steps back** on every single-column act: seam, margin labels and caliper fade to nothing, and return at the peak. The caliper therefore lands harder when the replay starts.
+- The split survives where it is the argument: the opening frame (two ways of working, same minute) and the replay (two columns, one clock), and at the close, where the manual half leaves the frame.
