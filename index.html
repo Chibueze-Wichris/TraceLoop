@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TraceLoop · the gap closes to a number you can quote</title>
+<meta name="description" content="A dispatch loop for small freight operators. The driver answers on WhatsApp, the sheet gets an ETA, the customer gets a draft. Built with free tools, and a working sandbox you can run.">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0D10'/><path d='M8 16h16' stroke='%23F2A44C' stroke-width='2'/><circle cx='16' cy='16' r='4' fill='none' stroke='%23F2A44C' stroke-width='2'/></svg>">
+<link rel="preload" href="assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+
+<a class="skip" href="#run">Skip to the sandbox</a>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ============ CHROME: the divider is the navigation on this page ============ -->
+<div class="chrome">
+  <div class="chrome__seam" aria-hidden="true"></div>
+  <span class="chrome__cap chrome__cap--hand">by hand &middot; 18:41</span>
+  <span class="chrome__cap chrome__cap--loop">by trace &middot; 18:41</span>
+
+  <div class="caliper" data-gate role="img" aria-label="Arrival estimate: 19:00, margin 38 minutes">
+    <span class="caliper__jaw" data-jaw="far"></span>
+    <span class="caliper__readout">
+      <span class="caliper__eta" data-gate-eta>19:00</span>
+      <span class="caliper__tol">&plusmn;<span data-gate-tol>38</span><abbr title="minutes">m</abbr></span>
+    </span>
+    <span class="caliper__jaw" data-jaw="near"></span>
+    <span class="caliper__rule" aria-hidden="true"></span>
+  </div>
+</div>
+
+<!-- ============ THE TRACE RAIL: scroll is the playhead ============ -->
+<div class="rail">
+  <div class="rail__id">
+    <span class="rail__dot" aria-hidden="true"></span>
+    <span class="mono">TRL 4482</span>
+    <span class="rail__lane mono">DIRFT &rarr; Trafford Park</span>
+  </div>
+  <div class="rail__track" role="navigation" aria-label="The night's trace">
+    <span class="rail__fill" aria-hidden="true"></span>
+    <ol class="rail__stops" data-rail></ol>
+  </div>
+  <div class="rail__clock">
+    <span class="mono" data-night-clock>18:41</span>
+    <span class="rail__phase mono" data-phase>split</span>
+  </div>
+</div>
+
+<main>
+
+<!-- ============ 1 · SPLIT ESTABLISHED ============ -->
+<section class="act act--hero" id="split" data-act="flow" data-nav="split" data-phase="split">
+  <div class="split">
+    <div class="pane pane--hand hero">
+      <div class="plane plane--grid" aria-hidden="true"></div>
+      <div class="pane__inner" data-reveal>
+        <p class="label">Harding Freight &middot; 18:41</p>
+        <h1 class="display display--hero">Forty one messages.<br>No ETA.</h1>
+        <p class="lede">TRL 4482 is booked into Trafford Park for 19:00. Marek is past Stoke, the customer has asked twice, and the answer is spread across four apps and a phone that is ringing out.</p>
+        <div class="slips" aria-label="Three unread messages about the same load">
+          <div class="slip" style="--drift:-14">
+            <span class="slip__meta mono">Gmail &middot; Priya &middot; 18:41</span>
+            <span class="slip__text">Where is my load? TRL 4482</span>
+            <span class="slip__badge">unread</span>
+          </div>
+          <div class="slip" style="--drift:6">
+            <span class="slip__meta mono">Telegram &middot; ops &middot; 18:38</span>
+            <span class="slip__text">??</span>
+          </div>
+          <div class="slip" style="--drift:-4">
+            <span class="slip__meta mono">WhatsApp &middot; Marek &middot; 18:43</span>
+            <span class="slip__text">jestem po Stoke, jakies 45 min</span>
+            <span class="slip__badge">unread &middot; 1</span>
+          </div>
+        </div>
+      </div>
+      <span class="plane plane--desk" aria-hidden="true"></span>
+    </div>
+
+    <div class="pane pane--loop hero">
+      <div class="plane plane--grid plane--grid-loop" aria-hidden="true"></div>
+      <div class="pane__inner" data-reveal style="--i:2">
+        <p class="label label--accent">TraceLoop &middot; the same minute</p>
+        <h2 class="display display--hero">One trace.<br>The answer in the row.</h2>
+        <p class="lede">Marek replies in Polish, on WhatsApp, because that is where he already is. Eleven seconds later the sheet carries 19:26, #ops knows the load is 26 minutes late, and a customer draft waits for one person to press send.</p>
+        <div class="mini" aria-hidden="true">
+          <span class="mini__node is-on"><span class="mono">18:41</span> question</span>
+          <span class="mini__link"></span>
+          <span class="mini__node is-on"><span class="mono">18:43</span> reply</span>
+          <span class="mini__link"></span>
+          <span class="mini__node is-on"><span class="mono">18:43</span> parse</span>
+          <span class="mini__link"></span>
+          <span class="mini__node is-on"><span class="mono">18:45</span> draft</span>
+        </div>
+        <a class="cta" href="#run" data-cta>Run the night</a>
+        <p class="aside mono">The sandbox is real. The loads are not.</p>
+      </div>
+      <span class="plane plane--desk" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · RECOGNITION ============ -->
+<section class="act" id="chase" data-act="pin" data-nav="chase" data-phase="the chase">
+  <div class="stage">
+    <div class="split">
+      <div class="pane pane--hand">
+        <div class="pane__inner">
+          <p class="label">Harding Freight &middot; by hand</p>
+          <h2 class="display display--md">Nine messages.<br>Two calls. One guess.</h2>
+          <p class="tally" data-reveal><span class="mono">elapsed</span> 46:00 <span class="mono muted">four apps, zero confirmations</span></p>
+          <ol class="feed feed--hand" aria-label="What the dispatcher did, in order">
+            <li class="is-queued" data-cue="0.02 0.14"><span class="mono t">18:41</span><span class="feed__text">Customer asks for the load. Dawn opens WhatsApp Web.</span></li>
+            <li class="is-queued" data-cue="0.14 0.27"><span class="mono t">18:47</span><span class="feed__text">Calls Marek. No answer.</span></li>
+            <li class="is-queued" data-cue="0.27 0.40"><span class="mono t">18:53</span><span class="feed__text">"Where are you?" Sent. Two blue ticks.</span></li>
+            <li class="is-queued" data-cue="0.40 0.53"><span class="mono t">19:02</span><span class="feed__text">Same question again, on Telegram, in case.</span></li>
+            <li class="is-queued" data-cue="0.53 0.66"><span class="mono t">19:08</span><span class="feed__text">Second call. Voicemail.</span></li>
+            <li class="is-queued" data-cue="0.66 0.80"><span class="mono t">19:14</span><span class="feed__text">A 38 second voice note arrives in Polish.</span></li>
+            <li class="is-queued" data-cue="0.80 1.01"><span class="mono t">19:27</span><span class="feed__text">Dawn plays it twice, guesses 40 minutes, types the email from memory, sends.</span></li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="pane pane--loop">
+        <div class="pane__inner">
+          <p class="label label--accent">TraceLoop &middot; by trace</p>
+          <h2 class="display display--md">One question.<br>One reply. One row.</h2>
+          <p class="tally tally--accent" data-reveal><span class="mono">elapsed</span> 10:00 <span class="mono muted">one decision, by a person</span></p>
+          <ol class="feed feed--loop" aria-label="What the loop did, in order">
+            <li class="is-queued" data-cue="0.02 0.14"><span class="mono t">18:41</span><span class="feed__text">Gmail arrives. "TRL 4482" matches the row.</span></li>
+            <li class="is-queued" data-cue="0.14 0.27"><span class="mono t">18:41</span><span class="feed__text">WhatsApp check-in in Polish, on the number Marek saved.</span></li>
+            <li class="is-queued" data-cue="0.27 0.42"><span class="mono t">18:43</span><span class="feed__text">"jakies 45 min" parses to 45 minutes, past Stoke, traffic at J16.</span></li>
+            <li class="is-queued" data-cue="0.42 0.56"><span class="mono t">18:43</span><span class="feed__text">Row updated: ETA 19:26. Booked 19:00. Late by 26.</span></li>
+            <li class="is-queued" data-cue="0.56 0.70"><span class="mono t">18:44</span><span class="feed__text">#ops gets one line, not a paragraph.</span></li>
+            <li class="is-queued" data-cue="0.70 0.86"><span class="mono t">18:45</span><span class="feed__text">A customer draft is saved. Nothing sends.</span></li>
+            <li class="is-queued" data-cue="0.86 1.01"><span class="mono t">18:51</span><span class="feed__text">Dawn reads one line and presses send.</span></li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 · AUTHORED SILENCE ============ -->
+<section class="act act--quiet" id="quiet" data-act="flow" data-nav="quiet" data-phase="47 minutes">
+  <div class="split">
+    <div class="pane pane--hand quiet__hand">
+      <ul class="figures" aria-label="What the hour cost">
+        <li><span class="figures__n">47</span><span class="figures__u mono">minutes</span></li>
+        <li><span class="figures__n">11</span><span class="figures__u mono">messages</span></li>
+        <li><span class="figures__n">4</span><span class="figures__u mono">apps</span></li>
+        <li><span class="figures__n">2</span><span class="figures__u mono">calls</span></li>
+        <li><span class="figures__n">1</span><span class="figures__u mono">guess</span></li>
+      </ul>
+    </div>
+    <div class="pane pane--loop quiet__loop">
+      <p class="quiet__line" data-reveal>Between 18:41 and 19:28 the customer asked twice. The first answer they got was a guess.</p>
+      <p class="quiet__sub" data-reveal style="--i:1">Nobody bills for this hour. It is the hour that loses the account.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4 · THE PEAK: THE SAME LOAD, RUN TWICE ============ -->
+<section class="act act--loop" id="loop" data-act="pin" data-nav="loop" data-phase="the loop">
+  <div class="stage stage--loop">
+    <div class="loop__bar">
+      <div class="loop__lead">
+        <p class="label label--accent">The same load, run twice</p>
+        <p class="loop__clock"><span class="mono" data-loop-clock>18:41</span></p>
+      </div>
+      <div class="loop__ruler">
+        <div class="ruler" data-ruler role="slider" tabindex="0" aria-label="Night playhead" aria-valuemin="0" aria-valuemax="47" aria-valuenow="0" aria-valuetext="18:41, nothing yet">
+          <span class="ruler__booked" aria-hidden="true"><span class="mono">19:00 booked</span></span>
+          <span class="ruler__fill" aria-hidden="true"></span>
+          <span class="ruler__handle" aria-hidden="true"></span>
+          <span class="ruler__stops" aria-hidden="true">
+            <span style="left:0%" data-tick>18:41</span>
+            <span style="left:19.1%">18:50</span>
+            <span style="left:40.4%">19:00</span>
+            <span style="left:61.7%">19:10</span>
+            <span style="left:83%">19:20</span>
+            <span style="left:100%">19:28</span>
+          </span>
+        </div>
+        <p class="mono loop__hint">Drag the ruler, or scroll</p>
+      </div>
+    </div>
+
+    <div class="split split--loop">
+      <div class="pane pane--hand">
+        <p class="label">What Dawn did</p>
+        <ol class="replay replay--hand replay--desktop" data-replay="hand" aria-label="The dispatcher's 47 minutes"></ol>
+        <div class="loop__end" data-loop-end>
+          <p class="loop__endline">19:28. The customer has their answer, and the answer was a person's, on the record.</p>
+        </div>
+        <div class="replay__sum">
+          <p class="sum__cap">Priya has been waiting</p>
+          <p class="sum__clock"><span data-elapsed>0</span><span class="mono">min</span></p>
+          <p class="sum__counts mono" data-hand-sum>0 chases &middot; 0 calls &middot; 0 answers</p>
+        </div>
+      </div>
+      <div class="pane pane--loop">
+        <p class="label label--accent">What the loop did</p>
+        <ol class="replay replay--mobile" data-replay-mobile aria-label="The night, both sides, in order"></ol>
+        <div class="console" data-console>
+          <div class="console__head">
+            <span class="mono">TRL 4482</span>
+            <span class="mono muted">DIRFT &rarr; Trafford Park</span>
+          </div>
+          <table class="sheet">
+            <caption class="sr">The single source of truth, one row</caption>
+            <tbody>
+              <tr><th scope="row">Driver</th><td>Marek W. <span class="muted mono">WhatsApp</span></td></tr>
+              <tr><th scope="row">ETA</th><td data-cell="eta" class="num">19:26</td></tr>
+              <tr><th scope="row">Against booking</th><td data-cell="late" class="num">26 min late</td></tr>
+              <tr><th scope="row">Status</th><td data-cell="status">On the M6 <span class="chip">from driver</span></td></tr>
+              <tr><th scope="row">Last contact</th><td data-cell="contact" class="num">18:43</td></tr>
+            </tbody>
+          </table>
+
+          <div class="parse" data-parse>
+            <p class="parse__raw" data-parse-raw><span class="mono">raw</span> awaiting the driver</p>
+            <div class="parse__typed" data-parse-typed></div>
+          </div>
+
+          <div class="draft" data-draft data-state="empty">
+            <div class="draft__head mono"><span>Gmail draft</span><span data-draft-state>empty</span></div>
+            <p class="draft__subject" data-draft-subject>No draft yet.</p>
+            <p class="draft__body" data-draft-body>Nothing is written until there is an ETA worth sending.</p>
+            <p class="draft__note mono" data-draft-note></p>
+          </div>
+
+          <p class="ops" data-ops hidden><span class="mono accent">#ops</span> <span data-ops-text></span></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ 5 · THE BOARD ============ -->
+<section class="act flow" id="board" data-act="flow" data-nav="board" data-phase="the board">
+  <div class="split split--flow">
+    <div class="pane pane--hand">
+      <div class="pane__inner">
+        <p class="label">Five people, five vetoes</p>
+        <h2 class="display display--md">Everything the board<br>would not let us build.</h2>
+        <ol class="vetoes" data-vetoes>
+          <li data-veto="pocock"><span class="mono">01</span> Free text in a status cell.</li>
+          <li data-veto="tim"><span class="mono">02</span> A portal the driver has to learn.</li>
+          <li data-veto="brad"><span class="mono">03</span> A dashboard nobody opens twice.</li>
+          <li data-veto="karpathy"><span class="mono">04</span> Automatic send to a customer.</li>
+          <li data-veto="ng"><span class="mono">05</span> Fine tuning before the data is clean.</li>
+        </ol>
+        <p class="aside">Memos are written in the public teaching style of each person. They are not quotations.</p>
+      </div>
+    </div>
+
+    <div class="pane pane--loop">
+      <div class="pane__inner">
+        <p class="label label--accent">The board</p>
+        <ul class="board">
+          <li class="board__row" data-member="pocock">
+            <button class="board__name" aria-expanded="true" aria-controls="m-pocock" data-member-btn>
+              <span class="board__person">Matt Pocock</span>
+              <span class="board__role mono">types at the boundary</span>
+              <span class="board__mark" aria-hidden="true"></span>
+            </button>
+            <div class="board__memo" id="m-pocock">
+              <p class="board__rule">A reply is typed, or it is not a reply.</p>
+              <pre class="code"><code><span class="c-k">type</span> DriverReply =
+  | { <span class="c-p">kind</span>: <span class="c-s">"eta"</span>; minutes: <span class="c-n">45</span>; place: <span class="c-s">"Stoke"</span> }
+  | { <span class="c-p">kind</span>: <span class="c-s">"unknown"</span>; why: <span class="c-s">"no number"</span> };</code></pre>
+              <p class="board__why">The parser returns one of two shapes. Anything that fails the shape becomes a question to the driver, not an ETA on a customer's screen.</p>
+            </div>
+          </li>
+
+          <li class="board__row" data-member="tim">
+            <button class="board__name" aria-expanded="false" aria-controls="m-tim" data-member-btn>
+              <span class="board__person">Tech With Tim</span>
+              <span class="board__role mono">the glue</span>
+              <span class="board__mark" aria-hidden="true"></span>
+            </button>
+            <div class="board__memo" id="m-tim" hidden>
+              <p class="board__rule">One file, free tier, running before lunch.</p>
+              <p class="board__why">The whole loop is a single Apps Script file: Gmail trigger, Sheet lookup, channel send, parse, write, draft. No framework, no build step, no server to keep alive. If a step cannot run in a free tier at 18:41 on a Friday, it does not belong in the loop.</p>
+            </div>
+          </li>
+
+          <li class="board__row" data-member="brad">
+            <button class="board__name" aria-expanded="false" aria-controls="m-brad" data-member-btn>
+              <span class="board__person">Brad Traversy</span>
+              <span class="board__role mono">the human surface</span>
+              <span class="board__mark" aria-hidden="true"></span>
+            </button>
+            <div class="board__memo" id="m-brad" hidden>
+              <p class="board__rule">The dispatcher never opens a new tab.</p>
+              <p class="board__why">The queue is the sheet they already have open, with two extra columns: draft, and approved. The state machine is four words wide. Draft, reviewed, sent, escalated. Every one of them is visible in a cell, so trust arrives before autonomy does.</p>
+            </div>
+          </li>
+
+          <li class="board__row" data-member="karpathy">
+            <button class="board__name" aria-expanded="false" aria-controls="m-karpathy" data-member-btn>
+              <span class="board__person">Andrej Karpathy</span>
+              <span class="board__role mono">the evals</span>
+              <span class="board__mark" aria-hidden="true"></span>
+            </button>
+            <div class="board__memo" id="m-karpathy" hidden>
+              <p class="board__rule">A wrong ETA is worse than no ETA.</p>
+              <p class="board__why">Forty real driver messages, with the right answer written by the dispatcher. The loop runs them before it ever runs a live one. Under the threshold it escalates and asks a follow up, which is a feature, not a failure. Autonomy is earned per message type, never granted once.</p>
+              <pre class="code"><code><span class="c-k">if</span> (confidence &lt; <span class="c-n">0.72</span>) <span class="c-k">return</span> escalate(reply, <span class="c-s">"ask for a number"</span>);</code></pre>
+            </div>
+          </li>
+
+          <li class="board__row" data-member="ng">
+            <button class="board__name" aria-expanded="false" aria-controls="m-ng" data-member-btn>
+              <span class="board__person">Andrew Ng</span>
+              <span class="board__role mono">the data loop</span>
+              <span class="board__mark" aria-hidden="true"></span>
+            </button>
+            <div class="board__memo" id="m-ng" hidden>
+              <p class="board__rule">Every human correction is a labelled example.</p>
+              <p class="board__why">The sheet is the dataset. When Dawn overrides an ETA, the original message and her correction are both kept. Twenty corrections a week is enough to find the pattern in the failures, and a better prompt is cheaper than a bigger model.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6 · WHAT £0 ACTUALLY BUYS ============ -->
+<section class="act flow" id="cost" data-act="flow" data-nav="cost" data-phase="£0">
+  <div class="split split--flow">
+    <div class="pane pane--hand">
+      <div class="pane__inner">
+        <p class="label">The bill</p>
+        <h2 class="display display--md">£0 a month,<br>ceilings named.</h2>
+        <table class="ledger">
+          <caption class="sr">Free tier ceilings for each tool in the loop</caption>
+          <thead>
+            <tr><th scope="col">Tool</th><th scope="col">Job</th><th scope="col">Ceiling</th></tr>
+          </thead>
+          <tbody>
+            <tr data-reveal><td>Gmail</td><td>trigger, draft</td><td class="num">100 sends a day</td></tr>
+            <tr data-reveal><td>Google Sheets</td><td>the single row</td><td class="num">10 million cells</td></tr>
+            <tr data-reveal><td>Apps Script</td><td>the glue</td><td class="num">90 min a day</td></tr>
+            <tr data-reveal><td>WhatsApp Cloud</td><td>driver outreach</td><td class="num">monthly free service allowance</td></tr>
+            <tr data-reveal><td>Telegram Bot API</td><td>driver outreach</td><td class="num">no charge, no approval</td></tr>
+            <tr data-reveal><td>Gemini free tier</td><td>multilingual parse</td><td class="num">rate limited, no card</td></tr>
+            <tr data-reveal><td>Slack</td><td>the late alert</td><td class="num">90 day history</td></tr>
+            <tr data-reveal><td>GitHub Pages</td><td>this page</td><td class="num">free for business use</td></tr>
+          </tbody>
+        </table>
+        <p class="aside mono">Read from each provider's published terms on 29 December 2026. They move. Re-check before you promise a ceiling to a customer.</p>
+      </div>
+    </div>
+
+    <div class="pane pane--loop">
+      <div class="pane__inner">
+        <p class="label label--accent">What breaks first</p>
+        <h2 class="display display--md">The limits are the design.</h2>
+        <ul class="limits">
+          <li data-reveal><span class="mono">01</span><div><strong>Six minutes per run.</strong> Apps Script kills a single execution at six minutes. The loop must finish a load in seconds or it is the wrong loop.</div></li>
+          <li data-reveal><span class="mono">02</span><div><strong>Template approval.</strong> WhatsApp business messages need approved templates. The first message to a new driver is the slow part, not the AI.</div></li>
+          <li data-reveal><span class="mono">03</span><div><strong>Rate limits at peak.</strong> A free tier is fine at 18:41 and uncertain at month end. The loop queues and retries, and says so in the row.</div></li>
+          <li data-reveal><span class="mono">04</span><div><strong>One human.</strong> The draft waits for Dawn. If Dawn is on the phone, the customer waits 90 seconds, not 47 minutes.</div></li>
+        </ul>
+        <p class="strike" data-reveal><span class="mono">Not built</span> portal &middot; driver app &middot; analytics &middot; fine tuning &middot; a second AI</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7 · THE COLLAPSE AND THE SANDBOX ============ -->
+<section class="act act--close" id="run" data-act="pin" data-nav="run" data-phase="run the night">
+  <div class="stage stage--close">
+    <div class="close__hand">
+      <div class="close__handinner">
+        <p class="label">By hand, the hour</p>
+        <p class="close__big">47<span class="mono">min</span></p>
+        <p class="close__small">Nine messages across four apps. One guess. The customer asked twice.</p>
+        <p class="close__strip mono">by hand</p>
+      </div>
+    </div>
+
+    <div class="close__sandbox">
+      <div class="sandbox__inner">
+        <header class="sb__head">
+          <p class="label label--accent">The sandbox</p>
+          <h2 class="display display--lg">Run the night.</h2>
+          <p class="sb__sub">Paste what the driver actually sent. The parser, the row, the alert and the draft all compute from the text, here, with no key and no server.</p>
+        </header>
+
+        <div class="sb__grid">
+          <form class="sb__form" data-form novalidate>
+            <label class="label" for="msg">The driver's message</label>
+            <textarea id="msg" data-msg rows="4" spellcheck="false">jestem po Stoke, zjazd 15, jakies 45 min do was, korek przy 16</textarea>
+            <div class="sb__presets" role="group" aria-label="Sample driver messages">
+              <button type="button" class="preset" data-preset="pl">Polish, with a number</button>
+              <button type="button" class="preset" data-preset="en">English, with a number</button>
+              <button type="button" class="preset" data-preset="vague">Polish, no number</button>
+              <button type="button" class="preset" data-preset="hedged">Hedged, so review</button>
+              <button type="button" class="preset" data-preset="delivered">Already there</button>
+            </div>
+            <button class="cta cta--wide" type="submit" data-run>Run the night</button>
+            <p class="sb__status mono" data-status role="status" aria-live="polite">Ready. Clock at 18:41.</p>
+            <p class="sb__note"><span class="mono">autonomy</span> The loop writes the row and the draft. It never sends. The send button belongs to Dawn, and the row says who signed it.</p>
+          </form>
+
+          <div class="sb__out" data-out>
+            <div class="out__block">
+              <div class="out__head mono"><span>1 &middot; parsed</span><span data-out-conf>confidence</span></div>
+              <div class="parse__typed parse__typed--out" data-out-json><p class="muted">Nothing parsed yet.</p></div>
+            </div>
+
+            <div class="out__block">
+              <div class="out__head mono"><span>2 &middot; the row</span><span>Sheets</span></div>
+              <table class="sheet sheet--out">
+                <tbody>
+                  <tr><th scope="row">ETA</th><td data-out-eta class="num">not yet</td></tr>
+                  <tr><th scope="row">Against booking</th><td data-out-late class="num">not known</td></tr>
+                  <tr><th scope="row">Status</th><td data-out-status>On the M6</td></tr>
+                  <tr><th scope="row">Last contact</th><td data-out-contact class="num">18:41</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="out__block">
+              <div class="out__head mono"><span>3 &middot; the draft</span><span data-out-gate>human sign off</span></div>
+              <p class="draft__subject" data-out-subject>No draft yet.</p>
+              <p class="draft__body" data-out-body>Run the night and the customer email is written from the parse, not from memory.</p>
+              <div class="out__actions">
+                <button class="ghost" type="button" data-copy>Copy draft</button>
+                <button class="ghost" type="button" data-approve disabled>Approve as Dawn</button>
+              </div>
+              <p class="sb__status mono" data-sent aria-live="polite"></p>
+            </div>
+
+            <p class="ops" data-out-ops hidden><span class="mono accent">#ops</span> <span data-out-ops-text></span></p>
+          </div>
+        </div>
+
+        <footer class="foot">
+          <p class="foot__line">Harding Freight, Marek and Priya are a sample operation. The parser and the arithmetic are real; the loads are not. No invented savings, no testimonials, no counters.</p>
+          <p class="foot__line mono">Built for £0 by a board of five. Type at the boundary: Matt Pocock. The glue: Tech With Tim. The human surface: Brad Traversy. The evals: Andrej Karpathy. The data loop: Andrew Ng.</p>
+        </footer>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="assets/js/night.js" defer></script>
+<script src="assets/js/engine.js" defer></script>
+</body>
+</html>
