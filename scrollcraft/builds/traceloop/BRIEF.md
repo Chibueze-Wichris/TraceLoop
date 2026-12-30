@@ -41,7 +41,7 @@ Carried in from the original brief and kept, because they are the job rather tha
 2. **Recognition.** The chase, on one ground and one column: the statement on the left, nine messages growing on the right, and one amber line at the end that says what the same hour cost the loop.
 3. **The cost.** Authored silence, full width: 47 / 11 / 4 / 2 / 1 reading across the page, and one sentence beneath.
 4. **The turn (peak).** The split returns, because here the comparison *is* the layout: one playhead from 18:41 to 19:28, the manual column filling with dead ends, the loop column resolving and stopping at 18:51.
-5. **Substance.** The board, one column: the five vetoes read across the page, then the five memos open one at a time beneath them.
+5. **The bill.** One warm ground: the eight tools and their free ceilings with the date they were read, then the price for one desk, what breaks first, and the same loop in both markets.
 6. **Commitment.** The manual half slides away and the visitor is handed an input.
 
 ## 4. The feeling curve (written before the acts existed)
@@ -93,13 +93,12 @@ It is bespoke code in the page (`setGate`, `scramble`, the `--u` jaw mapping), n
 | 2 Chase | `pin` + cued log, statement beside a log | the log grows while nothing is answered |
 | 3 Cost | `flow` + `count` (real scenario figures) | silence; numbers reading across an otherwise empty band |
 | 4 Loop | `pin` + a bespoke scroll playhead + pointer scrub + `count` | the peak: one clock, two columns, the largest span on the page |
-| 5 Board | `flow` + disclosure (accordion, keyboard) | information, short stagger, no cards |
-| 6 Cost of £0 | `flow` + `reveal` (staggered row wipes) | information, short stagger |
-| 7 Close | `pin` + transform-only door + live input | the collapse resolves into something the visitor operates |
+| 5 Bill | `flow` + `reveal` (staggered row wipes) | information, short stagger, and the only place the numbers are named |
+| 6 Close | `pin` + transform-only door + live input | the collapse resolves into something the visitor operates |
 
 Families used: parallax, pin, flow, count, reveal, plus two bespoke interactions (the playhead, the caliper). No family twice in a row. No `scrub` at all: there is no footage, and inventing one would have meant generating a world this brand does not need.
 
-Total: **6 acts, 10.0 viewport-heights at 1440 × 900** (measured: 9,041 px document, 900 px viewport; 9.9 at 1920 × 1080; 9.2 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.90**, board 0.99, close 2.10. On a phone: split 0.99, chase 0.93, quiet 0.67, loop 3.40, board 1.30, close 1.83.
+Total: **6 acts, 10.9 viewport-heights at 1440 × 900** (measured: 9,802 px document, 900 px viewport; 10.6 at 1920 × 1080; 10.0 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.90**, bill 1.83, close 2.10. On a phone: split 0.99, chase 0.93, quiet 0.67, loop 3.40, bill 2.18, close 1.75.
 
 **Where the split lives.** Only at the replay, and at the close, where it collapses. The head and the four middle acts are single-column, full-bleed sections on one ground each. The chrome agrees: on those acts the seam, the two margin labels and the caliper step back to nothing, so the page alternates between a divided frame and a whole one. Repeating the split for seven acts was the version this replaced (see §13).
 
@@ -220,3 +219,41 @@ because a centred message excerpt does not read like a message.
 still lands above the rail at every size; document 9,041 px (10.0vh) on the desktop and
 7,779 (9.2vh) on the phone. Contrast of the new strings 7.4:1 or better, no horizontal
 overflow, six rail stops, and the sandbox, replay, ruler and approve all still work.
+
+## 17. Revision, 29 December (fifth): the board leaves, the bill returns
+
+Two instructions arrived in the same turn, and they pull in opposite directions. The
+first took a whole act out; the second put a whole act back.
+
+**Out: the board.** The owner pasted the act back and said: *"Remove the part of this
+board report in the site, keep the site but remove that section."* That is the
+five-veto row plus the five member memos, and the footer line that credited the five.
+The reasoning in §16 holds here too: it argued with itself in public, in an engineer's
+voice, and a customer did not need it. The page now has no act that takes a position on
+how it was built.
+
+- `section#board` (5,994 bytes) deleted, with the footer credit.
+- `engine.js` lost the accordion block, `lightVeto`, and the `board` nav label.
+- The dead `.vetoes--row`, `.board__label`, `#board .aside` and `#board .board` rules
+  came out of `site.css` at the same time.
+
+**Back: the bill.** The owner then asked: *"Put the pricing page section in that same
+page."* The act returns exactly as it was in `1dd319c`: the eight-tool ledger with the
+date the ceilings were read, the who-pays paragraph, the two price points (£239 a
+month for one desk in the UK, $299 in the US; $699 to $1,499 for bigger operations),
+the two-market strip with the Laredo Hinglish example, and the what-breaks-first list.
+
+- `section#cost` restored between the replay and the close, `data-phase="£0"`.
+- `NAV_LABELS` carries `cost: "the bill"` again, and the clock rule pins 19:28 on the
+  bill as well as on the silence and the close.
+- The `.buy`, `.tiers`, `.tier__price`, `.markets` and `.market` blocks and their mobile
+  rules came back to `site.css`.
+- The US market came back with the act, which is where it lived.
+
+**Measured after:** six acts, 9,802 px document at 1440 × 900 (10.9vh), 11,473 at
+1920 × 1080 (10.6vh), 8,454 at 390 × 844 (10.0vh). Act spans at 1440: split 0.95,
+chase 1.46, quiet 0.59, **loop 3.90**, bill 1.83, close 2.10; on the phone split 0.99,
+chase 0.93, quiet 0.67, loop 3.40, bill 2.18, close 1.75. No horizontal overflow at
+1440, 1280, 1024, 390 or 1920, the CTA still above the rail at every size, six rail
+stops, the ruler, the approve gate and the escalation path all still work. Contrast of
+the restored strings 6.5:1 to 15.2:1. `scripts/test.mjs`: 21 of 21.

@@ -21,7 +21,7 @@
      ============================================================ */
   const NAV_LABELS = {
     split: "the gap", chase: "the chase", quiet: "47 minutes", loop: "the loop",
-    board: "the board", run: "run the night",
+    cost: "the bill", run: "run the night",
   };
   const sections = $$("[data-nav]");
   const railList = $("[data-rail]");
@@ -306,30 +306,6 @@
   }
 
   /* ============================================================
-     The board accordion
-     ============================================================ */
-  $$("[data-member-btn]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const row = btn.closest(".board__row");
-      const memo = document.getElementById(btn.getAttribute("aria-controls"));
-      const open = btn.getAttribute("aria-expanded") === "true";
-      btn.setAttribute("aria-expanded", String(!open));
-      row.classList.toggle("is-open", !open);
-      if (memo) memo.hidden = open;
-      lightVeto(open ? null : row.dataset.member);
-    });
-    btn.addEventListener("focus", () => {
-      const row = btn.closest(".board__row");
-      if (btn.getAttribute("aria-expanded") === "true") lightVeto(row.dataset.member);
-    });
-  });
-  function lightVeto(member) {
-    $$("[data-veto]").forEach((li) => li.classList.toggle("is-lit", li.dataset.veto === member));
-  }
-  const firstOpen = $('[data-member-btn][aria-expanded="true"]');
-  if (firstOpen) lightVeto(firstOpen.closest(".board__row").dataset.member);
-
-  /* ============================================================
      Reveals
      ============================================================ */
   $$("[data-reveal], .limits li, .ledger tr").forEach((n, i) => {
@@ -594,7 +570,7 @@
         if (s.getBoundingClientRect().top <= vh * 0.5) currentNav = s;
       });
       let clock = "18:41";
-      if (currentNav.id === "quiet" || currentNav.id === "board" || currentNav.id === "cost" || currentNav.id === "run") clock = "19:28";
+      if (currentNav.id === "quiet" || currentNav.id === "cost" || currentNav.id === "run") clock = "19:28";
       if (currentNav.id === "loop" || (loopRect.top <= vh * 0.55 && loopRect.bottom > vh * 0.45)) {
         const stageEl = $(".stage", loopSection);
         const travel = loopSection.offsetHeight - (stageEl ? stageEl.offsetHeight : vh);

@@ -32,7 +32,7 @@ The page also works from `file://`, since everything is relative and nothing is 
 2. **The chase.** Nine messages, two calls, one guess, on one ground: the statement on the left, the log growing on the right, and one amber line at the end for the hour the loop needed.
 3. **47 minutes.** What the hour cost, five figures reading across the page.
 4. **The same load, run twice.** The peak, and the only split left: one scrubable clock from 18:41 to 19:28 over two columns. The left fills with dead ends, the right resolves once and stops changing, and the caliper on the seam closes from ±38 minutes to ±4.
-5. **The board.** Five vetoes across the page, then five memos from five people, opened one at a time.
+5. **The bill.** What it costs to run against what it costs to buy, on one warm ground: the eight tools and their free ceilings with the date they were read, the price for one desk (£239 a month in the UK, $299 in the US), what breaks first, and the same loop in both markets.
 6. **Run the night.** A working sandbox: paste a driver's message in Polish, English or Hinglish, and the page parses it, writes the row, sets the ETA, decides the band, and drafts the customer email. Nothing is sent; the send button stays disabled until a human approves, and the status line says so.
 
 ## The demo
@@ -78,13 +78,13 @@ scripts/test.mjs        21 checks, including the five parser outcomes
 
 The key names are already in the Vercel project, empty and waiting: Settings, Environment Variables, https://vercel.com/wichriswealth-1859/traceloop-night/settings/environment-variables. Paste a value, redeploy, and `/api/health` flips that capability to `true`. `mode` turns from `unconfigured` to `production` once Gmail, Sheets, WhatsApp or Telegram is reachable.
 
-Auto-send is a switch, not a policy: `TRACELOOP_AUTO_SEND=off` by default, and when it is on the loop only sends on the auto band, stamping the row with `approved_by: auto`. Every key, scope and webhook is in [`docs/PRODUCTION.md`](docs/PRODUCTION.md); the audit table is in [`docs/supabase.sql`](docs/supabase.sql).
+Auto-send is a switch, not a policy: `TRACELOOP_AUTO_SEND=off` by default, and when it is on the loop only sends on the auto band, stamping the row with `approved_by: auto`. Every key, scope and webhook is in [`docs/PRODUCTION.md`](docs/PRODUCTION.md), and [`docs/KEYS-STEP-BY-STEP.md`](docs/KEYS-STEP-BY-STEP.md) walks through getting all 26 values, click by click, in plain language; the audit table is in [`docs/supabase.sql`](docs/supabase.sql).
 
 ## Accessibility and motion
 
 - Real text in markup, no text-in-canvas, no images of words.
 - Body contrast measured on the render at ≥4.5:1, including the dim microcopy.
-- The ruler is a `role="slider"` with arrow-key, Home and End support. The board is a disclosure set with `aria-expanded`. The rail is a nav of buttons. There is a skip link.
+- The ruler is a `role="slider"` with arrow-key, Home and End support. The rail is a nav of buttons. There is a skip link.
 - `prefers-reduced-motion: reduce` removes every scroll effect, shows every cued item at once, and leaves the page complete and readable: the replay still has its ruler, its rows and its draft.
 - No autoplaying video, no sound, no autofocus.
 
@@ -96,7 +96,7 @@ assets/css/site.css     all styles, one file, ground and instrument tokens at th
 shared/lanes.js         the UK and US lane tables
 shared/parse.js         the parser: minutes, place, language, confidence, band
 assets/js/night.js      sample night, draft copy, status mapping
-assets/js/engine.js     rail, cues, caliper, replay, ruler, board, sandbox, close
+assets/js/engine.js     rail, cues, caliper, replay, ruler, sandbox, close
 assets/fonts/           Archivo and JetBrains Mono, self-hosted, latin subsets
 lib/, api/              the production loop and its serverless endpoints
 scripts/                dev server, tests, one-time Google OAuth helper

@@ -212,87 +212,64 @@
   </div>
 </section>
 
-<!-- ============ 5 · THE BOARD ============ -->
-<section class="act act--single act--cool" id="board" data-act="flow" data-layout="single" data-nav="board" data-phase="the board">
+<!-- ============ 5 · THE BILL ============ -->
+<section class="act act--single act--warm" id="cost" data-act="flow" data-layout="single" data-nav="cost" data-phase="£0">
   <div class="wrap">
     <header class="single__head">
-      <p class="label label--accent">Five people, five vetoes</p>
-      <h2 class="display display--lg">Everything the board would not let us build.</h2>
+      <p class="label">The bill</p>
+      <h2 class="display display--lg">£0 a month, ceilings named.</h2>
     </header>
-        <ol class="vetoes vetoes--row" data-vetoes>
-          <li data-veto="pocock"><span class="mono">01</span> Free text in a status cell.</li>
-          <li data-veto="tim"><span class="mono">02</span> A portal the driver has to learn.</li>
-          <li data-veto="brad"><span class="mono">03</span> A dashboard nobody opens twice.</li>
-          <li data-veto="karpathy"><span class="mono">04</span> Sending without a person, on day one.</li>
-          <li data-veto="ng"><span class="mono">05</span> Fine tuning before the data is clean.</li>
-        </ol>
-    <p class="aside">Memos are written in the public teaching style of each person. They are not quotations.</p>
-    <p class="label label--accent board__label">The board</p>
-<ul class="board">
-          <li class="board__row" data-member="pocock">
-            <button class="board__name" aria-expanded="true" aria-controls="m-pocock" data-member-btn>
-              <span class="board__person">Matt Pocock</span>
-              <span class="board__role mono">types at the boundary</span>
-              <span class="board__mark" aria-hidden="true"></span>
-            </button>
-            <div class="board__memo" id="m-pocock">
-              <p class="board__rule">A reply is typed, or it is not a reply.</p>
-              <pre class="code"><code><span class="c-k">type</span> DriverReply =
-  | { <span class="c-p">kind</span>: <span class="c-s">"eta"</span>; minutes: <span class="c-n">45</span>; place: <span class="c-s">"Stoke"</span> }
-  | { <span class="c-p">kind</span>: <span class="c-s">"unknown"</span>; why: <span class="c-s">"no number"</span> };</code></pre>
-              <p class="board__why">The parser returns one of two shapes. Anything that fails the shape becomes a question to the driver, not an ETA on a customer's screen.</p>
-            </div>
-          </li>
+<table class="ledger">
+            <caption class="sr">Free tier ceilings for each tool in the loop</caption>
+            <thead>
+              <tr><th scope="col">Tool</th><th scope="col">Job</th><th scope="col">Ceiling</th></tr>
+            </thead>
+            <tbody>
+              <tr data-reveal><td>Gmail</td><td>trigger, draft</td><td class="num">100 sends a day</td></tr>
+              <tr data-reveal><td>Google Sheets</td><td>the single row</td><td class="num">10 million cells</td></tr>
+              <tr data-reveal><td>Apps Script</td><td>the glue</td><td class="num">90 min a day</td></tr>
+              <tr data-reveal><td>WhatsApp Cloud</td><td>driver outreach</td><td class="num">monthly free service allowance</td></tr>
+              <tr data-reveal><td>Telegram Bot API</td><td>driver outreach</td><td class="num">no charge, no approval</td></tr>
+              <tr data-reveal><td>Gemini free tier</td><td>multilingual parse</td><td class="num">rate limited, no card</td></tr>
+              <tr data-reveal><td>Slack or Teams</td><td>the late alert</td><td class="num">90 day history, no per message fee</td></tr>
+              <tr data-reveal><td>GitHub Pages</td><td>this page</td><td class="num">free for business use</td></tr>
+            </tbody>
+    </table>
+    <p class="aside mono">Read from each provider's published terms on 29 December 2026. They move. Re-check before you promise a ceiling to a customer.</p>
 
-          <li class="board__row" data-member="tim">
-            <button class="board__name" aria-expanded="false" aria-controls="m-tim" data-member-btn>
-              <span class="board__person">Tech With Tim</span>
-              <span class="board__role mono">the glue</span>
-              <span class="board__mark" aria-hidden="true"></span>
-            </button>
-            <div class="board__memo" id="m-tim" hidden>
-              <p class="board__rule">One file, free tier, running before lunch.</p>
-              <p class="board__why">The whole loop is a single Apps Script file: Gmail trigger, Sheet lookup, channel send, parse, write, draft. No framework, no build step, no server to keep alive. If a step cannot run in a free tier at 18:41 on a Friday, it does not belong in the loop.</p>
-            </div>
-          </li>
+    <div class="buy">
+      <div class="buy__who">
+        <p class="label label--accent">Who pays</p>
+        <h3 class="display display--md">&pound;0 to run it. &pound;239 to buy it.</h3>
+        <p class="buy__lede">The customer service lead at a broker or forwarder signs this, not the dispatcher. You are paying for the seat that ends the 47 minutes, not for the software that runs it. Every row above is the seller's cost, and it is nothing.</p>
+      </div>
+      <table class="tiers">
+        <caption class="sr">The price in both markets, as published by the owner</caption>
+        <thead><tr><th scope="col">Plan</th><th scope="col">A month</th><th scope="col">Covers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">One desk</th><td class="tier__price"><span class="num">&pound;239</span> <span class="mono muted">(UK)</span> <span class="mono muted">or</span> <span class="num">$299</span> <span class="mono muted">(US)</span></td><td>up to 300 loads, one dispatcher desk</td></tr>
+          <tr><th scope="row">Bigger operations</th><td class="tier__price"><span class="num">$699</span> <span class="mono muted">to</span> <span class="num">$1,499</span> <span class="mono muted">(US list)</span></td><td>more desks and more loads, quoted in sterling in the UK</td></tr>
+        </tbody>
+      </table>
+      <p class="aside aside--buy mono">Prices as published on 29 December 2026. No discount, no annual lock in, no per message fee. The free tiers above are what it costs to run, not what it costs to buy.</p>
+      <p class="buy__cta"><a class="buy__link" href="#run">Run the night, then read the row it writes</a></p>
 
-          <li class="board__row" data-member="brad">
-            <button class="board__name" aria-expanded="false" aria-controls="m-brad" data-member-btn>
-              <span class="board__person">Brad Traversy</span>
-              <span class="board__role mono">the human surface</span>
-              <span class="board__mark" aria-hidden="true"></span>
-            </button>
-            <div class="board__memo" id="m-brad" hidden>
-              <p class="board__rule">The dispatcher never opens a new tab.</p>
-              <p class="board__why">The queue is the sheet they already have open, with two extra columns: draft, and approved. The state machine is four words wide. Draft, reviewed, sent, escalated. Every one of them is visible in a cell, so trust arrives before autonomy does.</p>
-            </div>
-          </li>
-
-          <li class="board__row" data-member="karpathy">
-            <button class="board__name" aria-expanded="false" aria-controls="m-karpathy" data-member-btn>
-              <span class="board__person">Andrej Karpathy</span>
-              <span class="board__role mono">the evals</span>
-              <span class="board__mark" aria-hidden="true"></span>
-            </button>
-            <div class="board__memo" id="m-karpathy" hidden>
-              <p class="board__rule">A wrong ETA is worse than no ETA.</p>
-              <p class="board__why">Forty real driver messages, with the right answer written by the dispatcher. The loop runs them before it ever runs a live one. Under the threshold it escalates and asks a follow up, which is a feature, not a failure. Autonomy is earned per message type, never granted once. The send is the same: a switch, off on day one, on per message type once the labels agree, and the row records the day it was turned on.</p>
-              <pre class="code"><code><span class="c-k">if</span> (confidence &lt; <span class="c-n">0.72</span>) <span class="c-k">return</span> escalate(reply, <span class="c-s">"ask for a number"</span>);</code></pre>
-            </div>
-          </li>
-
-          <li class="board__row" data-member="ng">
-            <button class="board__name" aria-expanded="false" aria-controls="m-ng" data-member-btn>
-              <span class="board__person">Andrew Ng</span>
-              <span class="board__role mono">the data loop</span>
-              <span class="board__mark" aria-hidden="true"></span>
-            </button>
-            <div class="board__memo" id="m-ng" hidden>
-              <p class="board__rule">Every human correction is a labelled example.</p>
-              <p class="board__why">The sheet is the dataset. When Dawn overrides an ETA, the original message and her correction are both kept. Twenty corrections a week is enough to find the pattern in the failures, and a better prompt is cheaper than a bigger model.</p>
-            </div>
-          </li>
+      <div class="markets">
+        <p class="market"><span class="mono accent">UK</span> Harding Freight, Leicester. 18:41, TRL 4482, DIRFT to Trafford Park. The driver answers on WhatsApp, in Polish.</p>
+        <p class="market"><span class="mono accent">US</span> DEMO 7741, Laredo to Dallas. 11:41 on I-35. The driver answers on WhatsApp, in Hinglish: &ldquo;bhai, Waxahachie se nikal gaya, 40 minute&rdquo;. Same loop, same row, a different road.</p>
+      </div>
+    </div>
+    <div class="cost__limits">
+      <p class="label label--accent">What breaks first</p>
+      <h3 class="display display--md">The limits are the design.</h3>
+      <ul class="limits limits--two">
+          <li data-reveal><span class="mono">01</span><div><strong>Six minutes per run.</strong> Apps Script kills a single execution at six minutes. The loop must finish a load in seconds or it is the wrong loop.</div></li>
+          <li data-reveal><span class="mono">02</span><div><strong>Template approval.</strong> WhatsApp business messages need approved templates. The first message to a new driver is the slow part, not the AI.</div></li>
+          <li data-reveal><span class="mono">03</span><div><strong>Rate limits at peak.</strong> A free tier is fine at 18:41 and uncertain at month end. The loop queues and retries, and says so in the row.</div></li>
+          <li data-reveal><span class="mono">04</span><div><strong>One human.</strong> The draft waits for Dawn. If Dawn is on the phone, the customer waits 90 seconds, not 47 minutes.</div></li>
         </ul>
+      <p class="strike" data-reveal><span class="mono">Not built</span> portal &middot; driver app &middot; analytics &middot; fine tuning &middot; a second AI</p>
+    </div>
   </div>
 </section>
 
@@ -368,7 +345,6 @@
         <footer class="foot">
           <p class="foot__line">Harding Freight, Marek and Priya are a sample operation. The parser and the arithmetic are real; the loads are not. No invented savings, no testimonials, no counters.</p>
           <p class="foot__line mono">Production runs the same parser at /api/parse, behind your own keys. See docs/PRODUCTION.md.</p>
-          <p class="foot__line mono">Built for £0 by a board of five. Type at the boundary: Matt Pocock. The glue: Tech With Tim. The human surface: Brad Traversy. The evals: Andrej Karpathy. The data loop: Andrew Ng.</p>
         </footer>
       </div>
     </div>
