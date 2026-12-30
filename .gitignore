@@ -1,2 +1,8 @@
 # verification artifacts, not part of the site
 lab/
+
+# local secrets, never committed
+.env
+.env.*
+!.env.example
+.vercel

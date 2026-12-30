@@ -29,6 +29,8 @@ Carried in from the original brief and kept, because they are the job rather tha
 
 **What the visitor does next.** Presses **Run the night**. One label, used in the hero, in the sandbox, and on the rail.
 
+**Who pays, and how much.** The customer service lead at a broker or forwarder, not the dispatcher. £239 or $299 a month for one desk and up to 300 loads, $699 to $1,499 above that, quoted in sterling in the UK. The bill act says so in its own words, because a page whose loudest number is £0 reads as free.
+
 **What already existed.** Nothing. No brand kit, no photography, no product shots, no logo. The page is therefore type, real markup and computed state: no generated imagery, no stock, no fake screenshots.
 
 **Art direction.** Dense quayside ops: two grounds, one amber accent, Archivo for voice, JetBrains Mono for instruments. No violet, no cream-and-brass, no glass decoration.
@@ -40,7 +42,7 @@ Carried in from the original brief and kept, because they are the job rather tha
 3. **The cost.** Authored silence, full width: 47 / 11 / 4 / 2 / 1 reading across the page, and one sentence beneath.
 4. **The turn (peak).** The split returns, because here the comparison *is* the layout: one playhead from 18:41 to 19:28, the manual column filling with dead ends, the loop column resolving and stopping at 18:51.
 5. **Substance.** The board, one column: the five vetoes read across the page, then the five memos open one at a time beneath them.
-6. **Range.** What £0 buys, one column: the ledger as a full-width bill, then the ceilings that break first.
+6. **Range.** What it costs to run, then to buy, one column: the ledger as a full-width bill, then who pays and the two price points, then the same loop in both markets (Leicester at 18:41, Laredo at 11:41), then the ceilings that break first.
 7. **Commitment.** The manual half slides away and the visitor is handed an input.
 
 ## 4. The feeling curve (written before the acts existed)
@@ -98,7 +100,7 @@ It is bespoke code in the page (`setGate`, `scramble`, the `--u` jaw mapping), n
 
 Families used: parallax, pin, flow, count, reveal, plus two bespoke interactions (the playhead, the caliper). No family twice in a row. No `scrub` at all: there is no footage, and inventing one would have meant generating a world this brand does not need.
 
-Total: **7 acts, 11.2 viewport-heights at 1440 × 900** (measured: 10,036 px document, 900 px viewport; 11.0 at 1920 × 1080; 11.2 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.9**, board 0.97, cost 1.13, close 2.10.
+Total: **7 acts, 11.9 viewport-heights at 1440 × 900** (measured: 10,688 px document, 900 px viewport; 11.5 at 1920 × 1080; 11.4 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.90**, board 0.99, cost 1.83, close 2.10. On a phone: split 1.01, chase 0.93, quiet 0.67, loop 3.40, board 1.30, cost 2.18, close 1.83.
 
 **Where the split lives.** Only at the replay, and at the close, where it collapses. The head and the four middle acts are single-column, full-bleed sections on one ground each. The chrome agrees: on those acts the seam, the two margin labels and the caliper step back to nothing, so the page alternates between a divided frame and a whole one. Repeating the split for seven acts was the version this replaced (see §13).
 
@@ -114,7 +116,9 @@ The registry (`scrollcraft/FINGERPRINTS.md`) was empty before this build, so the
 
 ## 12. Verification, and its limits
 
-Verified with headless Chromium (Playwright) at 390 × 844, 1024 × 768, 1280 × 800, 1440 × 900 and 1920 × 1080: layout, no horizontal overflow, hero headlines at two lines, the sandbox fitting without an inner scroll at every size, the act sequence and spans, the parser's five sample outcomes, the board accordion and its tied veto, the ruler drag and arrow keys, the rail jumps, the sandbox's approve and copy states, reduced motion, and a tab-order pass.
+Verified with headless Chromium (Playwright) at 390 × 844, 1024 × 768, 1280 × 800, 1440 × 900 and 1920 × 1080: layout, no horizontal overflow, hero headlines at two lines, the sandbox fitting without an inner scroll at every size, the act sequence and spans, the parser's five sample outcomes, the board accordion and its tied veto, the ruler drag and arrow keys, the rail jumps, the sandbox's approve and copy states, reduced motion, and a tab-order pass. The head, the price band and the market strip were measured after the revision: head 854 px at 1440 (one stage), 850 at 390, and every new string sampled at 7.4:1 or better.
+
+The parser and the loop are also covered by `node scripts/test.mjs`: 21 checks over the five sample messages, both lanes, the draft copy, the row write, auto-send staying off, the token and signature refusals, and the public endpoints.
 
 Not verified: a physical iPhone or Android device (no real video is used, so the usual iOS clip lifecycle does not apply, but touch scrolling and Low Power Mode were not tested), Safari and Firefox rendering, and any automation on a real phone. Screen-reader output was not tested with a real user.
 
@@ -146,3 +150,41 @@ What changed:
 - The pointer depth survives: the grid plane still moves under the cursor, and the slips drift with it.
 
 The split now exists in exactly one place, the replay, plus the close, where it closes.
+
+## 15. Revision, 29 December (third): back to the original, and a server
+
+The owner compared the page to the original product note and found three drifts, then
+asked for the drifts fixed and for the loop to be connectable to real keys.
+
+**The drifts, as named:**
+
+1. **No price and no buyer.** The page argued to the dispatcher and never asked anyone
+   for money. Now the first screen carries "for the customer service lead · £239 or
+   $299 a month" beside the label, and the bill act carries the full band: £0 to run it,
+   £239 to buy it, one desk at 300 loads, $699 to $1,499 above, plus the line that the
+   free tiers are the seller's cost and not the buyer's.
+2. **The US half was missing.** No dollar sign, no US broker, no South Asian driver. The
+   bill act now sets the two markets side by side, and the parser gained a second lane
+   table, Laredo to Dallas on I-35, with Hinglish detection. `/api/parse` takes
+   `{"lane":"us"}` and returns 12:21 against a 12:15 booking: six minutes late, same
+   bands, same row.
+3. **"Never auto-send" was mine, not the owner's.** The veto is now "Sending without a
+   person, on day one", and the send is a switch: `TRACELOOP_AUTO_SEND=off` by default,
+   on per message type, and the row records the day it changed. The demo keeps the
+   switch off and says so.
+
+**Also fixed:** Microsoft Teams is named next to Slack in the ledger, in the runbook and
+in the alert provider, so the alert is Slack or Teams, not Slack.
+
+**The server.** The loop behind the page is now real code in this repo: `shared/parse.js`
+is one parser, imported by the page and by the API, so "the sandbox is real" survives
+contact with production. `lib/` holds the pipeline, the draft writer, the sheet store and
+seven provider adapters (Gmail, Sheets, WhatsApp Cloud, Telegram, Slack and Teams,
+Gemini). `api/` exposes parse, loads, approve, chase and two webhooks, each with its own
+auth: bearer for the admin calls, HMAC for WhatsApp, a secret header for Telegram, a cron
+secret for the chase. Keys live in environment variables only, `.env.example` lists every
+one, and `docs/PRODUCTION.md` is the runbook from empty project to first live message.
+
+**Deliberately still true:** the page itself makes no network call at runtime, and the
+demo needs no key. The production loop is a second surface on the same parser, not a
+rewrite of the first.

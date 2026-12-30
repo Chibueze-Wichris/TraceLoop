@@ -1,9 +1,13 @@
-/* TraceLoop · the night, and the parser.
-   Sample scenario: one load, one driver, one customer, 47 minutes.
-   Everything below computes. Nothing is fetched, stored or sent anywhere. */
+/* TraceLoop · the night.
+   The sample scenario: one load, one driver, one customer, 47 minutes.
+   The parser itself lives in shared/parse.js, which the API imports too, so the
+   sandbox on this page and the server behind /api/parse cannot drift apart.
+   Everything here computes. Nothing is fetched, stored or sent anywhere. */
 
 (function () {
   "use strict";
+
+  const core = window.TraceLoopParse;
 
   /* ---------- the sample night ---------- */
   const NIGHT = {
@@ -12,6 +16,7 @@
     customer: "Priya, Northgate Interiors",
     lane: "DIRFT \u2192 Trafford Park",
     bookedMin: 19,          /* 19:00, which is 19 minutes after 18:41 */
+    booking: "19:00",
     startClock: "18:41",
     endMin: 47,             /* 19:28 */
   };
@@ -43,181 +48,18 @@
   ];
 
   /* ---------- time ---------- */
-  function addMinutes(clock, mins) {
-    const [h, m] = clock.split(":").map(Number);
-    const total = h * 60 + m + Math.round(mins);
-    const hh = Math.floor((total % 1440) / 60);
-    const mm = total % 60;
-    return String(hh).padStart(2, "0") + ":" + String(mm).padStart(2, "0");
-  }
+  const addMinutes = core.addMinutes;
+  const minDiff = core.minDiff;
   const at = (mins) => addMinutes(NIGHT.startClock, mins);
+  const etaFrom = (minutes) => (minutes == null ? null : addMinutes(NIGHT.startClock, minutes));
 
-  function etaFrom(minutes) {
-    if (minutes == null) return null;
-    return addMinutes(NIGHT.startClock, minutes);
-  }
-
-  function minDiff(a, b) {
-    const p = (s) => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
-    return p(a) - p(b);
-  }
-
-  /* ---------- the lane, northbound on the M6 ---------- */
-  const PLACES = [
-    { keys: ["trafford", "trafford park", "m17", "old trafford"], label: "Trafford Park", remaining: 4 },
-    { keys: ["manchester", "manchester city"], label: "Manchester", remaining: 9 },
-    { keys: ["warrington", "m62", "j21", "j21a"], label: "Warrington, M6 J21", remaining: 14 },
-    { keys: ["knutsford", "j19", "j18", "mobberley"], label: "Knutsford, M6 J19", remaining: 19 },
-    { keys: ["crewe", "j16", "junction 16"], label: "Crewe, M6 J16", remaining: 32 },
-    { keys: ["stoke", "stoke-on-trent", "j15", "junction 15", "keele"], label: "past Stoke, M6 J15", remaining: 45 },
-    { keys: ["stafford", "j14", "junction 14"], label: "Stafford, M6 J14", remaining: 57 },
-    { keys: ["walsall", "j10", "junction 10"], label: "Walsall, M6 J10", remaining: 78 },
-    { keys: ["birmingham", "bham", "brum", "m5", "j7"], label: "Birmingham, M6 J7", remaining: 94 },
-    { keys: ["rugby", "m6 j1", "j1"], label: "Rugby, M6 J1", remaining: 104 },
-    { keys: ["daventry", "dirft", "j18 m1"], label: "DIRFT, Daventry", remaining: 138 },
-    { keys: ["lutterworth", "magna park"], label: "Magna Park", remaining: 142 },
-  ];
-
-  const NUMBER_WORDS = {
-    jeden: 1, jedna: 1, dwa: 2, dwie: 2, trzy: 3, cztery: 4, piec: 5, szesc: 6, siedem: 7,
-    osiem: 8, dziewiec: 9, dziesiec: 10, jedenascie: 11, dwanascie: 12, pietnascie: 15,
-    dwadziescia: 20, trzydziesci: 30, czterdziesci: 40, piecdziesiat: 50,
-    one: 1, two: 2, three: 3, four: 4, five: 5, ten: 10, fifteen: 15, twenty: 20,
-    thirty: 30, forty: 40, fortyfive: 45, fifty: 50, sixty: 60,
-  };
-
-  const HEDGES = ["chyba", "moze byc", "przypuszczam", "maybe", "probably", "i think", "not sure", "guess"];
-
-  const TRAFFIC = ["korek", "korku", "traffic", "slow", "stoj", "jam", "roadworks", "zamkniet",
-    "accident", "wypadek", "held", "delay", "opoznien"];
-
-  const ARRIVED = ["na miejscu", "pod brama", "jestem na miejscu", "arrived", "at the gate", "on site",
-    "tipped", "delivered", "rozladunek", "roz\u0142adunek", "podjechalem", "podjecha\u0142em"];
-
-  function normalise(raw) {
-    return String(raw || "")
-      .toLowerCase()
-      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")   /* strip diacritics */
-      .replace(/[\u0142]/g, "l")                            /* polish l with stroke */
-      .replace(/\s+/g, " ")
-      .trim();
-  }
-
-  function detectLanguage(norm, raw) {
-    if (/[\u0105\u0107\u0119\u0142\u0144\u00f3\u015b\u017a\u017c]/i.test(raw)) return "pl";
-    if (/\b(jestem|jakies|minut|korek|zjazd|godz|dzieki|prosze|bede|jade)\b/.test(norm)) return "pl";
-    if (/\b(var|dakika|geliyorum|tamam)\b/.test(norm)) return "tr";
-    if (/\b(ich|bin|minuten|unterwegs)\b/.test(norm)) return "de";
-    return "en";
-  }
-
-  function findMinutes(norm) {
-    /* "45 min", "45 minut", "45minz", "45 m", "za 40", "40 minutes" */
-    let m = norm.match(/(\d{1,3})\s*(?:min|minut|minz|mins|minutes?|m\b)/);
-    if (m) return { value: Math.min(600, parseInt(m[1], 10)), evidence: m[0] };
-    m = norm.match(/\bza\s+(\d{1,3})\b/);
-    if (m) return { value: Math.min(600, parseInt(m[1], 10)), evidence: m[0] };
-    m = norm.match(/\b(?:o\s+)?(\d{1,2})(?:[:.](\d{2}))?\s*(?:h|godz)/);
-    if (m) return { value: parseInt(m[1], 10) * 60 + (m[2] ? parseInt(m[2], 10) : 0), evidence: m[0] };
-    if (/\bpol godziny\b|\bhalf an hour\b|\b30 min\b/.test(norm)) return { value: 30, evidence: "pol godziny" };
-    const words = norm.split(/[^a-z]+/).filter(Boolean);
-    for (const w of words) {
-      if (NUMBER_WORDS[w] != null && /\b(min|minut|minutes|godz)\b/.test(norm)) {
-        return { value: NUMBER_WORDS[w], evidence: w };
-      }
-    }
-    return null;
-  }
-
-  function findPlace(norm) {
-    let best = null;
-    for (const p of PLACES) {
-      for (const key of p.keys) {
-        const i = norm.indexOf(key);
-        if (i > -1 && (!best || key.length > best.key.length)) best = { key, place: p, index: i };
-      }
-    }
-    return best;
-  }
-
-  function findAny(norm, list) {
-    for (const w of list) if (norm.includes(w)) return w;
-    return null;
-  }
-
-  /* ---------- the parse ---------- */
+  /* ---------- the parse, plus the copy this scenario writes ---------- */
   function parse(raw, opts) {
-    const options = Object.assign({ base: NIGHT.startClock }, opts || {});
-    const norm = normalise(raw);
-    const language = detectLanguage(norm, raw);
-    const evidence = [];
-    const mins = findMinutes(norm);
-    const place = findPlace(norm);
-    const hedge = findAny(norm, HEDGES);
-    const traffic = findAny(norm, TRAFFIC);
-    const arrived = findAny(norm, ARRIVED);
-
-    if (mins) evidence.push({ at: mins.evidence, means: "a number, in minutes" });
-    if (place) evidence.push({ at: place.key, means: place.place.label });
-    if (hedge) evidence.push({ at: hedge, means: "hedged, so not a promise" });
-    if (traffic) evidence.push({ at: traffic, means: "traffic, so slower than plan" });
-    if (arrived) evidence.push({ at: arrived, means: "already on site" });
-
-    let confidence = 0.2;
-    if (arrived) confidence = Math.max(confidence, 0.82);
-    if (mins) confidence += 0.34;
-    if (place) confidence += 0.24;
-    if (arrived) confidence += 0.12;
-    if (traffic) confidence += 0.04;
-    if (hedge) confidence -= 0.14;
-    if (!hedge && (mins || arrived)) confidence += 0.08;
-    if (!norm) confidence = 0;
-    confidence = Math.max(0, Math.min(0.97, Math.round(confidence * 100) / 100));
-
-    /* minutes: the driver's number, or the lane table, or nothing */
-    let minutes = mins ? mins.value : null;
-    let source = mins ? "driver" : null;
-    if (minutes == null && place && !arrived) {
-      minutes = place.place.remaining;
-      source = "lane table";
-    }
-    if (arrived) {
-      minutes = 0;
-      source = "on site";
-    }
-
-    const eta = minutes == null ? null : addMinutes(options.base, minutes);
-    const lateBy = eta == null || arrived ? null : minDiff(eta, "19:00");
-
-    let kind = "unknown";
-    if (arrived) kind = "arrived";
-    else if (eta != null && confidence >= 0.5) kind = "eta";
-
-    let band = "escalate";
-    if (confidence >= 0.72) band = "auto";
-    else if (confidence >= 0.5) band = "review";
-
-    const tolerance = arrived ? 2 : confidence >= 0.72 ? 4 : confidence >= 0.5 ? 9 : 45;
-
-    const out = {
-      kind,
-      minutes,
-      place: place ? place.place.label : null,
-      traffic: Boolean(traffic),
-      language,
-      confidence,
-      evidence,
-      eta,
-      lateBy,
-      band,
-      tolerance,
-      source,
-      at: options.base,
-    };
-    out.draft = draftFor(out, raw);
-    out.ops = opsFor(out);
-    out.status = statusFor(out);
-    return out;
+    const plan = core.analyse(raw, Object.assign({ base: NIGHT.startClock, booking: NIGHT.booking }, opts || {}));
+    plan.draft = draftFor(plan, raw);
+    plan.ops = opsFor(plan);
+    plan.status = statusFor(plan);
+    return plan;
   }
 
   function statusFor(p) {
@@ -307,5 +149,11 @@
     delivered: "jestem na miejscu, pod brama, czekam na rozladunek",
   };
 
-  window.TraceLoop = { NIGHT, HAND, LOOP, PRESETS, parse, stateAt, addMinutes, at, etaFrom, normalise };
+  window.TraceLoop = {
+    NIGHT, HAND, LOOP, PRESETS, parse, stateAt,
+    addMinutes, at, etaFrom, minDiff,
+    normalise: core.normalise,
+    analyse: core.analyse,
+    lanes: core.lanes,
+  };
 })();
