@@ -77,6 +77,8 @@ scripts/test.mjs        21 checks, including the five parser outcomes
 | GET, POST | `/api/webhooks/whatsapp` | Meta signature |
 | POST | `/api/webhooks/telegram` | secret token |
 
+The key names are already in the Vercel project, empty and waiting: Settings, Environment Variables, https://vercel.com/wichriswealth-1859/traceloop-night/settings/environment-variables. Paste a value, redeploy, and `/api/health` flips that capability to `true`. `mode` turns from `unconfigured` to `production` once Gmail, Sheets, WhatsApp or Telegram is reachable.
+
 Auto-send is a switch, not a policy: `TRACELOOP_AUTO_SEND=off` by default, and when it is on the loop only sends on the auto band, stamping the row with `approved_by: auto`. Every key, scope and webhook is in [`docs/PRODUCTION.md`](docs/PRODUCTION.md); the audit table is in [`docs/supabase.sql`](docs/supabase.sql).
 
 ## Accessibility and motion
