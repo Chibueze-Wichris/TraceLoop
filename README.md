@@ -33,8 +33,7 @@ The page also works from `file://`, since everything is relative and nothing is 
 3. **47 minutes.** What the hour cost, five figures reading across the page.
 4. **The same load, run twice.** The peak, and the only split left: one scrubable clock from 18:41 to 19:28 over two columns. The left fills with dead ends, the right resolves once and stops changing, and the caliper on the seam closes from ±38 minutes to ±4.
 5. **The board.** Five vetoes across the page, then five memos from five people, opened one at a time.
-6. **What it costs to run, and to buy.** The ledger of free ceilings as a full-width bill, then who pays: the customer service lead at a broker or forwarder, £239 or $299 a month for one desk and 300 loads, $699 to $1,499 above that. Two markets on the same loop: Harding Freight in Leicester at 18:41, and a Laredo to Dallas load at 11:41 where the driver answers in Hinglish. Then what breaks first.
-7. **Run the night.** A working sandbox: paste a driver's message in Polish, English or Hinglish, and the page parses it, writes the row, sets the ETA, decides the band, and drafts the customer email. Nothing is sent; the send button stays disabled until a human approves, and the status line says so.
+6. **Run the night.** A working sandbox: paste a driver's message in Polish, English or Hinglish, and the page parses it, writes the row, sets the ETA, decides the band, and drafts the customer email. Nothing is sent; the send button stays disabled until a human approves, and the status line says so.
 
 ## The demo
 
@@ -50,9 +49,9 @@ Five presets, all real parser paths:
 
 The parser lives in `shared/parse.js`, with the lane tables in `shared/lanes.js`. It is one file, loaded by the page and required by the API, so the sandbox and the server cannot drift apart. The demo scenario and its copy are in `assets/js/night.js`; the page behaviour is in `assets/js/engine.js`.
 
-## The £0 stack it argues for
+## The stack behind it
 
-Gmail trigger → Google Sheets as the single source of truth → Apps Script → WhatsApp or Telegram → Slack → Gemini free tier → a Gmail draft in shadow mode. The board section prints the ceilings these come with and the date they were read (29 December 2026). Nothing on the page claims a plan, a licence or a metric beyond that.
+Gmail trigger → Google Sheets as the single source of truth → Apps Script or the API in this repo → WhatsApp or Telegram → Slack or Teams → a Gmail draft a person signs. The free-tier ceilings the loop was designed against are in the build brief and in the runbook, not on the page: the page is for the person who has the hour, not for the person auditing the invoice. Nothing on the page claims a plan, a licence or a metric.
 
 ## Production
 

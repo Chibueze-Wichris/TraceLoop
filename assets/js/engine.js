@@ -17,11 +17,11 @@
   const smooth = (t) => t * t * (3 - 2 * t);
 
   /* ============================================================
-     The rail: seven stops, stamped as they are passed.
+     The rail: six stops, stamped as they are passed.
      ============================================================ */
   const NAV_LABELS = {
     split: "the gap", chase: "the chase", quiet: "47 minutes", loop: "the loop",
-    board: "the board", cost: "\u00a30", run: "run the night",
+    board: "the board", run: "run the night",
   };
   const sections = $$("[data-nav]");
   const railList = $("[data-rail]");

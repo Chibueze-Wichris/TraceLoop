@@ -29,7 +29,7 @@ Carried in from the original brief and kept, because they are the job rather tha
 
 **What the visitor does next.** Presses **Run the night**. One label, used in the hero, in the sandbox, and on the rail.
 
-**Who pays, and how much.** The customer service lead at a broker or forwarder, not the dispatcher. £239 or $299 a month for one desk and up to 300 loads, $699 to $1,499 above that, quoted in sterling in the UK. The bill act says so in its own words, because a page whose loudest number is £0 reads as free.
+**Who it is for.** The customer service lead at a broker or forwarder, not the dispatcher. The head says so in one line under the label. The price is not on the page: the page is for the person with the hour, and the invoice is a conversation with the buyer (§16).
 
 **What already existed.** Nothing. No brand kit, no photography, no product shots, no logo. The page is therefore type, real markup and computed state: no generated imagery, no stock, no fake screenshots.
 
@@ -42,8 +42,7 @@ Carried in from the original brief and kept, because they are the job rather tha
 3. **The cost.** Authored silence, full width: 47 / 11 / 4 / 2 / 1 reading across the page, and one sentence beneath.
 4. **The turn (peak).** The split returns, because here the comparison *is* the layout: one playhead from 18:41 to 19:28, the manual column filling with dead ends, the loop column resolving and stopping at 18:51.
 5. **Substance.** The board, one column: the five vetoes read across the page, then the five memos open one at a time beneath them.
-6. **Range.** What it costs to run, then to buy, one column: the ledger as a full-width bill, then who pays and the two price points, then the same loop in both markets (Leicester at 18:41, Laredo at 11:41), then the ceilings that break first.
-7. **Commitment.** The manual half slides away and the visitor is handed an input.
+6. **Commitment.** The manual half slides away and the visitor is handed an input.
 
 ## 4. The feeling curve (written before the acts existed)
 
@@ -100,7 +99,7 @@ It is bespoke code in the page (`setGate`, `scramble`, the `--u` jaw mapping), n
 
 Families used: parallax, pin, flow, count, reveal, plus two bespoke interactions (the playhead, the caliper). No family twice in a row. No `scrub` at all: there is no footage, and inventing one would have meant generating a world this brand does not need.
 
-Total: **7 acts, 11.9 viewport-heights at 1440 × 900** (measured: 10,688 px document, 900 px viewport; 11.5 at 1920 × 1080; 11.4 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.90**, board 0.99, cost 1.83, close 2.10. On a phone: split 1.01, chase 0.93, quiet 0.67, loop 3.40, board 1.30, cost 2.18, close 1.83.
+Total: **6 acts, 10.0 viewport-heights at 1440 × 900** (measured: 9,041 px document, 900 px viewport; 9.9 at 1920 × 1080; 9.2 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.90**, board 0.99, close 2.10. On a phone: split 0.99, chase 0.93, quiet 0.67, loop 3.40, board 1.30, close 1.83.
 
 **Where the split lives.** Only at the replay, and at the close, where it collapses. The head and the four middle acts are single-column, full-bleed sections on one ground each. The chrome agrees: on those acts the seam, the two margin labels and the caliper step back to nothing, so the page alternates between a divided frame and a whole one. Repeating the split for seven acts was the version this replaced (see §13).
 
@@ -188,3 +187,36 @@ one, and `docs/PRODUCTION.md` is the runbook from empty project to first live me
 **Deliberately still true:** the page itself makes no network call at runtime, and the
 demo needs no key. The production loop is a second surface on the same parser, not a
 rewrite of the first.
+
+## 16. Revision, 29 December (fourth): the bill leaves, the head centres
+
+The owner read the bill act and asked for it to come out: *"Keep the site but remove the
+page containing the below info. The customer doesn't need to see it."* The same message
+asked for the head to be centred, because a left-aligned block in a 1180 px measure read
+as cramped.
+
+**Removed, whole:** the act that carried the free-tier ledger, the who-pays argument, the
+two price points, the two-market strip, the "what breaks first" limits and the not-built
+line. Six acts now, not seven. Consequences, taken deliberately:
+
+- **The price is off the public page entirely**, including the number in the head's top
+  line. What remains is the buyer, in one sentence: for the customer service lead at a
+  broker or forwarder.
+- **The rail is six stops.** The £0 stop is gone, and `NAV_LABELS` no longer carries a
+  `cost` entry.
+- **The US market lost its home on the page.** The lane table, the Hinglish detection and
+  the `lane: "us"` API path all survive in `shared/lanes.js` and the runbook; the visible
+  Laredo example went with the act. Restoring it would mean one line somewhere the page
+  already has room.
+- **The head stopped pointing at a bill** ("The bill is in act six" is now just "The
+  sandbox is real. The loads are not.").
+
+**Centred:** the head is now centred as a block, not a column. The label and the buyer
+sentence stack and centre, the headline, lede, answer, CTA and note all centre, and the
+three slips sit in a 1000 px row with their text still left-aligned inside the bubbles,
+because a centred message excerpt does not read like a message.
+
+**Measured after:** head 859 px at 1440 × 900, 834 at 390 × 844, 1034 at 1920; the CTA
+still lands above the rail at every size; document 9,041 px (10.0vh) on the desktop and
+7,779 (9.2vh) on the phone. Contrast of the new strings 7.4:1 or better, no horizontal
+overflow, six rail stops, and the sandbox, replay, ruler and approve all still work.

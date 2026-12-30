@@ -224,6 +224,7 @@ sends what it wrote without reading it.
 The stack is designed to sit on free tiers: Apps Script, Sheets, Gmail, the
 WhatsApp service allowance, Telegram, Slack webhooks, Gemini's free tier, Vercel's
 Hobby plan. Vercel Hobby is for non commercial use, so a paid deployment of this
-loop on Vercel needs Pro. The price on the page (£239 / $299 a month) is what a
-brokerage pays for the loop, and it is not the same number as what it costs to
-run, which is the point of the bill act.
+loop on Vercel needs Pro. The commercial price is deliberately not on the public
+page any more: the page is for the dispatcher, and the invoice is a conversation
+with the buyer. What the loop costs to run is the free-tier list in the build
+brief, and it is not the same number.
