@@ -21,7 +21,7 @@
      ============================================================ */
   const NAV_LABELS = {
     split: "the gap", chase: "the chase", quiet: "47 minutes", loop: "the loop",
-    cost: "the bill", run: "run the night",
+    price: "the price", run: "run the night",
   };
   const sections = $$("[data-nav]");
   const railList = $("[data-rail]");
@@ -570,7 +570,7 @@
         if (s.getBoundingClientRect().top <= vh * 0.5) currentNav = s;
       });
       let clock = "18:41";
-      if (currentNav.id === "quiet" || currentNav.id === "cost" || currentNav.id === "run") clock = "19:28";
+      if (currentNav.id === "quiet" || currentNav.id === "price" || currentNav.id === "run") clock = "19:28";
       if (currentNav.id === "loop" || (loopRect.top <= vh * 0.55 && loopRect.bottom > vh * 0.45)) {
         const stageEl = $(".stage", loopSection);
         const travel = loopSection.offsetHeight - (stageEl ? stageEl.offsetHeight : vh);

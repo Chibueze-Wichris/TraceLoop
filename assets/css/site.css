@@ -497,32 +497,23 @@ main{position:relative}
 .vetoes li.is-lit{color:#FDF3E4;padding-left:10px;border-bottom-color:var(--accent-line)}
 .vetoes li.is-lit .mono{color:var(--accent)}
 
-/* ============ 6 · cost ============ */
-.ledger{width:100%;border-collapse:collapse;margin-top:var(--s5);font-size:var(--t-s)}
-.ledger th{
-  text-align:left;font:500 9px/1 var(--font-mono);letter-spacing:.14em;text-transform:uppercase;
-  color:var(--hand-soft);padding:0 0 7px;border-bottom:1px solid rgba(240,231,217,.16);
-}
-.ledger th:nth-child(2),.ledger td:nth-child(2){color:var(--hand-soft)}
-.ledger td{padding:9px 0;border-bottom:1px solid var(--line-hand);color:var(--hand-ink);vertical-align:baseline}
-.ledger td:first-child{font-weight:560}
-.ledger th:nth-child(3){text-align:right}
-.ledger td:nth-child(3){text-align:right;font-family:var(--font-mono);font-size:10.5px;color:rgba(240,231,217,.72)}
-.ledger tr{opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease);transition-delay:calc(var(--i,0) * 45ms)}
-.ledger tr.is-in{opacity:1;transform:none}
+/* ============ 6 · price ============ */
+.tiers--wide{margin-top:clamp(22px,3.4vh,34px)}
 
-.limits{margin-top:var(--s5);display:grid;gap:0}
-.limits li{
-  display:grid;grid-template-columns:30px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line-loop);
-  font-size:var(--t-s);line-height:1.6;color:rgba(233,229,221,.76);
-  opacity:0;transform:translateX(10px);transition:opacity .55s var(--ease),transform .55s var(--ease);
-  transition-delay:calc(var(--i,0) * 60ms);
+.price__lede{
+  margin-top:14px;max-width:62ch;
+  font-size:var(--t-m);line-height:1.65;color:rgba(240,231,217,.82);
 }
-.limits li.is-in{opacity:1;transform:none}
-.limits .mono{font-size:9.5px;letter-spacing:.12em;color:var(--accent)}
-.limits strong{font-weight:600;color:var(--ink)}
-.strike{margin-top:var(--s5);font-size:var(--t-s);color:var(--ink-soft)}
-.strike .mono{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--hand-soft);margin-right:8px}
+.price__included{margin-top:clamp(36px,5.6vh,60px);border-top:1px solid var(--line-hand);padding-top:clamp(20px,3vh,30px)}
+.price__list{
+  margin-top:var(--s4);display:grid;grid-template-columns:1fr 1fr;
+  gap:0 clamp(24px,4vw,48px);list-style:none;
+}
+.price__list li{
+  padding:13px 0;border-top:1px solid var(--line-hand);
+  font-size:var(--t-s);line-height:1.6;color:rgba(240,231,217,.78);
+}
+.price__list strong{display:block;margin-bottom:5px;font-weight:560;color:var(--hand-ink)}
 
 /* ============ 7 · close ============ */
 .stage--close{position:sticky;display:block}
@@ -596,12 +587,12 @@ html{scrollbar-width:thin;scrollbar-color:#2A343A var(--canvas)}
 ::-webkit-scrollbar-thumb:hover{background:#33414A}
 
 /* ============ reveal ============ */
-[data-reveal],.limits li,.ledger tr{
+[data-reveal],.price__list li{
   opacity:0;transform:translateY(12px);
   transition:opacity .62s var(--ease),transform .62s var(--ease);
   transition-delay:calc(var(--i,0) * 65ms);
 }
-[data-reveal].is-in,.limits li.is-in,.ledger tr.is-in{opacity:1;transform:none}
+[data-reveal].is-in,.price__list li.is-in{opacity:1;transform:none}
 
 /* ============ responsive ============ */
 @media (min-width:1600px){
@@ -726,10 +717,8 @@ html{scrollbar-width:thin;scrollbar-color:#2A343A var(--canvas)}
   .vetoes li{padding:10px 0}
   .board__name{grid-template-columns:1fr auto 14px;padding:12px 0}
   .board__role{font-size:8.5px}
-  .ledger{margin-top:var(--s4)}
-  .ledger td{font-size:11.5px;padding:8px 0}
-  .ledger th:nth-child(2),.ledger td:nth-child(2){display:none}
-  .limits li{padding:12px 0}
+  .price__list{grid-template-columns:1fr}
+  .price__list li{padding:12px 0}
 
   /* the close: no split on a phone, the sandbox is the page */
   .act--close{height:auto}
@@ -762,7 +751,7 @@ html{scrollbar-width:thin;scrollbar-color:#2A343A var(--canvas)}
   .close__hand{transform:translate3d(-100%,0,0)!important}
   *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   [data-cue]{opacity:1!important;transform:none!important}
-  [data-reveal],.limits li,.ledger tr{opacity:1!important;transform:none!important}
+  [data-reveal],.price__list li{opacity:1!important;transform:none!important}
   .replay li{opacity:1!important;transform:none!important}
   .loop__endline{opacity:1!important;transform:none!important}
   .plane--grid{transform:none!important}
@@ -830,12 +819,8 @@ html{scrollbar-width:thin;scrollbar-color:#2A343A var(--canvas)}
 .figures--row .figures__u{min-width:0;color:var(--ink-soft)}
 .quiet__copy{display:grid;gap:var(--s5);max-width:780px}
 
-/* the bill, one column */
-#cost .ledger{margin-top:var(--s4);max-width:1040px}
-.cost__limits{margin-top:clamp(34px,5.4vh,58px);border-top:1px solid var(--line-hand);padding-top:clamp(20px,3vh,32px)}
-.cost__limits .display--md{margin-top:8px}
-.limits--two{grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,56px);margin-top:var(--s5)}
-.cost__limits .strike{margin-top:clamp(20px,3vh,30px)}
+/* the price, one column: what the customer pays, not what it costs to run */
+#price .tiers--wide{max-width:1040px}
 
 @media (min-width:900px){
   /* the chrome belongs to the split, so it steps back on the single acts */
@@ -858,8 +843,6 @@ html{scrollbar-width:thin;scrollbar-color:#2A343A var(--canvas)}
   .chase__note{max-width:none}
   .turn{gap:8px}
   .turn p{font-size:var(--t-m)}
-  .limits--two{grid-template-columns:1fr}
-  .cost__limits{border-top:0;padding-top:0}
 }
 
 /* the bill: what it costs to buy, not what it costs to run */
@@ -870,7 +853,7 @@ html{scrollbar-width:thin;scrollbar-color:#2A343A var(--canvas)}
 }
 .buy__who .display{margin-top:10px}
 .aside--buy{max-width:70ch}
-.buy__cta{margin:0}
+.buy__cta{margin:clamp(16px,2.6vh,24px) 0 0}
 .buy__link{
   display:inline-block;font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;
   color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-line);padding-bottom:3px;

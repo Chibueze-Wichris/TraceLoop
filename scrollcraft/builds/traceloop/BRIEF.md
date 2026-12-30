@@ -41,7 +41,7 @@ Carried in from the original brief and kept, because they are the job rather tha
 2. **Recognition.** The chase, on one ground and one column: the statement on the left, nine messages growing on the right, and one amber line at the end that says what the same hour cost the loop.
 3. **The cost.** Authored silence, full width: 47 / 11 / 4 / 2 / 1 reading across the page, and one sentence beneath.
 4. **The turn (peak).** The split returns, because here the comparison *is* the layout: one playhead from 18:41 to 19:28, the manual column filling with dead ends, the loop column resolving and stopping at 18:51.
-5. **The bill.** One warm ground: the eight tools and their free ceilings with the date they were read, then the price for one desk, what breaks first, and the same loop in both markets.
+5. **The price.** One warm ground: what the desk costs the customer, one desk at £239 a month, bigger operations from $699, six lines on what is in the price, and the same loop in both markets.
 6. **Commitment.** The manual half slides away and the visitor is handed an input.
 
 ## 4. The feeling curve (written before the acts existed)
@@ -93,12 +93,12 @@ It is bespoke code in the page (`setGate`, `scramble`, the `--u` jaw mapping), n
 | 2 Chase | `pin` + cued log, statement beside a log | the log grows while nothing is answered |
 | 3 Cost | `flow` + `count` (real scenario figures) | silence; numbers reading across an otherwise empty band |
 | 4 Loop | `pin` + a bespoke scroll playhead + pointer scrub + `count` | the peak: one clock, two columns, the largest span on the page |
-| 5 Bill | `flow` + `reveal` (staggered row wipes) | information, short stagger, and the only place the numbers are named |
+| 5 Price | `flow` + `reveal` (staggered row wipes) | information, short stagger, and the only place a customer price is named |
 | 6 Close | `pin` + transform-only door + live input | the collapse resolves into something the visitor operates |
 
 Families used: parallax, pin, flow, count, reveal, plus two bespoke interactions (the playhead, the caliper). No family twice in a row. No `scrub` at all: there is no footage, and inventing one would have meant generating a world this brand does not need.
 
-Total: **6 acts, 10.9 viewport-heights at 1440 × 900** (measured: 9,802 px document, 900 px viewport; 10.6 at 1920 × 1080; 10.0 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.90**, bill 1.83, close 2.10. On a phone: split 0.99, chase 0.93, quiet 0.67, loop 3.40, bill 2.18, close 1.75.
+Total: **6 acts, 10.3 viewport-heights at 1440 × 900** (measured: 9,255 px document, 900 px viewport; 10.1 at 1920 × 1080; 9.5 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.90**, price 1.20, close 2.10. On a phone: split 0.99, chase 0.93, quiet 0.67, loop 3.40, price 1.63, close 1.75.
 
 **Where the split lives.** Only at the replay, and at the close, where it collapses. The head and the four middle acts are single-column, full-bleed sections on one ground each. The chrome agrees: on those acts the seam, the two margin labels and the caliper step back to nothing, so the page alternates between a divided frame and a whole one. Repeating the split for seven acts was the version this replaced (see §13).
 
@@ -257,3 +257,41 @@ chase 0.93, quiet 0.67, loop 3.40, bill 2.18, close 1.75. No horizontal overflow
 1440, 1280, 1024, 390 or 1920, the CTA still above the rail at every size, six rail
 stops, the ruler, the approve gate and the escalation path all still work. Contrast of
 the restored strings 6.5:1 to 15.2:1. `scripts/test.mjs`: 21 of 21.
+
+## 18. Revision, 29 December (sixth): the price is the customer's price
+
+The owner corrected §17 in one line: *"When I said put the pricing page, i meant the
+pricing page for what it costs the customer not what it costs me."* The act that came
+back in §17 was the original bill, and the original bill was two arguments welded
+together: what the loop costs to run, which is the seller's business, and what a desk
+costs to buy, which is the buyer's.
+
+**Out of the act**, because it priced the seller and not the customer:
+
+- the eight-tool free-tier ledger and the note about re-reading each provider's terms;
+- the heading "£0 a month, ceilings named", which led with the running cost;
+- "What breaks first" (six minutes per run, template approval, rate limits, one human)
+  and the "Not built" line, which were engineering notes wearing a price label;
+- the "Every row above is the seller's cost, and it is nothing" sentence.
+
+**In the act**, all of it addressed to the desk that pays:
+
+- heading **"One desk. £239 a month."**, with the buyer named in the first line: the desk
+  that owns the customer signs this, not the dispatcher;
+- the two plans, unchanged in fact, and the date the prices were published;
+- **six lines of what is in the price**: every load in one row, the alert once, the draft
+  waiting for a person, both channels, both lanes, and the record;
+- the same two-market strip, which is the product working, not the seller's bill;
+- the rail stop renamed from "the bill" to **the price**, and the section id from `cost`
+  to `price` with it.
+
+**Why it reads better.** The old act answered "how is this so cheap", which invites the
+customer to think about the seller's margins. The new one answers "what do I get for
+£239", which is the question the buyer actually asks. The zero-cost story is still true
+and still in the README and the brief; it is no longer the spine of the pricing act.
+
+**Measured after:** six acts, 9,255 px at 1440 × 900 (10.3vh), 10,906 at 1920 × 1080,
+8,013 at 390 × 844 (9.5vh). Price act 1.20vh on the desktop and 1.63vh on the phone. No
+horizontal overflow at 1440, 1280, 1024, 390 or 1920, CTA above the rail at every size,
+contrast 6.5:1 to 15.2:1 on the new strings, six rail stops, ruler, approve gate and
+escalation unchanged, and `scripts/test.mjs` 21 of 21.
