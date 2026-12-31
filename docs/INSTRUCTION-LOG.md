@@ -1,6 +1,6 @@
 TRACELOOP · INSTRUCTION AND CHANGE LOG
 Branch arena/e00e6632-traceloop · built 29 December 2026
-Live: https://traceloop-night.vercel.app/ · production commit 3aaed63, the annual lock. This
+Live: https://traceloop-night.vercel.app/ · production commit d70b2ab, two card sets. This
 file is a docs-only change after it: it does not alter what the page renders.
 
 HOW TO READ THIS
@@ -48,6 +48,7 @@ I17  "Give me the UPDATED instruction log…"          this file ten commits fol
 I18  "Do the pricing section of the page…"           ceaeef4   three plan cards, brand intact
 I19  How I18 was recorded, corrected                  this file the change is the entry, the rule
 I20  "Now put an annual lock in on the pricing page"  3aaed63   £1,500 or $1,700 a year, two tabs
+I21  "No change the cards … monthly strictly or annual" d70b2ab two card sets, one basis each
 
 
 ========================================================================
@@ -652,6 +653,106 @@ RESULT
 
 
 ========================================================================
+I21 · TWO CARD SETS, ONE BASIS EACH
+========================================================================
+YOU SAID
+  "No change the cards, I want two seperate tabs that switches the cards layout to reflect
+  either monthly strictly or annual stricly based on whether monthly or annual is clicked.
+  The switch for monthly to annual should change as tabs are pressed. Ask clarifying
+  questions interactively if you do not undersrand. Also add this turn in the changelog, ask
+  interactive questions if you do not understand"
+
+  [Nothing reworded. Spelling normalised: "seperate" reads separate, "stricly" reads
+  strictly, "undersrand" reads understand. The asterisks around the second sentence are
+  emphasis markup and are dropped. "No change the cards" is quoted as you typed it.]
+
+  Your answers to the four questions:
+
+  Question 1, what the tabs change, in your words: "when monthly is pressed only monthly
+  cards with monthly pricing shows, same for annual".
+
+  Question 2, what sits under £1,500 on the annual card: "a year, billed yearly" and "saves
+  £1,368 a year". No monthly equivalent on the annual card.
+
+  Question 3, the bigger operations card under Annual: it appears, with a yearly note.
+
+  Question 4, the heading: it changes with the tab, so each tab is strictly one basis.
+
+WHAT
+  index.html, act 5 rebuilt again. The two billing blocks that lived inside each card, and
+  every data-bill attribute, are gone. In their place are two panels, each a .plans grid of
+  three cards:
+
+    <div class="plans plans--monthly" id="price-monthly" role="tabpanel"
+         aria-labelledby="bill-monthly" hidden>      three cards, priced by the month
+    <div class="plans plans--annual" id="price-annual" role="tabpanel"
+         aria-labelledby="bill-annual">              three cards, priced by the year
+
+  Monthly, the three cards that were there before the annual lock:
+    One desk UK      £239                  per month, billed monthly    up to 300 loads
+    One desk US      $299                  per month, billed monthly    up to 300 loads
+    Bigger ops       $699 to $1,499        per month, billed monthly    quoted in sterling
+
+  Annual, a set of its own:
+    One desk UK      £1,500                a year, billed yearly
+                                           saves £1,368 a year          up to 300 loads
+    One desk US      $1,700                a year, billed yearly
+                                           saves $1,888 a year          up to 300 loads
+    Bigger ops       Quoted                a year, per desk             quoted in sterling
+                     "no fixed price" above it, because that desk has no yearly list price
+
+  The heading is one h2#price-head with aria-live="polite". It reads "£1,500 a year." on
+  load and "£239 a month." when Monthly is pressed, so neither tab mentions the other
+  basis. The tabs' aria-controls now point at their own panel instead of one shared grid.
+
+  assets/css/site.css: the two data-billing hide rules are replaced by
+  .plans[hidden]{display:none}, because .plans sets a display of its own and would otherwise
+  override the hidden attribute. The card band is 204 px in the monthly grid and 240 px in
+  the annual grid, set per grid, and 0 on the phone where the cards stack; .plan__price--
+  word sizes "Quoted" for the annual bigger-operations card. .plan__billing is unused and
+  gone. A noscript style reveals both panels when JavaScript is off, so neither set of
+  prices is unreachable.
+
+  assets/js/engine.js: the same tab block, retargeted. setBilling hides one panel, shows the
+  other, rewrites the heading, and sets aria-selected and a roving tabindex on the two tabs.
+  It then calls measure() and cacheCues(), because the annual view is 36 px taller than the
+  monthly one at 1440 and the rail stops and the ruler are laid out from those measurements;
+  without the re-measure the price stop would sit 36 px off after a switch. Click, Arrow
+  keys, Home, End, Enter and Space all still work, and Tab leaves the group for the first
+  card's action.
+
+WHY
+  Your words: monthly should show monthly cards, annual should show annual cards, "based on
+  whether monthly or annual is clicked". The version I built in I20 swapped the figures
+  inside one card set and kept a band tall enough for the longer annual block, so the
+  monthly view carried an empty strip where the annual price had been: one card shape
+  pretending to be two. You said the card layout itself should reflect the tab, so the cards
+  are now two sets and each set is spaced for what it actually holds.
+
+RESULT
+  PASS. Commits 0fee52b and d70b2ab. Acts 1, 2, 3, 4 and 6 untouched. Six acts, 9,248 px at 1440x900 on
+  Annual (10.28vh) and 9,212 on Monthly (10.24vh), 10,872 at 1920x1080 (10.07vh), 8,599 at
+  390x844 (10.19vh). The price act is 1,097 px on Annual and 1,061 on Monthly at 1440, 1,981
+  and 1,942 on the phone. On load only the annual panel renders and only its text is in the
+  accessibility tree; after pressing Monthly the page carries no "£1,500", no "$1,700" and
+  no "billed yearly", and after pressing Annual it carries no "£239", no "$299" and no "per
+  month, billed monthly". Arrow keys move and select, Home and End jump, Tab leaves for
+  .plan__btn, and a click on the tabs works at 390x844. Within each set the bands, scope
+  chips, actions and feature lists line up at 1440 (bands 240 px annual, 204 px monthly; one
+  shared chip top per set). No horizontal overflow at 1440, 1280, 1024, 390 or 1920, CTA
+  above the rail everywhere, contrast 9.04:1 on the saving line, 11.38:1 on the scope chip,
+  6.04:1 on the note, 8.23:1 to 9.19:1 on the tabs, six rail stops, ruler 47, approve gate
+  and escalation unchanged, 21 of 21 tests, no console errors, reduced motion still instant.
+  One fix came out of testing: the cards fade up on scroll, and a set that is unhidden while
+  it is already in view starts at zero opacity until the observer fires, so pressing Monthly
+  while looking at the cards showed a blank band for a frame and then a slow fade. d70b2ab
+  reveals the chosen set at once when the choice is made by hand; arriving at the act by
+  scrolling still fades, as before. Deployment dpl_7CtnD7ZHwyENSwfH59oXWWVu1zvc. BRIEF
+  section 21, FINGERPRINTS and README updated to describe two card sets instead of one set
+  with two price blocks.
+
+
+========================================================================
 THE CHANGE LEDGER, IN ORDER
 ========================================================================
   97dafda  2026-12-28  initial commit, the empty repo
@@ -670,6 +771,8 @@ THE CHANGE LEDGER, IN ORDER
   4e6d6d3  2026-12-29  The log, with every instruction in your own words
   3aaed63  2026-12-29  The annual lock: £1,500 or $1,700 a year, on a tab switch
                        +92 -10
+  0fee52b  2026-12-29  Two card sets: monthly or annual, one basis each
+  d70b2ab  2026-12-29  Reveal the chosen price set at once, not a frame later
   (this file) 2026-12-29 The log: the eighth change, its brief, fingerprints, README
 
 Deployments, in order:
@@ -681,7 +784,9 @@ Deployments, in order:
   dpl_6764DgWqTCz6QauM66xN2zj8rCvZ  84e0e54  production
   dpl_99vDQbkK3qcwouX296wEtoG4fFzu  ceaeef4  production
   dpl_DMsdS34j5dTCNb9KAYyJ3YHCDd7h  4e6d6d3  production, page unchanged by it
-  dpl_74VpBngswakx3PPsD3rvy8r4CBnX  3aaed63  production, current
+  dpl_74VpBngswakx3PPsD3rvy8r4CBnX  3aaed63  production, superseded by I21
+  dpl_9N2eDsB7CFCcWnjwdDjMZ4aSBVXy  0fee52b  production, superseded by the reveal fix
+  dpl_7CtnD7ZHwyENSwfH59oXWWVu1zvc  d70b2ab  production, current
 
 
 ========================================================================

@@ -369,3 +369,59 @@ every size, contrast 6.04:1 to 9.19:1 across the switch, the equivalents and the
 six rail stops, ruler, approve gate and escalation unchanged, `scripts/test.mjs` 21 of
 21, and the phone switch responds to a click at 390 × 844. On the phone the card's scope
 line takes a 14 px gap so it does not sit flush under the monthly equivalent.
+
+## 21. Revision, 29 December (ninth): two card sets, one basis each
+
+The tab switch now swaps the cards themselves. Monthly shows three cards priced by the
+month and nothing else. Annual shows three cards priced by the year and nothing else. No
+card carries both prices any more: the two billing blocks that hid inside each card are
+gone, and so is the reserved band that used to leave a gap under a monthly price.
+
+**Why the previous version was wrong.** It swapped the figures inside one card set. The
+cards stayed the same shape, the band kept a fixed height for the longer annual block, so
+the monthly view read as an annual card with the year taken out. Two bases on one card is
+two offers on one card; the tab is supposed to answer "how do you pay", and the answer
+should be readable without comparing lines.
+
+**What the page does now.** The tabs control two panels, `#price-monthly` and
+`#price-annual`, each a `.plans` grid of three cards with its own `role="tabpanel"` and its
+own `aria-labelledby`. The unselected panel carries `hidden`, and the stylesheet adds
+`.plans[hidden]{display:none}` because `.plans` sets a display of its own. A `noscript`
+block reveals both panels when JavaScript is off, so no price is unreachable.
+
+  Monthly   One desk UK  £239, per month, billed monthly
+            One desk US  $299, per month, billed monthly
+            Bigger ops   $699 to $1,499, per month, billed monthly
+
+  Annual    One desk UK  £1,500, a year, billed yearly, saves £1,368 a year
+            One desk US  $1,700, a year, billed yearly, saves $1,888 a year
+            Bigger ops   Quoted, a year, per desk, "no fixed price"
+
+The annual card states the saving and no monthly equivalent, because the tab already
+answers the monthly question and a monthly figure on the annual card is the mixing this
+change removes. The bigger operations desk has no yearly list price, so under Annual it
+shows "Quoted" rather than twelve times a monthly figure that was never published.
+
+**The heading follows the tab**, as asked: "£1,500 a year." when the page loads, "£239 a
+month." on Monthly. It is one `h2#price-head` with `aria-live="polite"`, so a tab press is
+announced as well as seen. Both strings are one short line, so the act does not jump when
+the text changes.
+
+**Spacing is per set, not shared.** The card band is 204 px in the monthly grid and 240 px
+in the annual grid, and 0 on the phone where the cards stack; each grid aligns its own
+three cards, and there is no reserved space for a line that is not there. Switching
+re-measures the page and the rail cues, because the annual view is 36 px taller than the
+monthly one on a desktop: without the re-measure, the rail's price stop and the ruler would
+drift by that 36 px.
+
+**Measured after:** six acts, 9,248 px at 1440 × 900 (10.28vh) on Annual and 9,212 px
+(10.24vh) on Monthly, 10,872 at 1920 × 1080 (10.07vh), 8,599 at 390 × 844 (10.19vh). The
+price act is 1,097 px on Annual and 1,061 on Monthly at 1440 (1.22vh and 1.18vh), 1,981 and
+1,942 on the phone. On load only the annual panel is rendered visible and only its text is
+in the accessibility tree; clicking Monthly leaves no "£1,500", no "$1,700" and no "billed
+yearly" anywhere the browser renders. Arrow keys, Home, End, Enter and Space move and select
+as before, Tab leaves the group for the first card's action, and the card bands, scope chips,
+actions and feature lists line up within each set at 1440. No horizontal overflow at 1440,
+1280, 1024, 390 or 1920, CTA above the rail everywhere, contrast 9.04:1 for the saving line,
+8.23:1 to 9.19:1 for the tabs, 11.38:1 for the scope chip, six rail stops, ruler, approve
+gate, escalation and `scripts/test.mjs` 21 of 21 unchanged, no console errors.
