@@ -564,7 +564,7 @@ THE CHANGE LEDGER, IN ORDER
                        can be found
   ceaeef4  2026-12-29  The price as three plans: the reference layout, our brand
   4e6d6d3  2026-12-29  The log, with every instruction in your own words
-  2dfe89f  2026-12-29  The log: the change is the entry, the rule stays a rule
+  (this file) 2026-12-29 The log: the change is the entry, the rule stays a rule
 
 Deployments, in order:
   dpl_BhoXvU44iiqvhayCptQuzic4cN5o  bb617eb
