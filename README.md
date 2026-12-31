@@ -8,6 +8,8 @@ The page is the pitch and the demo: scroll through one dispatcher's night minute
 
 **Live:** https://traceloop-night.vercel.app/
 
+**Positioning:** UK brokers and forwarders only, sterling only, three plans: [`docs/POSITIONING.md`](docs/POSITIONING.md).
+
 **Production:** the same parser behind `/api`, with Gmail, Sheets, WhatsApp, Telegram and Slack or Teams, on your own keys. Runbook: [`docs/PRODUCTION.md`](docs/PRODUCTION.md).
 
 ## Run it
