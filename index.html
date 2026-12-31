@@ -215,41 +215,78 @@
 <!-- ============ 5 · THE PRICE, FOR THE CUSTOMER ============ -->
 <section class="act act--single act--warm" id="price" data-act="flow" data-layout="single" data-nav="price" data-phase="&pound;239">
   <div class="wrap">
-    <header class="single__head">
+    <header class="single__head single__head--centre">
       <p class="label">The price</p>
       <h2 class="display display--lg">One desk. &pound;239 a month.</h2>
+      <p class="price__lede">The desk that owns the customer signs this, not the dispatcher. You pay for the hour it ends, and the price is per desk, not per message, so a busy Tuesday costs the same as a quiet one.</p>
     </header>
 
-    <p class="price__lede">The desk that owns the customer signs this, not the dispatcher. You pay for the hour it ends, and the price is per desk, not per message, so a busy Tuesday costs the same as a quiet one.</p>
+    <div class="plans">
+      <article class="plan" data-reveal>
+        <div class="plan__top">
+          <p class="plan__name">One desk <span class="plan__tag">UK</span></p>
+          <p class="plan__from">starts at</p>
+          <p class="plan__price"><span class="num">&pound;239</span></p>
+          <p class="plan__per">per month, billed monthly</p>
+          <p class="plan__scope">up to 300 loads</p>
+        </div>
+        <p class="plan__desc">For a broker or forwarder running one dispatcher desk.</p>
+        <p class="plan__cta"><a class="plan__btn" href="#run">Run the night<span class="sr"> for one desk</span></a></p>
+        <div class="plan__feat">
+          <p class="plan__feathead">In the price</p>
+          <ul>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>Every load in one row</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>The alert, once, in #ops</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>The draft waits for a person</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>WhatsApp or Telegram for the driver</li>
+          </ul>
+        </div>
+      </article>
 
-    <table class="tiers tiers--wide">
-      <caption class="sr">What one desk costs, and what it covers</caption>
-      <thead><tr><th scope="col">Plan</th><th scope="col">A month</th><th scope="col">Covers</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">One desk</th><td class="tier__price"><span class="num">&pound;239</span> <span class="mono muted">(UK)</span> <span class="mono muted">or</span> <span class="num">$299</span> <span class="mono muted">(US)</span></td><td>one dispatcher desk, up to 300 loads</td></tr>
-        <tr><th scope="row">Bigger operations</th><td class="tier__price"><span class="num">$699</span> <span class="mono muted">to</span> <span class="num">$1,499</span> <span class="mono muted">(US list)</span></td><td>more desks and more loads, quoted in sterling in the UK</td></tr>
-      </tbody>
-    </table>
+      <article class="plan" data-reveal>
+        <div class="plan__top">
+          <p class="plan__name">One desk <span class="plan__tag">US</span></p>
+          <p class="plan__from">starts at</p>
+          <p class="plan__price"><span class="num">$299</span></p>
+          <p class="plan__per">per month, billed monthly</p>
+          <p class="plan__scope">up to 300 loads</p>
+        </div>
+        <p class="plan__desc">The same desk on the US lane table, Laredo to Dallas included.</p>
+        <p class="plan__cta"><a class="plan__btn" href="#run">Run the night<span class="sr"> for the US desk</span></a></p>
+        <div class="plan__feat">
+          <p class="plan__feathead">Everything in one desk, plus</p>
+          <ul>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>Hinglish and Polish both parsed</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>Both lanes on one row</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>Slack or Teams for the desk</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>Priced in dollars, invoiced in dollars</li>
+          </ul>
+        </div>
+      </article>
 
-    <div class="price__included">
-      <p class="label label--accent">In the price</p>
-      <ul class="price__list">
-        <li data-reveal><strong>Every load, in one row.</strong> The check in, the reply, the ETA and the minutes late read on a single line, in the driver's own language.</li>
-        <li data-reveal><strong>The alert, once.</strong> A late load reaches the ops channel one time, with the number in it, instead of four people asking each other.</li>
-        <li data-reveal><strong>The draft, waiting for a person.</strong> The customer email is written from the parse and signed off by your team. The loop never sends on its own.</li>
-        <li data-reveal><strong>Both channels.</strong> WhatsApp or Telegram for the driver, Slack or Teams for the desk, whichever you already run.</li>
-        <li data-reveal><strong>Both lanes.</strong> A UK lane table and a US one, including Hinglish and Polish, so the same desk covers the same load either side of the water.</li>
-        <li data-reveal><strong>The record.</strong> Every decision, who approved it and when, kept as an audit trail you can hand to a customer.</li>
-      </ul>
-      <p class="aside aside--buy mono">Prices as published on 29 December 2026. No discount, no annual lock in, no per message fee.</p>
+      <article class="plan" data-reveal>
+        <div class="plan__top">
+          <p class="plan__name">Bigger operations <span class="plan__tag">quoted</span></p>
+          <p class="plan__from">starts at</p>
+          <p class="plan__price plan__price--range"><span class="num">$699</span> <span class="plan__to">to</span> <span class="num">$1,499</span></p>
+          <p class="plan__per">per month, billed monthly</p>
+          <p class="plan__scope">quoted in sterling in the UK</p>
+        </div>
+        <p class="plan__desc">For brokers past one desk, with more loads and more lanes.</p>
+        <p class="plan__cta"><a class="plan__btn" href="#run">Run the night<span class="sr"> for a bigger operation</span></a></p>
+        <div class="plan__feat">
+          <p class="plan__feathead">Everything in one desk, plus</p>
+          <ul>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>More desks, one row per load</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>The audit trail, kept for the customer</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>No per message fee at any size</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>A price in writing before you start</li>
+          </ul>
+        </div>
+      </article>
     </div>
 
-    <p class="buy__cta"><a class="buy__link" href="#run">Run the night, then read the row it writes</a></p>
-
-    <div class="markets">
-      <p class="market"><span class="mono accent">UK</span> Harding Freight, Leicester. 18:41, TRL 4482, DIRFT to Trafford Park. The driver answers on WhatsApp, in Polish.</p>
-      <p class="market"><span class="mono accent">US</span> DEMO 7741, Laredo to Dallas. 11:41 on I-35. The driver answers on WhatsApp, in Hinglish: &ldquo;bhai, Waxahachie se nikal gaya, 40 minute&rdquo;. Same loop, same row, a different road.</p>
-    </div>
+    <p class="aside aside--buy mono price__note">Prices as published on 29 December 2026. No discount, no annual lock in, no per message fee. One desk covers up to 300 loads a month; bigger operations are quoted per desk in sterling or dollars.</p>
   </div>
 </section>
 

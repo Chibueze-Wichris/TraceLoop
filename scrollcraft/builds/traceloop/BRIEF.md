@@ -41,7 +41,7 @@ Carried in from the original brief and kept, because they are the job rather tha
 2. **Recognition.** The chase, on one ground and one column: the statement on the left, nine messages growing on the right, and one amber line at the end that says what the same hour cost the loop.
 3. **The cost.** Authored silence, full width: 47 / 11 / 4 / 2 / 1 reading across the page, and one sentence beneath.
 4. **The turn (peak).** The split returns, because here the comparison *is* the layout: one playhead from 18:41 to 19:28, the manual column filling with dead ends, the loop column resolving and stopping at 18:51.
-5. **The price.** One warm ground: what the desk costs the customer, one desk at £239 a month, bigger operations from $699, six lines on what is in the price, and the same loop in both markets.
+5. **The price.** One warm ground, three plans side by side: a UK desk at £239 a month, a US desk at $299, bigger operations from $699 to $1,499, each card carrying its scope, a short reason and four lines of what is in it. The only cards on the page.
 6. **Commitment.** The manual half slides away and the visitor is handed an input.
 
 ## 4. The feeling curve (written before the acts existed)
@@ -93,12 +93,12 @@ It is bespoke code in the page (`setGate`, `scramble`, the `--u` jaw mapping), n
 | 2 Chase | `pin` + cued log, statement beside a log | the log grows while nothing is answered |
 | 3 Cost | `flow` + `count` (real scenario figures) | silence; numbers reading across an otherwise empty band |
 | 4 Loop | `pin` + a bespoke scroll playhead + pointer scrub + `count` | the peak: one clock, two columns, the largest span on the page |
-| 5 Price | `flow` + `reveal` (staggered row wipes) | information, short stagger, and the only place a customer price is named |
+| 5 Price | `flow` + `reveal` (three cards, short stagger) | comparison at a glance, and the only place a customer price is named |
 | 6 Close | `pin` + transform-only door + live input | the collapse resolves into something the visitor operates |
 
 Families used: parallax, pin, flow, count, reveal, plus two bespoke interactions (the playhead, the caliper). No family twice in a row. No `scrub` at all: there is no footage, and inventing one would have meant generating a world this brand does not need.
 
-Total: **6 acts, 10.3 viewport-heights at 1440 × 900** (measured: 9,255 px document, 900 px viewport; 10.1 at 1920 × 1080; 9.5 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.90**, price 1.20, close 2.10. On a phone: split 0.99, chase 0.93, quiet 0.67, loop 3.40, price 1.63, close 1.75.
+Total: **6 acts, 10.1 viewport-heights at 1440 × 900** (measured: 9,110 px document, 900 px viewport; 9.9 at 1920 × 1080; 10.0 on a 390 × 844 phone). Act spans at 1440: split 0.95, chase 1.46, quiet 0.59, **loop 3.90**, price 1.07, close 2.10. On a phone: split 0.99, chase 0.93, quiet 0.67, loop 3.40, price 1.70, close 1.75.
 
 **Where the split lives.** Only at the replay, and at the close, where it collapses. The head and the four middle acts are single-column, full-bleed sections on one ground each. The chrome agrees: on those acts the seam, the two margin labels and the caliper step back to nothing, so the page alternates between a divided frame and a whole one. Repeating the split for seven acts was the version this replaced (see §13).
 
@@ -295,3 +295,44 @@ and still in the README and the brief; it is no longer the spine of the pricing 
 horizontal overflow at 1440, 1280, 1024, 390 or 1920, CTA above the rail at every size,
 contrast 6.5:1 to 15.2:1 on the new strings, six rail stops, ruler, approve gate and
 escalation unchanged, and `scripts/test.mjs` 21 of 21.
+
+## 19. Revision, 29 December (seventh): the price as three plans
+
+The owner sent a reference pricing page and asked for this act to copy its layout while
+the rest of the site stayed as it was: *"Do the pricing section of the page TO COPY THIS
+LAYOUT WHILE KEEPING THE BRAND SECTIONS THE SAME."* The stated reason: *"to improve the
+pricing page ui"*.
+
+**What was copied from the reference**, in structure only: a centred label, headline and
+lede, then three equal cards in a row. Each card is a tinted band carrying plan name, a
+small "starts at", the price at display size, a per-month line and a scope chip where the
+reference puts its dropdown; then one sentence on who the plan is for; then a rounded
+call to action; then a rule and a four-line feature list with ticks.
+
+**What was not copied**, because it would have invented facts or broken the brand: the
+pale green and white palette, the dropdown (a control that changes nothing is a lie, so
+the scope is stated instead), "Talk to sales" (there is no sales address to point at), and
+any figure the owner has not published. The page keeps one ground, one amber, Archivo and
+JetBrains Mono, and one action: every card ends in **Run the night**, with a screen-reader
+suffix naming the plan.
+
+**The three plans**, from the two published price points:
+
+  One desk, UK      £239 a month, up to 300 loads
+  One desk, US      $299 a month, up to 300 loads, US lane table
+  Bigger operations $699 to $1,499 a month, US list, quoted in sterling in the UK
+
+Each card carries four lines of what is in it, in place of the six-line list that stood
+under the old table. The table, the two-market strip and the "In the price" list are gone:
+the cards do that work now, and the note underneath keeps the date and the terms.
+
+**Why it is better.** The table made a buyer read across three columns to assemble one
+plan. The cards let them read one column and stop. The act also gets shorter: 1.07vh
+against 1.20vh, because the comparison is denser.
+
+**Measured after:** six acts, 9,110 px at 1440 × 900 (10.1vh), 10,732 at 1920 × 1080,
+8,464 at 390 × 844 (10.0vh); the price act 1.07vh desktop and 1.70vh phone. No horizontal
+overflow at 1440, 1280, 1024, 390 or 1920, CTA above the rail at every size, contrast
+6.5:1 to 11.4:1 across the new card text, six rail stops, ruler, approve gate and
+escalation unchanged, `scripts/test.mjs` 21 of 21. Cards are the only cards on the page,
+and the reveal still runs on scroll with reduced motion resolving instantly.

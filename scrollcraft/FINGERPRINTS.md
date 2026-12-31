@@ -28,7 +28,7 @@ changes only grammar and world will fail it.
 
 | Build | Grammar | Nav treatment | Hero device | Act-sequence shape | Close pattern | Signature move | World | Port |
 |---|---|---|---|---|---|---|---|---|
-| **TraceLoop** (2026-12-29) | Split stage only where the comparison is the layout: the replay (manual vs loop, one clock). The head and the four middle acts are single full-bleed sections | No bar. The **seam is the chrome**: two margin labels, a caliper mounted at 26vh, and a fixed bottom **trace rail** whose six stops stamp as they are passed and jump on click | One headline at full width on a dark stage, three message slips in a row at staggered heights over a pointer-driven grid plane, then the answer on a rule | **6 acts, 10.3vh.** single-stage centred head (slips + answer) → pin+cued log on one ground → flow+count silence across the page → **pin playhead peak (3.9vh, split)** → flow+reveal price → pin door-collapse. No scrub. | The manual half slides out of frame as a transform-only door, the seam rides its edge and fades, and the frame becomes the live sandbox with a real input in focus order | **The caliper**: arrival time plus margin of error on the seam, jaws open at ±38 until the reply parses, then snapping to ±4; re-opened and re-settled by anything typed into the sandbox | Dense quayside ops: two dark grounds (warm hand / cold loop), one amber accent, grid planes, real computed state | 4500 |
+| **TraceLoop** (2026-12-29) | Split stage only where the comparison is the layout: the replay (manual vs loop, one clock). The head and the four middle acts are single full-bleed sections | No bar. The **seam is the chrome**: two margin labels, a caliper mounted at 26vh, and a fixed bottom **trace rail** whose six stops stamp as they are passed and jump on click | One headline at full width on a dark stage, three message slips in a row at staggered heights over a pointer-driven grid plane, then the answer on a rule | **6 acts, 10.1vh.** single-stage centred head (slips + answer) → pin+cued log on one ground → flow+count silence across the page → **pin playhead peak (3.9vh, split)** → flow+reveal three price cards → pin door-collapse. No scrub. | The manual half slides out of frame as a transform-only door, the seam rides its edge and fades, and the frame becomes the live sandbox with a real input in focus order | **The caliper**: arrival time plus margin of error on the seam, jaws open at ±38 until the reply parses, then snapping to ±4; re-opened and re-settled by anything typed into the sandbox | Dense quayside ops: two dark grounds (warm hand / cold loop), one amber accent, grid planes, real computed state | 4500 |
 
 ---
 
@@ -38,8 +38,8 @@ changes only grammar and world will fail it.
 - **The caliper signature move.** An arrival time with a physical margin of error is the identity of this build; a second build using it is a re-skin.
 - **A scroll playhead over a two-column replay**, including the rolling-window mobile feed.
 - **The door collapse into a live form** at the close.
-- **6 acts at ~10.3 viewport-heights**, peak at 3.9vh, silence directly after it.
-- **A centred, single-stage head** and a rail of six, and one act where the price is named plainly.
+- **6 acts at ~10.1 viewport-heights**, peak at 3.9vh, silence directly after it.
+- **A centred, single-stage head** and a rail of six, and one act of three price cards, the only cards on the page.
 - **Chrome that withdraws**: on the single-column acts the seam, the margin labels and the caliper all fade out, so the split frames only the head and the peak.
 - **Two grounds, one warm and one cold, with a single amber accent** in a dense-ops family.
 
