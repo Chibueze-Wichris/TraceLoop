@@ -336,3 +336,36 @@ overflow at 1440, 1280, 1024, 390 or 1920, CTA above the rail at every size, con
 6.5:1 to 11.4:1 across the new card text, six rail stops, ruler, approve gate and
 escalation unchanged, `scripts/test.mjs` 21 of 21. Cards are the only cards on the page,
 and the reveal still runs on scroll with reduced motion resolving instantly.
+
+## 20. Revision, 29 December (eighth): the annual lock
+
+The price page now sells time as well as desks. The heading hands over both numbers,
+£239 a month or £1,500 a year, and a two-tab billing switch sits above the cards.
+
+**The switch.** `role="tablist"`, two tabs, Monthly and Annual, with a note under them:
+"Annual is one payment for the year. Monthly is paid each month." Annual is selected
+when the page loads, so the first price a buyer reads is the yearly one. Arrow keys
+move between the tabs, Home and End jump to either end, Enter or Space selects, and the
+roving `tabindex` keeps the group to a single tab stop. The switch does not reflow the
+cards: both blocks are in the markup and the panel's `data-billing` attribute hides the
+other one, so pressing a tab swaps the figures in place.
+
+**The figures.** The two one-desk cards carry both billing blocks. Annual: £1,500 a year,
+billed yearly, with "£125 a month, saves £1,368 a year" under it; $1,700 a year, billed
+yearly, with "$141.67 a month, saves $1,888 a year". Monthly: £239 and $299 as before.
+The maths is exact: 1,500 ÷ 12 = 125, and 239 × 12 = 2,868, so a year at the monthly
+rate costs £1,368 more. In dollars, 1,700 ÷ 12 = 141.67, and 299 × 12 = 3,588, so the
+year saves $1,888. Bigger operations is unchanged: it is quoted per desk, monthly, and
+carries no annual figure, because that desk is priced per load volume.
+
+**The note.** "No annual lock in" is gone from the footnote. It was true when every
+price was monthly; it is not true now, and nothing replaces it: the tab and the
+equivalents say what the year costs without arguing.
+
+**Measured after:** six acts, 9,246 px at 1440 × 900 (10.27vh) and 8,629 at 390 × 844
+(10.22vh). The price act is 1,095 px (1.22vh) on desktop and 2,012 px (2.38vh) on the
+phone. No horizontal overflow at 1440, 1280, 1024, 390 or 1920, CTA above the rail at
+every size, contrast 6.04:1 to 9.19:1 across the switch, the equivalents and the note,
+six rail stops, ruler, approve gate and escalation unchanged, `scripts/test.mjs` 21 of
+21, and the phone switch responds to a click at 390 × 844. On the phone the card's scope
+line takes a 14 px gap so it does not sit flush under the monthly equivalent.

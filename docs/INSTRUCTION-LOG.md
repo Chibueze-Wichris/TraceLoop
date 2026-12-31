@@ -1,7 +1,7 @@
 TRACELOOP · INSTRUCTION AND CHANGE LOG
 Branch arena/e00e6632-traceloop · built 29 December 2026
-Live: https://traceloop-night.vercel.app/ · production commit 4e6d6d3, page unchanged since
-ceaeef4. This file is a docs-only change: it does not alter what the page renders.
+Live: https://traceloop-night.vercel.app/ · production commit 3aaed63, the annual lock. This
+file is a docs-only change after it: it does not alter what the page renders.
 
 HOW TO READ THIS
 One block per instruction, in the order you gave it. Your words come first, in a quote
@@ -47,6 +47,7 @@ I16  "where is the instruction log."                 84e0e54   moved to docs/, n
 I17  "Give me the UPDATED instruction log…"          this file ten commits folded in
 I18  "Do the pricing section of the page…"           ceaeef4   three plan cards, brand intact
 I19  How I18 was recorded, corrected                  this file the change is the entry, the rule
+I20  "Now put an annual lock in on the pricing page"  3aaed63   £1,500 or $1,700 a year, two tabs
 
 
 ========================================================================
@@ -548,6 +549,109 @@ RESULT
 
 
 ========================================================================
+I20 · THE ANNUAL LOCK, ON A TAB SWITCH
+========================================================================
+YOU SAID
+  "Now put an annual lock in on the pricing page for 1,500 **£ a year or $1700 a year. The
+  switch for monthly to annual should change as tabs are pressed. Ask clarifying questions
+  interactively if you do not undersrand. Also add this turn in the changelog"
+
+  [Typing noise cleaned, nothing reworded: the two asterisks and the misplaced pound sign
+  are dropped, so the figure reads 1,500 £. "undersrand" is "understand". Your four answers
+  below decided everything the message left open.]
+
+  Question 1, which plans get a yearly price: two desks only. The UK card carries £239 a
+  month or £1,500 a year, the US card $299 a month or $1,700 a year, and bigger operations
+  stays monthly and quoted, because that desk is priced per load volume.
+
+  Question 2, what the yearly card says: the yearly figure, the monthly equivalent and the
+  saving. £125 a month and £1,368 saved; $141.67 a month and $1,888 saved.
+
+  Question 3, the switch: two tabs, Monthly and Annual, with Annual selected when the page
+  loads, and arrow keys moving between them.
+
+  Question 4, the footnote: "no annual lock in" comes out and nothing takes its place.
+
+WHAT
+  index.html, act 5 only. Three changes:
+
+  The heading now hands over both numbers: "£239 a month, or £1,500 a year."
+
+  A tabs strip sits above the cards:
+    <div class="billing">
+      <div class="billing__tabs" role="tablist" aria-label="How you pay">
+        <button class="billing__tab" id="bill-monthly" role="tab" aria-selected="false"
+                aria-controls="price-plans" tabindex="-1">Monthly</button>
+        <button class="billing__tab" id="bill-annual" role="tab" aria-selected="true"
+                aria-controls="price-plans" tabindex="0">Annual</button>
+      </div>
+      <p class="billing__note">Annual is one payment for the year. Monthly is paid each
+        month.</p>
+    </div>
+
+  Each of the two one-desk cards now holds both billing blocks, one tagged data-bill=
+  "monthly" and one data-bill="annual", inside .plan__billing. The annual block reads
+    £1,500   a year, billed yearly
+             £125 a month, saves £1,368 a year
+    $1,700   a year, billed yearly
+             $141.67 a month, saves $1,888 a year
+  The monthly blocks are the prices that were already there: £239 and $299 per month, billed
+  monthly. Bigger operations keeps the range and the per desk line and gets no block.
+
+  The plans container is .plans#price-plans[role="tabpanel"], with data-billing="annual" on
+  load, and it is the panel the tabs control. A tab press
+  rewrites that attribute, and one CSS rule does the swap:
+    .plans[data-billing="monthly"] [data-bill="annual"] { display: none }
+    .plans[data-billing="annual"]  [data-bill="monthly"] { display: none }
+  No reflow, no second set of cards, no second action: all three CTAs still go to #run with
+  the screen-reader suffix naming the plan.
+
+  assets/css/site.css gains .billing, .billing__tabs, .billing__tab, .billing__tab[aria-
+  selected="true"], .billing__note and .plan__equiv (the small line under the price). The
+  card band takes a min-height of 238px so the three cards stay level whichever block is
+  showing, and .plan__scope gets margin-top:auto with align-self:center so the scope line
+  sits at the bottom of the band on every card. On the phone the scope line takes a 14px
+  top margin, because with the band unpinned it would otherwise sit flush under the monthly
+  equivalent.
+
+  assets/js/engine.js gains one block, before the fonts-ready handler. It reads the panel's
+  data-billing, sets aria-selected and a roving tabindex on the two tabs, sets aria-
+  labelledby on the panel to the selected tab, and listens for click, ArrowLeft, ArrowUp,
+  ArrowRight, ArrowDown, Home and End on the group, plus Enter and Space on a tab. A
+  lastY of -1 rides the existing scroll handler so a keyboard move does not fight the rail.
+
+  The footnote: "No annual lock in." is gone. It now reads "Prices as published on 29
+  December 2026. No per message fee. One desk covers up to 300 loads a month; bigger
+  operations are quoted per desk in sterling or dollars." Nothing replaces the deleted
+  sentence; the tabs and the equivalents say what a year costs without arguing.
+
+  The maths, which the card states rather than rounds: 1,500 / 12 = 125, and 239 x 12 =
+  2,868, so twelve monthly payments cost £1,368 more than the yearly one. In dollars,
+  1,700 / 12 = 141.67, and 299 x 12 = 3,588, so the year saves $1,888. Neither card
+  claims a discount percentage.
+
+WHY
+  Your reason, in your words: an "annual lock". A buyer who wants to pay once can now see
+  what that costs, without a second page, a quote form or a call. The switch is a tab strip
+  rather than a toggle because the two states are two ways of reading the same cards, and a
+  tab strip says that without inventing a new control.
+
+RESULT
+  PASS. Commit 3aaed63. Acts 1, 2, 3, 4 and 6 untouched; the price act is the only act that
+  changed. Six acts, 9,246 px at 1440x900 (10.27vh) and 8,629 at 390x844 (10.22vh). The
+  price act is 1,095 px (1.22vh) on the desktop and 2,012 px (2.38vh) on the phone.
+  Annual is selected on load, ArrowLeft from Annual moves to Monthly, ArrowRight from
+  Monthly moves back to Annual, focus follows the selection, and Tab leaves the group for
+  the first card's action. A click
+  on the tabs works at 390x844. No horizontal overflow at 1440, 1280, 1024, 390 or 1920,
+  CTA above the rail at every size, contrast 9.04:1 on the equivalent line, 6.04:1 on the
+  note and 8.23:1 to 9.19:1 on the tabs, six rail stops, the ruler, the approve gate and the
+  escalation unchanged, 21 of 21 tests, no console errors, reduced motion still instant.
+  Deployment dpl_74VpBngswakx3PPsD3rvy8r4CBnX. BRIEF section 20, FINGERPRINTS and README
+  updated to describe the switch and the yearly figures.
+
+
+========================================================================
 THE CHANGE LEDGER, IN ORDER
 ========================================================================
   97dafda  2026-12-28  initial commit, the empty repo
@@ -564,7 +668,9 @@ THE CHANGE LEDGER, IN ORDER
                        can be found
   ceaeef4  2026-12-29  The price as three plans: the reference layout, our brand
   4e6d6d3  2026-12-29  The log, with every instruction in your own words
-  (this file) 2026-12-29 The log: the change is the entry, the rule stays a rule
+  3aaed63  2026-12-29  The annual lock: £1,500 or $1,700 a year, on a tab switch
+                       +92 -10
+  (this file) 2026-12-29 The log: the eighth change, its brief, fingerprints, README
 
 Deployments, in order:
   dpl_BhoXvU44iiqvhayCptQuzic4cN5o  bb617eb
@@ -574,7 +680,8 @@ Deployments, in order:
   dpl_Ai4Xa3E1SkQC18oGpeFTfiW9K6s1  6530f8a  production
   dpl_6764DgWqTCz6QauM66xN2zj8rCvZ  84e0e54  production
   dpl_99vDQbkK3qcwouX296wEtoG4fFzu  ceaeef4  production
-  dpl_DMsdS34j5dTCNb9KAYyJ3YHCDd7h  4e6d6d3  production, current, page unchanged by it
+  dpl_DMsdS34j5dTCNb9KAYyJ3YHCDd7h  4e6d6d3  production, page unchanged by it
+  dpl_74VpBngswakx3PPsD3rvy8r4CBnX  3aaed63  production, current
 
 
 ========================================================================
