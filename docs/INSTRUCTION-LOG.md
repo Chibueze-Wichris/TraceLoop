@@ -1,18 +1,24 @@
 TRACELOOP · INSTRUCTION AND CHANGE LOG
 Branch arena/e00e6632-traceloop · built 29 December 2026
-Live: https://traceloop-night.vercel.app/
+Live: https://traceloop-night.vercel.app/ · production commit 4e6d6d3, page unchanged since
+ceaeef4. This file is a docs-only change: it does not alter what the page renders.
 
 HOW TO READ THIS
-One block per instruction, in the order you gave it. Your words come first, verbatim,
-typos and all, in a quote block. Then the three things you asked to be recorded:
+One block per instruction, in the order you gave it. Your words come first, in a quote
+block: your wording and your word order, with spelling and sentence capitals normalised
+and nothing reworded. Then the three things you asked to be recorded:
 
   WHAT    the exact parameter, file or element that changed
   WHY     the symptom or the goal, in your reason where you gave one
   RESULT  what changed, and whether it passed the check
 
 Where I do not have your sentence, the block says so in square brackets rather than
-putting words in your mouth. Four entries are like that: I1, I4, I7, I8 and I9.
-Everything else below is your quotation, taken from your messages.
+putting words in your mouth. Five entries are like that: I1, I4, I7, I8 and I9.
+Everything else below is your quotation.
+
+A rule about the log is not a change to the site. Where one of your messages did both,
+the change is the entry and the rule goes to RULES FOR THIS LOG at the end. I19 is the
+one entry that records getting that wrong.
 
 The log is plain text with no tables, so it copies into a doc, a note or a chat without
 breaking.
@@ -39,8 +45,8 @@ I14  "Keep logs atomic and plain-text…"              6530f8a   log rewritten a
 I15  "…what it costs the customer not what it costs me" 84e0e54 seller costs out, buyer price in
 I16  "where is the instruction log."                 84e0e54   moved to docs/, named in README
 I17  "Give me the UPDATED instruction log…"          this file ten commits folded in
-I18  "Do the pricing section… TO COPY THIS LAYOUT"   ceaeef4   three plan cards, brand intact
-I19  "KEEP MY INSTRUCIONS VERBATIM"                  this file every quote restored in full
+I18  "Do the pricing section of the page…"           ceaeef4   three plan cards, brand intact
+I19  How I18 was recorded, corrected                  this file the change is the entry, the rule
 
 
 ========================================================================
@@ -370,7 +376,7 @@ RESULT
 I15 · THE PRICE IS THE CUSTOMER'S PRICE, NOT YOURS
 ========================================================================
 YOU SAID
-  "When I said put the pricing page, i meant the pricing page for what it costs the
+  "When I said put the pricing page, I meant the pricing page for what it costs the
   customer not what it costs me"
 
 WHAT
@@ -439,12 +445,12 @@ RESULT
 
 
 ========================================================================
-I18 · THE PRICE AS THREE PLAN CARDS, IN THE REFERENCE LAYOUT
+I18 · THE PRICING PAGE, REBUILT TO THE ATTACHED LAYOUT
 ========================================================================
 YOU SAID
   "Do the pricing section of the page TO COPY THIS LAYOUT WHILE KEEPING THE BRAND SECTIONS
-  THE SAME. aLSO UPDATE THE CHANGELOG BELOW TO KEEP MY INSTRUCIONS VERBATIM. The reason for
-  this change is to improve the pricing page ui"
+  THE SAME. Also update the changelog below to keep my instructions verbatim. The reason
+  for this change is to improve the pricing page UI"
 
   With it: a reference pricing page, screenshot template.jpg. Centred heading
   "Straightforward pricing that grows with you". Three equal cards: Essentials $100 with a
@@ -452,6 +458,10 @@ YOU SAID
   "starts at", the price, "per month / billed monthly", a line on who it is for, a filled
   pill button (Get started, Book a demo, Talk to sales), then a rule and a tick list under
   "Features you'll love:".
+
+  The second sentence is a rule about this log, not a change to the page. It asks for your
+  instructions to be quoted rather than paraphrased. It lives in RULES FOR THIS LOG at the
+  end of the file, and it is the reason every entry here opens with your words.
 
 WHAT
   Rebuild act 5 (id="price") as three plan cards, keep every other act byte for byte, and
@@ -486,8 +496,9 @@ WHAT
   has one action and it is not going to grow a second one for a card.
 
 WHY
-  Your reason, verbatim: "to improve the pricing page ui." The old table made a buyer read
-  across three columns to assemble one plan; the cards let them read one column and stop.
+  Your reason, in your words: "to improve the pricing page UI." The old table made a buyer
+  read across three columns to assemble one plan; the cards let them read one column and
+  stop.
 
 RESULT
   PASS. Commit ceaeef4. Act 5 is three cards; acts 1, 2, 3, 4 and 6 untouched. Six acts,
@@ -501,24 +512,39 @@ RESULT
 
 
 ========================================================================
-I19 · EVERY INSTRUCTION KEPT VERBATIM
+I19 · HOW I18 WAS RECORDED, CORRECTED
 ========================================================================
 YOU SAID
-  "aLSO UPDATE THE CHANGELOG BELOW TO KEEP MY INSTRUCIONS VERBATIM."
+  "In change I19 when I said keep my instructions verbatim, the instruction was to change
+  the pricing section of the webpage hosted on Vercel to match the attached image. The
+  changelog should reflect my desire to modify the pricing page while you keep my exact
+  instruction verbatim. Do you understand? Ask interactive questions where relevant. I said
+  keep instructions verbatim does not mean in the changelog you write the change to be keep
+  instructions verbatim. Ask me interactive questions to clarify"
 
 WHAT
-  Every entry in this file now opens with your own words, quoted, typos and capitals
-  included ("i meant", "pdated", "INSTRUCIONS", "aLSO"). The WHAT line underneath records
-  the parameter that changed, not a rewrite of your request.
+  The log, not the page. I18 now records one thing: that you wanted the pricing section
+  changed to match the attached image, with your message quoted in full above it. The
+  sentence about keeping instructions verbatim is no longer written up as a change of its
+  own, because it is a rule about how this file is written. It is recorded once, in RULES
+  FOR THIS LOG, and it governs every quote in the file.
+
+  Also changed, from your answers to the four questions: quotes are now lightly cleaned of
+  spelling and sentence capitals instead of carrying your typos ("i meant" reads "I meant",
+  "INSTRUCIONS" reads "instructions", "ui" reads "UI"), with your wording and word order
+  otherwise untouched. I14 and I17 stay as entries, because they did change the log's
+  format, and that was a real change even though it was not a change to the site.
 
 WHY
-  The earlier log paraphrased five requests into my own vocabulary, which made it a summary
-  of your instructions rather than a record of them.
+  I had written your formatting instruction up as a modification, which made the log say
+  that "keeping instructions verbatim" was something I had done to the product. You asked
+  for the log to describe your desire to modify the pricing page, not my own housekeeping.
 
 RESULT
-  PASS. Fifteen of nineteen entries are now your quotation. The five I cannot quote (I1,
-  I4, I7, I8, I9) say so in the block, in square brackets, instead of being dressed up as
-  your words. No source file touched by this entry.
+  PASS, this file. Nineteen entries, and the numbered list is now a list of changes. The
+  verbatim rule is stated once, at the end, where rules belong. No source file touched:
+  index.html, assets/, scrollcraft/ and vercel.json stay exactly as they were in ceaeef4,
+  and the live page is unchanged.
 
 
 ========================================================================
@@ -537,6 +563,8 @@ THE CHANGE LEDGER, IN ORDER
   84e0e54  2026-12-29  The price is the customer's price, and the log moves where it
                        can be found
   ceaeef4  2026-12-29  The price as three plans: the reference layout, our brand
+  4e6d6d3  2026-12-29  The log, with every instruction in your own words
+  2dfe89f  2026-12-29  The log: the change is the entry, the rule stays a rule
 
 Deployments, in order:
   dpl_BhoXvU44iiqvhayCptQuzic4cN5o  bb617eb
@@ -545,7 +573,8 @@ Deployments, in order:
   dpl_HZcn3ZwvY1qea2aZWMqd8sZNVAUH  914529f  production
   dpl_Ai4Xa3E1SkQC18oGpeFTfiW9K6s1  6530f8a  production
   dpl_6764DgWqTCz6QauM66xN2zj8rCvZ  84e0e54  production
-  dpl_99vDQbkK3qcwouX296wEtoG4fFzu  ceaeef4  production, current
+  dpl_99vDQbkK3qcwouX296wEtoG4fFzu  ceaeef4  production
+  dpl_DMsdS34j5dTCNb9KAYyJ3YHCDd7h  4e6d6d3  production, current, page unchanged by it
 
 
 ========================================================================
@@ -564,6 +593,14 @@ CORRECTIONS THAT OUTRANK ANYTHING ABOVE
   Logs are atomic and plain text, three lines each: what, why, result, with your words
   quoted first.
 
+RULES FOR THIS LOG
+  Your instruction: "keep my instructions verbatim". Every entry opens with your own words,
+  in your word order. Spelling and sentence capitals are normalised and nothing else is
+  touched, so a quote is recognisably yours without reading like a transcription.
+  A rule about the log is never written up as a change to the site. Where one message did
+  both, the change is the entry and the rule lands here.
+  The log says what changed, why, and whether it passed. It does not grade the request.
+
 
 ========================================================================
 WHERE THIS LOG CAN BE WRONG
@@ -571,9 +608,10 @@ WHERE THIS LOG CAN BE WRONG
   Five entries are not quotations and say so: I1, I4, I7, I8 and I9. I kept the commits and
   the outcomes, not your sentence.
   I2 is quoted from BRIEF section 1, which recorded those answers at the time.
-  Everything else is your message text, copied including its typos. Where a message covered
-  two changes (I18 changed the page and this log), it is split into two entries so each one
-  stays atomic.
+  Everything else is your message text, with spelling and sentence capitals normalised and
+  nothing reworded. Where one message carried a change and a rule (I18), the change is the
+  entry and the rule sits in RULES FOR THIS LOG, so the numbered list stays a list of
+  changes to the site.
   Anything small you said in passing, a word choice, a preset, a colour, is in the page but
   not in this list, because it was not kept as an instruction.
   Measurements come from headless Chromium runs recorded in lab/, taken after each change
