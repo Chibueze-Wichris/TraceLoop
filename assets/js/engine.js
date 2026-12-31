@@ -624,6 +624,41 @@
 
   requestAnimationFrame(frame);
 
+  /* ============================================================
+     The price switch: two tabs, arrows, Home and End, annual first
+     ============================================================ */
+  const billingTabs = $$("[data-billing-tab]");
+  const plansPanel = $(".plans");
+  if (billingTabs.length && plansPanel) {
+    const setBilling = (mode, moveFocus) => {
+      plansPanel.dataset.billing = mode;
+      plansPanel.setAttribute("aria-labelledby", mode === "annual" ? "bill-annual" : "bill-monthly");
+      billingTabs.forEach((tab) => {
+        const on = tab.dataset.billingTab === mode;
+        tab.setAttribute("aria-selected", on ? "true" : "false");
+        tab.tabIndex = on ? 0 : -1;
+        if (on && moveFocus) tab.focus();
+      });
+      lastY = -1;
+    };
+
+    billingTabs.forEach((tab, i) => {
+      tab.addEventListener("click", () => setBilling(tab.dataset.billingTab, false));
+      tab.addEventListener("keydown", (e) => {
+        const key = e.key;
+        let next = null;
+        if (key === "ArrowRight" || key === "ArrowDown") next = billingTabs[(i + 1) % billingTabs.length];
+        else if (key === "ArrowLeft" || key === "ArrowUp") next = billingTabs[(i - 1 + billingTabs.length) % billingTabs.length];
+        else if (key === "Home") next = billingTabs[0];
+        else if (key === "End") next = billingTabs[billingTabs.length - 1];
+        else if (key === "Enter" || key === " ") { e.preventDefault(); setBilling(tab.dataset.billingTab, false); return; }
+        if (next) { e.preventDefault(); setBilling(next.dataset.billingTab, true); }
+      });
+    });
+
+    setBilling("annual", false);
+  }
+
   /* re-measure once fonts and layout settle */
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => { measure(); cacheCues(); lastY = -1; });
