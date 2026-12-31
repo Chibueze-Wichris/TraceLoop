@@ -630,13 +630,19 @@
   const billingTabs = $$("[data-billing-tab]");
   const pricePanels = { monthly: $("#price-monthly"), annual: $("#price-annual") };
   const priceHead = $("#price-head");
+  const priceNote = $("#billing-note");
   const priceHeads = { monthly: "\u00a3239 a month.", annual: "\u00a31,500 a year." };
+  const priceNotes = {
+    monthly: "Showing monthly prices: paid each month.",
+    annual: "Showing yearly prices: one payment for the year."
+  };
   if (billingTabs.length && pricePanels.monthly && pricePanels.annual) {
     const setBilling = (mode, moveFocus, revealNow) => {
       Object.keys(pricePanels).forEach((key) => {
         pricePanels[key].hidden = key !== mode;
       });
       if (priceHead) priceHead.textContent = priceHeads[mode];
+      if (priceNote) priceNote.textContent = priceNotes[mode];
       /* a set chosen by hand is presented on purpose: reveal it now, not a frame later */
       if (revealNow) pricePanels[mode].querySelectorAll("[data-reveal]").forEach((card) => card.classList.add("is-in"));
       billingTabs.forEach((tab) => {
