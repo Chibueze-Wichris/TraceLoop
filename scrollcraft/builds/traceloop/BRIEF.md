@@ -476,3 +476,45 @@ checked on both tabs. No horizontal overflow at 1440, 1280, 1024, 390 or 1920, C
 rail everywhere, contrast 7.08:1 on the basis line, 8.23:1 and 9.19:1 on the tabs, 9.04:1 on
 the saving line, 11.38:1 on the scope chip, 6.49:1 on the act's label, six rail stops, ruler
 47, approve gate and escalation unchanged, 21 of 21 tests, no console errors.
+
+## 23. Fix, 29 December: the switch that did not switch for you
+
+You reported the Monthly and Annual tabs doing nothing on the live site, and looking like
+something borrowed rather than something the page had drawn. Both are the same fault: your
+browser was still holding an earlier `site.css` and `engine.js`.
+
+**What that did.** The new markup puts each card set in its own panel and hides one with the
+`hidden` attribute. The rule that makes `hidden` win over `.plans{display:grid}` and the
+code that toggles the panels both arrived with this change, so a page assembled from new
+HTML with an old stylesheet and an old script shows both sets, or neither moves, and the
+tabs keep the old small pill. Nothing was broken in the deployed files; the pair the browser
+assembled was.
+
+**Three fixes.**
+
+  1. The page now asks for versioned files: `assets/css/site.css?v=23`,
+     `assets/js/night.js?v=23`, `assets/js/engine.js?v=23`. A browser that holds the old URL
+     keeps the old file, and a browser asking for a new URL cannot be given the old one.
+  2. `vercel.json` sends `Cache-Control: no-cache, must-revalidate` for `/` and
+     `/index.html`, and `max-age=0, must-revalidate` for `/assets/css` and `/assets/js`, so
+     the page can never pair fresh HTML with stale chrome. Fonts keep their one-year
+     immutable rule.
+  3. Three critical rules are inlined in the head, so they travel with the HTML and cannot
+     go stale: `.plans[hidden]{display:none !important}` and the two rules that show the
+     word "showing" on the chosen tab. A test that disables the stylesheet entirely and
+     loads the old hide rule instead still switches cleanly and still hides the off panel.
+
+**The control, on brand.** The rounded pill is gone. It is now two buttons the page could
+have drawn itself: 50px tall, mono caps at 11px with .18em tracking, a hairline outline on
+the one not chosen and solid amber with the dark ink on the one that is, a 7px state dot in
+each (ring when off, filled when on), and the chosen one adds "· showing" to its own label,
+so the state sits in the button as well as in the line beneath it. Arrows, Home, End, Enter
+and Space are unchanged, and the buttons are the same single tab stop.
+
+**Measured after:** six acts, 9,257 px at 1440 × 900 on Annual (10.29vh) and 9,221 on
+Monthly, 10,880 at 1920 × 1080, 8,650 at 390 × 844 (10.25vh). The price act is 1,106 px on
+Annual and 1,070 on Monthly at 1440. Buttons are 50px tall at 320, 360, 375, 390 and 414
+wide with no overflow and no wrapped or clipped labels. Contrast 9.19:1 on the chosen
+button, 15.2:1 on the unchosen one, 7.08:1 on the line beneath. No horizontal overflow at
+five widths, CTA above the rail everywhere, six rail stops, 21 of 21 tests, no console
+errors, and a click works at 390 × 844.

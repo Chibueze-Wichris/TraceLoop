@@ -1,7 +1,7 @@
 TRACELOOP · INSTRUCTION AND CHANGE LOG
 Branch arena/e00e6632-traceloop · built 29 December 2026
-Live: https://traceloop-night.vercel.app/ · production commit 5a9a1cf, three plans in
-sterling. This file is a docs-only change after it: it does not alter what the page renders.
+Live: https://traceloop-night.vercel.app/ · production commit 21d7040, two brand buttons.
+This file is a docs-only change after it: it does not alter what the page renders.
 
 HOW TO READ THIS
 One block per instruction, in the order you gave it. Your words come first, in a quote
@@ -50,6 +50,7 @@ I19  How I18 was recorded, corrected                  this file the change is th
 I20  "Now put an annual lock in on the pricing page"  3aaed63   £1,500 or $1,700 a year, two tabs
 I21  "No change the cards … monthly strictly or annual" d70b2ab two card sets, one basis each
 I22  "Keep all the prices as UK prices…"             5a9a1cf   Starter, Pro, no dollar signs
+I23  "The monthly and annual tabs are not switching…" 21d7040   two brand buttons, fresh files
 
 
 ========================================================================
@@ -864,6 +865,105 @@ RESULT
 
 
 ========================================================================
+I23 · THE TABS THAT DID NOT SWITCH, AND A CONTROL THAT IS THE PAGE'S OWN
+========================================================================
+YOU SAID
+  "Monthly Annual
+
+  Showing yearly prices: one payment for the year.
+
+  The monthly and annual tabs are not switching neither are they on brand. fix this. ask me
+  relevant questions for more info. Update the changelog to reflect this change"
+
+  [Quoted as you wrote it, including the two lines above your sentence, which are what the
+  page showed you: the tab labels and the line under them. Spelling and capitals normalised
+  and nothing else touched.]
+
+  Your answers:
+
+  When you press Monthly: nothing changes at all.
+  Where you are looking: the live URL on a computer.
+  What "on brand" means to you: two large brand buttons side by side, the active one solid
+  amber, the other a hairline outline, each with a small state mark.
+  How the state should be told: the line under the tabs and the tab's own label both.
+
+WHAT
+  The cause first, because the fix follows from it. The two card sets are hidden with the
+  `hidden` attribute, and the two things that make that work in the browser both arrived
+  with I22: the stylesheet rule that lets `hidden` beat `.plans{display:grid}`, and the
+  script that toggles the panels. A page assembled from the new HTML with a stylesheet or a
+  script your browser had already cached shows both card sets at once, or shows the annual
+  one and never moves, and keeps the small pill of I21. That is what you were looking at: the
+  files on the server were correct, the pair the browser built was not.
+
+  Three fixes, so it cannot happen again.
+
+    The page asks for versioned files: assets/css/site.css?v=23, assets/js/night.js?v=23 and
+    assets/js/engine.js?v=23. A browser holding the old URL keeps the old file; a browser
+    asking for a new URL cannot be handed the old one.
+
+    vercel.json now sends Cache-Control: no-cache, must-revalidate for / and /index.html,
+    and public, max-age=0, must-revalidate for /assets/css and /assets/js. The fonts keep
+    their one-year immutable header. A fresh page can no longer be served beside stale
+    chrome, which is how the two got mixed in the first place.
+
+    Three critical rules are inlined in the head, so they ride with the HTML and have nothing
+    to cache: .plans[hidden]{display:none !important}, plus the two rules that reveal the
+    word "showing" on the chosen tab. Tested by disabling the stylesheet entirely and
+    loading the old hide rule in its place: the off panel stays hidden and the tabs still
+    switch.
+
+  The control, rebuilt as the two buttons you picked. A rounded pill no longer; two buttons
+  the page could have drawn itself:
+
+    <button role="tab" id="bill-monthly" aria-controls="price-monthly"
+            data-billing-tab="monthly">Monthly<span class="billing__state"> &middot;
+            showing</span></button>
+    <button role="tab" id="bill-annual" aria-controls="price-annual"
+            data-billing-tab="annual">Annual<span class="billing__state"> &middot;
+            showing</span></button>
+
+  Each is 50px tall, mono caps at 11px with .18em tracking, with a 7px state dot drawn in
+  CSS: a ring when the tab is off, filled when it is on. The chosen one is solid amber with
+  the dark ink and adds "· showing" to its own label; the other is a hairline outline in the
+  page ink. The line under the pair still states the basis in words and still announces the
+  change politely, so pressing a button tells you where you are twice: in the control and
+  under it. On the phone the pair becomes two equal columns filling the measure, still 50px
+  tall, and no label wraps or clips from 320 to 414 wide.
+
+  assets/css/site.css: .billing, .billing__tabs, .billing__tab, the ::before state dot,
+  [aria-selected="true"], .billing__state and the mobile pair. assets/js/engine.js is
+  unchanged: the same setBilling writes the panels, the heading and the line.
+
+WHY
+  Your words: "The monthly and annual tabs are not switching neither are they on brand." A
+  control that does nothing is worse than no control, and the reason it did nothing was mine
+  to remove: front-end files that can arrive out of step with the markup they style. The
+  design half is yours too: a pill borrowed from a settings panel was never the page's
+  language, and the page's language is a hairline, mono caps, one amber fill and a mark that
+  says which of two things is on.
+
+RESULT
+  PASS. Commit 21d7040. Acts 1, 2, 3, 4 and 6 untouched. Six acts, 9,257 px at 1440x900 on
+  Annual (10.29vh) and 9,221 on Monthly, 10,880 at 1920x1080, 8,650 at 390x844 (10.25vh).
+  The price act is 1,106 px on Annual and 1,070 on Monthly at 1440. Pressing Monthly at
+  1440x900, 1280x800, 390x844 and 375x667 hides the annual panel, shows the monthly one and
+  rewrites the heading and the line, with no console error and no pointer target missed;
+  buttons measure 50px tall at 320, 360, 375, 390 and 414 wide with no overflow. The chosen
+  tab reads "MONTHLY · SHOWING" and the other reads "ANNUAL", one tab stop for the pair,
+  arrows, Home, End, Enter and Space as before, Tab leaves for the first card's action.
+  Contrast 9.19:1 on the chosen button, 15.2:1 on the unchosen one, 7.08:1 on the line under
+  them. No horizontal overflow at 1440, 1280, 1024, 390 or 1920, CTA above the rail
+  everywhere, six rail stops, ruler 47, approve gate and escalation unchanged, 21 of 21
+  tests, reduced motion still instant. Deployment dpl_7oYpi3stLdepWg8LVAtiJnPPQVNU. BRIEF
+  section 23, FINGERPRINTS and README updated.
+
+  One thing to know before you reload: because the page now asks for ?v=23 files, a hard
+  refresh is not needed, but the first load after this deploy will fetch new CSS and JS once.
+  If the pair ever looks stale again, the version number in index.html is the thing to bump.
+
+
+========================================================================
 THE CHANGE LEDGER, IN ORDER
 ========================================================================
   97dafda  2026-12-28  initial commit, the empty repo
@@ -885,8 +985,10 @@ THE CHANGE LEDGER, IN ORDER
   0fee52b  2026-12-29  Two card sets: monthly or annual, one basis each
   d70b2ab  2026-12-29  Reveal the chosen price set at once, not a frame later
   5a9a1cf  2026-12-29  One market, three plans: Starter and Pro in sterling, no dollars
+  21d7040  2026-12-29  Two brand buttons, versioned assets, no stale pairing
   5f7e6a0  2026-12-29  Log: two card sets, with your words and the four answers
-  (this file) 2026-12-29 The log: the tenth change, its brief, fingerprints, README
+  612212e  2026-12-29  Log: one market, three plans, with your words and the answers
+  (this file) 2026-12-29 The log: the eleventh change, its brief, fingerprints, README
 
 Deployments, in order:
   dpl_BhoXvU44iiqvhayCptQuzic4cN5o  bb617eb
@@ -900,7 +1002,8 @@ Deployments, in order:
   dpl_74VpBngswakx3PPsD3rvy8r4CBnX  3aaed63  production, superseded by I21
   dpl_9N2eDsB7CFCcWnjwdDjMZ4aSBVXy  0fee52b  production, superseded by the reveal fix
   dpl_7CtnD7ZHwyENSwfH59oXWWVu1zvc  d70b2ab  production, superseded by I22
-  dpl_6ajSEAue5LoHLMfY7kztDi4ARuxc  5a9a1cf  production, current
+  dpl_6ajSEAue5LoHLMfY7kztDi4ARuxc  5a9a1cf  production, superseded by I23
+  dpl_7oYpi3stLdepWg8LVAtiJnPPQVNU  21d7040  production, current
 
 
 ========================================================================
