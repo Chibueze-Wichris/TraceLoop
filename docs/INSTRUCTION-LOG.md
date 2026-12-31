@@ -51,6 +51,7 @@ I20  "Now put an annual lock in on the pricing page"  3aaed63   £1,500 or $1,70
 I21  "No change the cards … monthly strictly or annual" d70b2ab two card sets, one basis each
 I22  "Keep all the prices as UK prices…"             5a9a1cf   Starter, Pro, no dollar signs
 I23  "The monthly and annual tabs are not switching…" 21d7040   two brand buttons, fresh files
+I24  "I am selling to a UK ONLY audience for now"   7933518   positioning sheet, page untouched
 
 
 ========================================================================
@@ -964,6 +965,53 @@ RESULT
 
 
 ========================================================================
+I24 · ONE MARKET, WRITTEN DOWN
+========================================================================
+YOU SAID
+  "I am selling to a UK ONLY audience for now"
+
+  [Quoted as typed, including the capitals on ONLY. This was your answer to the question I
+  asked at the end of the previous turn: which market are you actually selling to.]
+
+WHAT
+  documentation only. docs/POSITIONING.md, 102 lines, is the sheet the page, the README and
+  the pitch are now measured against. It records, in this order:
+
+    the market: UK brokers and freight forwarders only, for now, and what that rules out,
+    starting with every dollar sign
+    who pays: the customer service lead at a UK broker or forwarder, not the dispatcher
+    the job in one sentence, and the loop's four steps
+    the rule that outranks the pitch: a person presses send, so no material may say the
+    agent answers the customer or handles the chase alone
+    the price, in sterling: Starter £239 a month or £1,500 a year up to 300 loads, Pro £499
+    or £2,500 up to 500 loads for a team of up to 5, bigger operations quoted per desk
+    the saving arithmetic, stated: £1,368 and £3,488 a year
+    the list of things the page does not claim: a plan, a licence, a metric, a customer, a
+    saved hour, a price not published here, a dollar figure of any kind
+    where the sheet is enforced, file by file, and which older documents are history
+
+  README gains one line above the production note pointing at it. No page file touched:
+  index.html, assets/, vercel.json, api/ and lib/ are byte for byte what they were at
+  21d7040, and nothing was deployed.
+
+WHY
+  You asked whether we had drifted. We had not: the page was built to your instructions and
+  the description you pasted was the earlier, two-market version of the product, still
+  carrying $299 and the $699 to $1,499 range that I22 removed at your request. Rather than
+  let two documents disagree about what is for sale, the decision is now in one place, in
+  your words: UK only, for now. That "for now" is the useful part. A US launch becomes a
+  decision recorded here, with a market switch above the price tabs and a dollar list behind
+  it, rather than a quiet drift back into the page.
+
+RESULT
+  PASS. Commit 7933518. Two files, +104 lines, both documentation. git diff 21d7040 HEAD for
+  index.html, assets/ and vercel.json is empty, so the live page is unchanged and production
+  stays at deployment dpl_7oYpi3stLdepWg8LVAtiJnPPQVNU on 21d7040. The sheet's figures were
+  read off the live act, not typed from memory: £239 and £499 monthly, £1,500 and £2,500
+  yearly, 300 and 500 loads, bigger operations Quoted, zero dollar signs.
+
+
+========================================================================
 THE CHANGE LEDGER, IN ORDER
 ========================================================================
   97dafda  2026-12-28  initial commit, the empty repo
@@ -986,9 +1034,11 @@ THE CHANGE LEDGER, IN ORDER
   d70b2ab  2026-12-29  Reveal the chosen price set at once, not a frame later
   5a9a1cf  2026-12-29  One market, three plans: Starter and Pro in sterling, no dollars
   21d7040  2026-12-29  Two brand buttons, versioned assets, no stale pairing
+  7933518  2026-12-29  Positioning sheet: UK only, sterling only, three plans
   5f7e6a0  2026-12-29  Log: two card sets, with your words and the four answers
   612212e  2026-12-29  Log: one market, three plans, with your words and the answers
-  (this file) 2026-12-29 The log: the eleventh change, its brief, fingerprints, README
+  92bc21a  2026-12-29  Log: the switch that did not switch, with your words and answers
+  (this file) 2026-12-29 The log: the twelfth change, the positioning sheet and README
 
 Deployments, in order:
   dpl_BhoXvU44iiqvhayCptQuzic4cN5o  bb617eb
