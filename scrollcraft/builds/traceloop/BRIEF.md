@@ -425,3 +425,54 @@ actions and feature lists line up within each set at 1440. No horizontal overflo
 1280, 1024, 390 or 1920, CTA above the rail everywhere, contrast 9.04:1 for the saving line,
 8.23:1 to 9.19:1 for the tabs, 11.38:1 for the scope chip, six rail stops, ruler, approve
 gate, escalation and `scripts/test.mjs` 21 of 21 unchanged, no console errors.
+
+## 22. Revision, 29 December (tenth): one market, three plans, sterling only
+
+The act is now priced for one market. TraceLoop sells to UK customers, so every figure on
+the act is sterling and the dollar signs are gone, including the ones that were only there
+to label a lane table. Two named plans replace the two one-desk cards, and bigger
+operations keeps its name, its features and its "quoted per desk" line, with a price slot
+that no longer carries a dollar range.
+
+**The plans.**
+
+  Starter            £239 a month, billed monthly
+                     £1,500 a year, billed yearly, saves £1,368 a year
+                     up to 300 loads
+  Pro                £499 a month, billed monthly
+                     £2,500 a year, billed yearly, saves £3,488 a year
+                     up to 500 loads, with a team of up to 5 members
+  Bigger operations  Quoted, "no fixed price", per month or a year, per desk,
+                     quoted in sterling
+
+Starter keeps the four lines it had: every load in one row, the alert once in #ops, the
+draft waits for a person, WhatsApp or Telegram for the driver. Pro's head reads "Everything
+in Starter, for a team of up to 5 members" and its four lines are English and Polish both
+parsed, both lanes on one row, Slack or Teams for the desk, the audit trail kept for the
+customer. Bigger operations reads "Everything in Pro, plus" over the four lines it already
+had; the "Priced in dollars, invoiced in dollars" line went with the US card.
+
+**The maths, stated rather than rounded.** 239 × 12 = 2,868, so a year at the monthly rate
+costs £1,368 more than £1,500. 499 × 12 = 5,988, so it costs £3,488 more than £2,500.
+Neither card claims a percentage, and bigger operations claims no figure at all, because
+that desk is quoted.
+
+**The switch.** Same control, brand typography: one rounded track with an amber hairline,
+two tabs set in the mono face at 10 px with .16em tracking, the active one filled amber with
+the dark ink. Under it a line now states the basis and changes with the tab: "Showing
+monthly prices: paid each month." on Monthly, "Showing yearly prices: one payment for the
+year." on Annual, announced politely. The heading keeps changing with the tab, £239 a month.
+on one, £1,500 a year. on the other, because the top line is the Starter price.
+
+**Aligned features.** Pro's feature head runs to two lines where Starter's and Bigger's run
+to one, which pushed Pro's ticked list five pixels below the others. The head now reserves
+two lines on every card, so all three lists, all three actions and all three scope chips
+share a top at 1440 in both tabs.
+
+**Measured after:** six acts, 9,246 px at 1440 × 900 (10.27vh) on Annual and 9,210 on
+Monthly, 10,869 at 1920 × 1080 (10.06vh), 8,643 at 390 × 844 (10.24vh). The price act is
+1,089 px on Annual and 1,059 on Monthly at 1440. No dollar sign anywhere in the document,
+checked on both tabs. No horizontal overflow at 1440, 1280, 1024, 390 or 1920, CTA above the
+rail everywhere, contrast 7.08:1 on the basis line, 8.23:1 and 9.19:1 on the tabs, 9.04:1 on
+the saving line, 11.38:1 on the scope chip, 6.49:1 on the act's label, six rail stops, ruler
+47, approve gate and escalation unchanged, 21 of 21 tests, no console errors.

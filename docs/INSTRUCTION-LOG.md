@@ -1,7 +1,7 @@
 TRACELOOP · INSTRUCTION AND CHANGE LOG
 Branch arena/e00e6632-traceloop · built 29 December 2026
-Live: https://traceloop-night.vercel.app/ · production commit d70b2ab, two card sets. This
-file is a docs-only change after it: it does not alter what the page renders.
+Live: https://traceloop-night.vercel.app/ · production commit 5a9a1cf, three plans in
+sterling. This file is a docs-only change after it: it does not alter what the page renders.
 
 HOW TO READ THIS
 One block per instruction, in the order you gave it. Your words come first, in a quote
@@ -49,6 +49,7 @@ I18  "Do the pricing section of the page…"           ceaeef4   three plan card
 I19  How I18 was recorded, corrected                  this file the change is the entry, the rule
 I20  "Now put an annual lock in on the pricing page"  3aaed63   £1,500 or $1,700 a year, two tabs
 I21  "No change the cards … monthly strictly or annual" d70b2ab two card sets, one basis each
+I22  "Keep all the prices as UK prices…"             5a9a1cf   Starter, Pro, no dollar signs
 
 
 ========================================================================
@@ -753,6 +754,116 @@ RESULT
 
 
 ========================================================================
+I22 · ONE MARKET, THREE PLANS, STERLING ONLY
+========================================================================
+YOU SAID
+  "Keep all the prices as uk prices. £1,500 yearly for starter plan, £2,500 yearly for pro
+  plan Bigger operations stays the same. This is for yearly plan, monthly plan stays £239 a
+  month for starter and £499 a month for pro. Let the tab design be on brand and clicking it
+  should show when it is monthly or annual. Let the new updated changelog reflect this. Ask
+  me interactive questions where you are confused"
+
+  [Your words, with spelling and capitals normalised and exactly one full stop added, after
+  "pro plan", where two sentences ran together. The asterisks around the sentence about the
+  plans are emphasis markup and are dropped. "uk" reads UK.]
+
+  Your answers, in the order the questions went:
+
+  Question 1, how the two named plans map onto the cards: Starter and Pro replace the UK and
+  US cards. Three cards, sterling, no dollar figure anywhere on the act.
+
+  Question 2, the bigger operations card, in your words: "Im only selling to uk customers so
+  let it reflect that, leave ABSOLUTELY no dollar signs on that page". So its $699 to $1,499
+  range is gone and the card reads Quoted in both tabs.
+
+  Question 3, the feature lists: "you give me the lines", which you then supplied. Starter
+  keeps every load in one row, the alert once in #ops, the draft waits for a person, WhatsApp
+  or Telegram for the driver. Pro is "Everything in Starter for a team of up to 5 members"
+  over English and Polish both parsed, both lanes on one row, Slack or Teams for the desk,
+  the audit trail kept for the customer.
+
+  Question 4, the switch: keep the pill, restyle it on brand, and let pressing it show which
+  basis is on screen.
+
+  Question 5, the heading: keep the per-tab heading.
+
+  Follow-up on the chips: "Pro should be up to 500 loads".
+
+WHAT
+  index.html, act 5. The cards are renamed and re-priced; everything else in the act keeps
+  its structure from I21, two panels of three cards.
+
+  Monthly panel
+    Starter           £239   per month, billed monthly   up to 300 loads
+    Pro               £499   per month, billed monthly   up to 500 loads
+    Bigger operations Quoted per month, per desk         quoted in sterling, no fixed price
+
+  Annual panel
+    Starter           £1,500 a year, billed yearly       saves £1,368 a year   300 loads
+    Pro               £2,500 a year, billed yearly       saves £3,488 a year   500 loads
+    Bigger operations Quoted a year, per desk            quoted in sterling, no fixed price
+
+  Gone with the US card: $299, $1,700, $141.67, $1,888, $699 to $1,499, "One desk US",
+  "Laredo to Dallas included", "Priced in dollars, invoiced in dollars", the
+  .plan__price--range markup and the "or dollars" in the footer. The act's footer now reads
+  "Prices as published on 29 December 2026. All prices in sterling, for UK customers. No per
+  message fee. Starter covers up to 300 loads a month, Pro up to 500. Bigger operations are
+  quoted per desk." A sweep of the rendered document finds no "$" on either tab.
+
+  Card copy that changed: Starter's description is "For one dispatcher desk, whatever the
+  day brings."; Pro's is "For a desk with more volume, run by a team of up to 5 members.";
+  Pro's feature head is "Everything in Starter, for a team of up to 5 members"; bigger
+  operations' head is "Everything in Pro, plus"; the screen-reader suffixes are "on the
+  starter plan", "on the pro plan" and "for a bigger operation".
+
+  The maths, stated rather than rounded: 239 x 12 = 2,868, so £1,500 saves £1,368 a year;
+  499 x 12 = 5,988, so £2,500 saves £3,488 a year. Bigger operations carries no figure,
+  because a quoted desk has none to publish.
+
+  The switch, on brand: the same rounded track, now with an amber hairline and a dark inset,
+  both tabs set in the mono face at 10px with .16em tracking, the active one filled amber
+  with the dark ink, focus ring in the accent. Under the tabs the line now states the basis
+  and changes with the tab: "Showing monthly prices: paid each month." and "Showing yearly
+  prices: one payment for the year.", announced politely, so pressing the tab says which
+  basis you are looking at as well as showing it. The heading still changes with the tab:
+  £239 a month. and £1,500 a year.
+
+  assets/css/site.css: .billing, .billing__tabs and .billing__tab restyled as above;
+  .billing__note is wider and slightly brighter. .plan__feathead now reserves two lines at
+  9px/1.3 with a 2.6em minimum, because Pro's head wraps where Starter's and Bigger's do not,
+  which had pushed Pro's ticked list five pixels below the other two.
+
+  assets/js/engine.js: setBilling writes the basis line as well as the heading, from a
+  priceNotes map, and keeps the aria-live announcement. Nothing else in the block moved.
+
+  No dollar sign in index.html. No path in the repo sells a US price on the page.
+
+WHY
+  Your words: "Keep all the prices as uk prices", and "Im only selling to uk customers".
+  The act had been carrying two markets: a UK desk and a US desk, with a dollar range for
+  bigger operations. A UK buyer reading a dollar figure has to convert it before they can
+  decide, and a page that sells to one market should not look like it has a second price
+  list. The two named plans also give the cards names a buyer can say out loud, instead of
+  two "One desk" cards that differ only by currency.
+
+RESULT
+  PASS. Commit 5a9a1cf. Acts 1, 2, 3, 4 and 6 untouched. Six acts, 9,246 px at 1440x900 on
+  Annual (10.27vh) and 9,210 on Monthly (10.23vh), 10,869 at 1920x1080 (10.06vh), 8,643 at
+  390x844 (10.24vh). The price act is 1,089 px on Annual and 1,059 on Monthly at 1440.
+  Annual shows £1,500, £2,500 and Quoted; Monthly shows £239, £499 and Quoted; both tabs
+  show Starter, Pro and Bigger operations, the chips read 300 loads, 500 loads and quoted in
+  sterling, and the document contains no dollar sign on either tab. Cards, chips, actions,
+  feature heads and ticked lists share a top within each set at 1440 (bands 240 px annual,
+  204 px monthly). Arrow keys, Home, End, Enter and Space move and select, Tab leaves the
+  group for .plan__btn, and a click works at 390x844. No horizontal overflow at 1440, 1280,
+  1024, 390 or 1920, CTA above the rail everywhere, contrast 7.08:1 on the basis line, 8.23:1
+  and 9.19:1 on the tabs, 9.04:1 on the saving line, 11.38:1 on the scope chip, 6.49:1 on the
+  act label, six rail stops, ruler 47, approve gate and escalation unchanged, 21 of 21 tests,
+  no console errors, reduced motion still instant. Deployment
+  dpl_6ajSEAue5LoHLMfY7kztDi4ARuxc. BRIEF section 22, FINGERPRINTS and README updated.
+
+
+========================================================================
 THE CHANGE LEDGER, IN ORDER
 ========================================================================
   97dafda  2026-12-28  initial commit, the empty repo
@@ -773,7 +884,9 @@ THE CHANGE LEDGER, IN ORDER
                        +92 -10
   0fee52b  2026-12-29  Two card sets: monthly or annual, one basis each
   d70b2ab  2026-12-29  Reveal the chosen price set at once, not a frame later
-  (this file) 2026-12-29 The log: the eighth change, its brief, fingerprints, README
+  5a9a1cf  2026-12-29  One market, three plans: Starter and Pro in sterling, no dollars
+  5f7e6a0  2026-12-29  Log: two card sets, with your words and the four answers
+  (this file) 2026-12-29 The log: the tenth change, its brief, fingerprints, README
 
 Deployments, in order:
   dpl_BhoXvU44iiqvhayCptQuzic4cN5o  bb617eb
@@ -786,7 +899,8 @@ Deployments, in order:
   dpl_DMsdS34j5dTCNb9KAYyJ3YHCDd7h  4e6d6d3  production, page unchanged by it
   dpl_74VpBngswakx3PPsD3rvy8r4CBnX  3aaed63  production, superseded by I21
   dpl_9N2eDsB7CFCcWnjwdDjMZ4aSBVXy  0fee52b  production, superseded by the reveal fix
-  dpl_7CtnD7ZHwyENSwfH59oXWWVu1zvc  d70b2ab  production, current
+  dpl_7CtnD7ZHwyENSwfH59oXWWVu1zvc  d70b2ab  production, superseded by I22
+  dpl_6ajSEAue5LoHLMfY7kztDi4ARuxc  5a9a1cf  production, current
 
 
 ========================================================================
