@@ -632,11 +632,13 @@
   const priceHead = $("#price-head");
   const priceHeads = { monthly: "\u00a3239 a month.", annual: "\u00a31,500 a year." };
   if (billingTabs.length && pricePanels.monthly && pricePanels.annual) {
-    const setBilling = (mode, moveFocus) => {
+    const setBilling = (mode, moveFocus, revealNow) => {
       Object.keys(pricePanels).forEach((key) => {
         pricePanels[key].hidden = key !== mode;
       });
       if (priceHead) priceHead.textContent = priceHeads[mode];
+      /* a set chosen by hand is presented on purpose: reveal it now, not a frame later */
+      if (revealNow) pricePanels[mode].querySelectorAll("[data-reveal]").forEach((card) => card.classList.add("is-in"));
       billingTabs.forEach((tab) => {
         const on = tab.dataset.billingTab === mode;
         tab.setAttribute("aria-selected", on ? "true" : "false");
@@ -649,7 +651,7 @@
     };
 
     billingTabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => setBilling(tab.dataset.billingTab, false));
+      tab.addEventListener("click", () => setBilling(tab.dataset.billingTab, false, true));
       tab.addEventListener("keydown", (e) => {
         const key = e.key;
         let next = null;
@@ -657,8 +659,8 @@
         else if (key === "ArrowLeft" || key === "ArrowUp") next = billingTabs[(i - 1 + billingTabs.length) % billingTabs.length];
         else if (key === "Home") next = billingTabs[0];
         else if (key === "End") next = billingTabs[billingTabs.length - 1];
-        else if (key === "Enter" || key === " ") { e.preventDefault(); setBilling(tab.dataset.billingTab, false); return; }
-        if (next) { e.preventDefault(); setBilling(next.dataset.billingTab, true); }
+        else if (key === "Enter" || key === " ") { e.preventDefault(); setBilling(tab.dataset.billingTab, false, true); return; }
+        if (next) { e.preventDefault(); setBilling(next.dataset.billingTab, true, true); }
       });
     });
 
