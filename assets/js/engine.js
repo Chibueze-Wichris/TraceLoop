@@ -625,20 +625,26 @@
   requestAnimationFrame(frame);
 
   /* ============================================================
-     The price switch: two tabs, arrows, Home and End, annual first
+     The price switch: two tabs, two card sets, annual first
      ============================================================ */
   const billingTabs = $$("[data-billing-tab]");
-  const plansPanel = $(".plans");
-  if (billingTabs.length && plansPanel) {
+  const pricePanels = { monthly: $("#price-monthly"), annual: $("#price-annual") };
+  const priceHead = $("#price-head");
+  const priceHeads = { monthly: "\u00a3239 a month.", annual: "\u00a31,500 a year." };
+  if (billingTabs.length && pricePanels.monthly && pricePanels.annual) {
     const setBilling = (mode, moveFocus) => {
-      plansPanel.dataset.billing = mode;
-      plansPanel.setAttribute("aria-labelledby", mode === "annual" ? "bill-annual" : "bill-monthly");
+      Object.keys(pricePanels).forEach((key) => {
+        pricePanels[key].hidden = key !== mode;
+      });
+      if (priceHead) priceHead.textContent = priceHeads[mode];
       billingTabs.forEach((tab) => {
         const on = tab.dataset.billingTab === mode;
         tab.setAttribute("aria-selected", on ? "true" : "false");
         tab.tabIndex = on ? 0 : -1;
         if (on && moveFocus) tab.focus();
       });
+      measure();
+      cacheCues();
       lastY = -1;
     };
 

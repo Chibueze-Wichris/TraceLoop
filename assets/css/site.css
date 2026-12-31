@@ -526,8 +526,10 @@ main{position:relative}
   margin:0;max-width:52ch;text-align:center;
   font:500 10px/1.5 var(--font-mono);letter-spacing:.04em;color:rgba(240,231,217,.6);
 }
-.plans[data-billing="monthly"] [data-bill="annual"],
-.plans[data-billing="annual"] [data-bill="monthly"]{display:none}
+.plans[hidden]{display:none}
+
+.plans--monthly .plan__top{min-height:204px}
+.plans--annual .plan__top{min-height:240px}
 
 .plans{
   margin-top:clamp(24px,3.6vh,38px);
@@ -542,7 +544,7 @@ main{position:relative}
 }
 .plan__top{
   display:flex;flex-direction:column;justify-content:flex-start;
-  min-height:238px;
+  min-height:0;
   padding:clamp(18px,2.4vh,26px) clamp(16px,1.6vw,22px) clamp(16px,2.2vh,22px);
   background:linear-gradient(180deg,rgba(242,164,76,.10),rgba(242,164,76,.03));
   border-bottom:1px solid var(--line-hand);text-align:center;
@@ -566,6 +568,7 @@ main{position:relative}
 }
 .plan__price .num{color:#FDF3E4}
 .plan__price--range{font-size:clamp(26px,2.4vw,36px);letter-spacing:-.02em;white-space:nowrap}
+.plan__price--word{font-size:clamp(30px,2.8vw,44px);letter-spacing:-.02em}
 .plan__price--range .num{color:#FDF3E4}
 .plan__to{font:500 .42em/1 var(--font-mono);color:var(--hand-soft);letter-spacing:.14em;text-transform:uppercase}
 .plan__per{margin-top:8px;font:500 10px/1.4 var(--font-mono);letter-spacing:.08em;color:rgba(240,231,217,.72)}
@@ -808,7 +811,7 @@ html{scrollbar-width:thin;scrollbar-color:#2A343A var(--canvas)}
   .board__name{grid-template-columns:1fr auto 14px;padding:12px 0}
   .board__role{font-size:8.5px}
   .plans{grid-template-columns:1fr;gap:14px;max-width:520px;margin-inline:auto}
-  .plan__top{min-height:0}
+  .plans.plans--monthly .plan__top,.plans.plans--annual .plan__top{min-height:0}
   .plan__desc{min-height:0}
   .plan__scope{margin-top:14px}
   .billing__tab{padding:12px 18px}

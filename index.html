@@ -217,32 +217,27 @@
   <div class="wrap">
     <header class="single__head single__head--centre">
       <p class="label">The price</p>
-      <h2 class="display display--lg">&pound;239 a month, or &pound;1,500 a year.</h2>
+      <h2 class="display display--lg" id="price-head" aria-live="polite">&pound;1,500 a year.</h2>
       <p class="price__lede">The desk that owns the customer signs this, not the dispatcher. You pay for the hour it ends, and the price is per desk, not per message, so a busy Tuesday costs the same as a quiet one.</p>
     </header>
 
     <div class="billing">
       <div class="billing__tabs" role="tablist" aria-label="How you pay">
-        <button class="billing__tab" type="button" role="tab" id="bill-monthly" aria-controls="price-plans" aria-selected="false" tabindex="-1" data-billing-tab="monthly">Monthly</button>
-        <button class="billing__tab" type="button" role="tab" id="bill-annual" aria-controls="price-plans" aria-selected="true" tabindex="0" data-billing-tab="annual">Annual</button>
+        <button class="billing__tab" type="button" role="tab" id="bill-monthly" aria-controls="price-monthly" aria-selected="false" tabindex="-1" data-billing-tab="monthly">Monthly</button>
+        <button class="billing__tab" type="button" role="tab" id="bill-annual" aria-controls="price-annual" aria-selected="true" tabindex="0" data-billing-tab="annual">Annual</button>
       </div>
       <p class="billing__note" id="billing-note">Annual is one payment for the year. Monthly is paid each month.</p>
     </div>
 
-    <div class="plans" id="price-plans" role="tabpanel" aria-labelledby="bill-annual" data-billing="annual">
+    <noscript><style>#price-monthly[hidden],#price-annual[hidden]{display:grid}</style></noscript>
+
+    <div class="plans plans--monthly" id="price-monthly" role="tabpanel" aria-labelledby="bill-monthly" hidden>
       <article class="plan" data-reveal>
         <div class="plan__top">
           <p class="plan__name">One desk <span class="plan__tag">UK</span></p>
           <p class="plan__from">starts at</p>
-          <div class="plan__billing" data-bill="monthly">
-            <p class="plan__price"><span class="num">&pound;239</span></p>
-            <p class="plan__per">per month, billed monthly</p>
-          </div>
-          <div class="plan__billing" data-bill="annual">
-            <p class="plan__price"><span class="num">&pound;1,500</span></p>
-            <p class="plan__per">a year, billed yearly</p>
-            <p class="plan__equiv">&pound;125 a month, saves &pound;1,368 a year</p>
-          </div>
+          <p class="plan__price"><span class="num">&pound;239</span></p>
+          <p class="plan__per">per month, billed monthly</p>
           <p class="plan__scope">up to 300 loads</p>
         </div>
         <p class="plan__desc">For a broker or forwarder running one dispatcher desk.</p>
@@ -262,15 +257,8 @@
         <div class="plan__top">
           <p class="plan__name">One desk <span class="plan__tag">US</span></p>
           <p class="plan__from">starts at</p>
-          <div class="plan__billing" data-bill="monthly">
-            <p class="plan__price"><span class="num">$299</span></p>
-            <p class="plan__per">per month, billed monthly</p>
-          </div>
-          <div class="plan__billing" data-bill="annual">
-            <p class="plan__price"><span class="num">$1,700</span></p>
-            <p class="plan__per">a year, billed yearly</p>
-            <p class="plan__equiv">$141.67 a month, saves $1,888 a year</p>
-          </div>
+          <p class="plan__price"><span class="num">$299</span></p>
+          <p class="plan__per">per month, billed monthly</p>
           <p class="plan__scope">up to 300 loads</p>
         </div>
         <p class="plan__desc">The same desk on the US lane table, Laredo to Dallas included.</p>
@@ -292,6 +280,73 @@
           <p class="plan__from">starts at</p>
           <p class="plan__price plan__price--range"><span class="num">$699</span> <span class="plan__to">to</span> <span class="num">$1,499</span></p>
           <p class="plan__per">per month, billed monthly</p>
+          <p class="plan__scope">quoted in sterling in the UK</p>
+        </div>
+        <p class="plan__desc">For brokers past one desk, with more loads and more lanes.</p>
+        <p class="plan__cta"><a class="plan__btn" href="#run">Run the night<span class="sr"> for a bigger operation</span></a></p>
+        <div class="plan__feat">
+          <p class="plan__feathead">Everything in one desk, plus</p>
+          <ul>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>More desks, one row per load</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>The audit trail, kept for the customer</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>No per message fee at any size</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>A price in writing before you start</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <div class="plans plans--annual" id="price-annual" role="tabpanel" aria-labelledby="bill-annual">
+      <article class="plan" data-reveal>
+        <div class="plan__top">
+          <p class="plan__name">One desk <span class="plan__tag">UK</span></p>
+          <p class="plan__from">starts at</p>
+          <p class="plan__price"><span class="num">&pound;1,500</span></p>
+          <p class="plan__per">a year, billed yearly</p>
+          <p class="plan__equiv">saves &pound;1,368 a year</p>
+          <p class="plan__scope">up to 300 loads</p>
+        </div>
+        <p class="plan__desc">For a broker or forwarder running one dispatcher desk.</p>
+        <p class="plan__cta"><a class="plan__btn" href="#run">Run the night<span class="sr"> for one desk</span></a></p>
+        <div class="plan__feat">
+          <p class="plan__feathead">In the price</p>
+          <ul>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>Every load in one row</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>The alert, once, in #ops</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>The draft waits for a person</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>WhatsApp or Telegram for the driver</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="plan" data-reveal>
+        <div class="plan__top">
+          <p class="plan__name">One desk <span class="plan__tag">US</span></p>
+          <p class="plan__from">starts at</p>
+          <p class="plan__price"><span class="num">$1,700</span></p>
+          <p class="plan__per">a year, billed yearly</p>
+          <p class="plan__equiv">saves $1,888 a year</p>
+          <p class="plan__scope">up to 300 loads</p>
+        </div>
+        <p class="plan__desc">The same desk on the US lane table, Laredo to Dallas included.</p>
+        <p class="plan__cta"><a class="plan__btn" href="#run">Run the night<span class="sr"> for the US desk</span></a></p>
+        <div class="plan__feat">
+          <p class="plan__feathead">Everything in one desk, plus</p>
+          <ul>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>Hinglish and Polish both parsed</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>Both lanes on one row</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>Slack or Teams for the desk</li>
+            <li><span class="plan__tick" aria-hidden="true">&check;</span>Priced in dollars, invoiced in dollars</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="plan" data-reveal>
+        <div class="plan__top">
+          <p class="plan__name">Bigger operations <span class="plan__tag">quoted</span></p>
+          <p class="plan__from">no fixed price</p>
+          <p class="plan__price plan__price--word">Quoted</p>
+          <p class="plan__per">a year, per desk</p>
           <p class="plan__scope">quoted in sterling in the UK</p>
         </div>
         <p class="plan__desc">For brokers past one desk, with more loads and more lanes.</p>
