@@ -9,7 +9,14 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%230B0D10'/><path d='M8 16h16' stroke='%23F2A44C' stroke-width='2'/><circle cx='16' cy='16' r='4' fill='none' stroke='%23F2A44C' stroke-width='2'/></svg>">
 <link rel="preload" href="assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/site.css?v=23">
+<style>
+  /* critical, inline: the panel that is not chosen must never show, even if a cached
+     stylesheet arrives without the rule that hides it */
+  .plans[hidden]{display:none !important}
+  .billing__state{display:none}
+  .billing__tab[aria-selected="true"] .billing__state{display:inline}
+</style>
 </head>
 <body>
 
@@ -223,8 +230,8 @@
 
     <div class="billing">
       <div class="billing__tabs" role="tablist" aria-label="How you pay">
-        <button class="billing__tab" type="button" role="tab" id="bill-monthly" aria-controls="price-monthly" aria-selected="false" tabindex="-1" data-billing-tab="monthly">Monthly</button>
-        <button class="billing__tab" type="button" role="tab" id="bill-annual" aria-controls="price-annual" aria-selected="true" tabindex="0" data-billing-tab="annual">Annual</button>
+        <button class="billing__tab" type="button" role="tab" id="bill-monthly" aria-controls="price-monthly" aria-selected="false" tabindex="-1" data-billing-tab="monthly">Monthly<span class="billing__state"> &middot; showing</span></button>
+        <button class="billing__tab" type="button" role="tab" id="bill-annual" aria-controls="price-annual" aria-selected="true" tabindex="0" data-billing-tab="annual">Annual<span class="billing__state"> &middot; showing</span></button>
       </div>
       <p class="billing__note" id="billing-note" aria-live="polite">Showing yearly prices: one payment for the year.</p>
     </div>
@@ -449,7 +456,7 @@
 
 <script src="shared/lanes.js" defer></script>
 <script src="shared/parse.js" defer></script>
-<script src="assets/js/night.js" defer></script>
-<script src="assets/js/engine.js" defer></script>
+<script src="assets/js/night.js?v=23" defer></script>
+<script src="assets/js/engine.js?v=23" defer></script>
 </body>
 </html>
