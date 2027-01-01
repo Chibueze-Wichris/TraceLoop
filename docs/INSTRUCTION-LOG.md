@@ -1110,9 +1110,18 @@ RESULT
     log        2/2    (the log agrees with itself, every entry is covered)
 
   scripts/test.mjs still reports 21 passed, 0 failed. Nothing the browser renders changed:
-  index.html, assets/, shared/ and vercel.json are byte for byte what they were at
-  21d7040, so the page on screen is the page from I23. The only runtime file touched is
-  api/cron/chase.js, whose three require paths now point at lib/.
+  git diff 21d7040 HEAD over index.html, assets/, shared/ and vercel.json is empty, so the
+  page on screen is the page from I23. The only runtime file touched is api/cron/chase.js,
+  whose three require paths now point at lib/.
+
+  Deployed to production as dpl_83zKaePfkEGwtA4zmwLL2YRK9zHy on a691dac, with a preview
+  dpl_4TXkDzxafqYZzhbjHkHYKQCzJ9aC built from the same commit first. /api/health answers on
+  traceloop-night.vercel.app and reports that commit, which is the check that the commons
+  still load now that a package.json exists. Because Vercel would otherwise install the
+  84 MB of test dependencies on every build, the project's install command is
+  "echo no-install-needed": the site has no runtime dependencies and nothing to install,
+  which is what it was before package.json. The build command, output directory and
+  environment variables are untouched.
 
 ========================================================================
 THE CHANGE LEDGER, IN ORDER
@@ -1142,7 +1151,8 @@ THE CHANGE LEDGER, IN ORDER
   612212e  2026-12-29  Log: one market, three plans, with your words and the answers
   92bc21a  2026-12-29  Log: the switch that did not switch, with your words and answers
   (this file) 2026-12-29 The log: the twelfth change, the positioning sheet and README
-  (this file) 2026-12-29 Tests: Playwright, API and repo checks, one per entry
+  a691dac  2026-12-29  Tests: Playwright, API and repo checks, one per entry
+  (this file) 2026-12-29 Log: the test suite, its results and the deployment
 
 Deployments, in order:
   dpl_BhoXvU44iiqvhayCptQuzic4cN5o  bb617eb
@@ -1157,7 +1167,9 @@ Deployments, in order:
   dpl_9N2eDsB7CFCcWnjwdDjMZ4aSBVXy  0fee52b  production, superseded by the reveal fix
   dpl_7CtnD7ZHwyENSwfH59oXWWVu1zvc  d70b2ab  production, superseded by I22
   dpl_6ajSEAue5LoHLMfY7kztDi4ARuxc  5a9a1cf  production, superseded by I23
-  dpl_7oYpi3stLdepWg8LVAtiJnPPQVNU  21d7040  production, current
+  dpl_7oYpi3stLdepWg8LVAtiJnPPQVNU  21d7040  production, superseded by I25
+  dpl_4TXkDzxafqYZzhbjHkHYKQCzJ9aC  a691dac  preview, the tests and the log only
+  dpl_83zKaePfkEGwtA4zmwLL2YRK9zHy  a691dac  production, current
 
 
 ========================================================================
