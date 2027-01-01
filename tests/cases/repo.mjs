@@ -11,6 +11,39 @@ import { ok, eq, includes, excludes, matches } from "../lib/harness.mjs";
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const read = (rel) => fs.readFileSync(path.join(root, rel), "utf8");
 
+/* the 21 names that must be filled in, kept in one place so every environment check
+   measures against the same list */
+const CORE_VARS = [
+  "TRACELOOP_LANE", "TRACELOOP_AUTO_SEND", "TRACELOOP_COMPANY", "GOOGLE_SHEET_NAME",
+  "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN", "GOOGLE_SHEET_ID",
+  "WHATSAPP_TOKEN", "WHATSAPP_PHONE_NUMBER_ID", "WHATSAPP_APP_SECRET", "WHATSAPP_VERIFY_TOKEN",
+  "TELEGRAM_BOT_TOKEN", "TELEGRAM_WEBHOOK_SECRET", "SLACK_WEBHOOK_URL", "TEAMS_WEBHOOK_URL",
+  "GEMINI_API_KEY", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "TRACELOOP_ADMIN_TOKEN",
+  "CRON_SECRET",
+];
+
+/* read one environment entry out of the log: its text, and every variable it names.
+   A name there is upper case with at least one underscore, which keeps the entry's own
+   headings (WHAT, WHY, RESULT) out of the list. */
+const envEntry = (id) => {
+  const log = read("docs/INSTRUCTION-LOG.md");
+  const start = log.indexOf(id + " · ");
+  ok(start > -1, id + " heading present");
+  const rest = log.slice(start);
+  /* the heading sits between two rules, so look past the one right after it */
+  const body = rest.slice(rest.search(/\n={60,}/) + 1);
+  const end = body.search(/\n={60,}/);
+  const block = end === -1 ? body : body.slice(0, end);
+  const named = new Set([...block.matchAll(/\b([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)\b/g)].map((m) => m[1]));
+  return { block, named };
+};
+
+const noValues = (block, id) => {
+  for (const line of block.split("\n")) {
+    ok(!/=[A-Za-z0-9_\-]{12,}/.test(line), "no value may sit in " + id + ": " + line.trim());
+  }
+};
+
 export default [
   {
     id: "I1",
@@ -66,16 +99,8 @@ export default [
     run() {
       const env = read(".env.example");
       const documented = new Set([...env.matchAll(/^([A-Z][A-Z0-9_]+)=/gm)].map((m) => m[1]));
-      const core = [
-        "TRACELOOP_LANE", "TRACELOOP_AUTO_SEND", "TRACELOOP_COMPANY", "GOOGLE_SHEET_NAME",
-        "GOOGLE_CLIENT_ID", "GOOGLE_CLIENT_SECRET", "GOOGLE_REFRESH_TOKEN", "GOOGLE_SHEET_ID",
-        "WHATSAPP_TOKEN", "WHATSAPP_PHONE_NUMBER_ID", "WHATSAPP_APP_SECRET", "WHATSAPP_VERIFY_TOKEN",
-        "TELEGRAM_BOT_TOKEN", "TELEGRAM_WEBHOOK_SECRET", "SLACK_WEBHOOK_URL", "TEAMS_WEBHOOK_URL",
-        "GEMINI_API_KEY", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "TRACELOOP_ADMIN_TOKEN",
-        "CRON_SECRET",
-      ];
-      for (const name of core) ok(documented.has(name), ".env.example documents " + name);
-      eq(core.length, 21, "core variable count");
+      for (const name of CORE_VARS) ok(documented.has(name), ".env.example documents " + name);
+      eq(CORE_VARS.length, 21, "core variable count");
       /* nothing secret may carry a value in the example file */
       for (const line of env.split("\n")) {
         const m = line.match(/^([A-Z][A-Z0-9_]+)=(.*)$/);
@@ -130,25 +155,30 @@ export default [
     id: "I26",
     name: "the variables I26 reports on are the documented ones, and it carries no value",
     run() {
-      const log = read("docs/INSTRUCTION-LOG.md");
-      const start = log.indexOf("I26 · ");
-      ok(start > -1, "I26 heading present");
-      const rest = log.slice(start);
-      /* the heading sits between two rules, so look past the one right after it */
-      const body = rest.slice(rest.search(/\n={60,}/) + 1);
-      const end = body.search(/\n={60,}/);
-      const block = end === -1 ? body : body.slice(0, end);
-      /* a variable name here is upper case with at least one underscore, which keeps the
-         entry's own headings (WHAT, WHY, RESULT) out of the list */
-      const named = new Set([...block.matchAll(/\b([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)\b/g)].map((m) => m[1]));
+      const { block, named } = envEntry("I26");
       ok(named.size >= 15, "variables named in I26: " + named.size);
       const env = read(".env.example");
       for (const name of named) {
         includes(env, name + "=", "I26 names " + name + ", so .env.example must document it");
       }
-      for (const line of block.split("\n")) {
-        ok(!/=[A-Za-z0-9_\-]{12,}/.test(line), "no value may sit in I26: " + line.trim());
-      }
+      noValues(block, "I26");
+    },
+  },
+  {
+    id: "I27",
+    name: "the two environment readings together account for all 21 required names",
+    run() {
+      const first = envEntry("I26");
+      const second = envEntry("I27");
+      ok(second.named.size >= 5, "variables named in I27: " + second.named.size);
+      const seen = new Set([...first.named, ...second.named]);
+      const unaccounted = CORE_VARS.filter((name) => !seen.has(name));
+      ok(
+        unaccounted.length === 0,
+        "named in neither environment entry: " + unaccounted.join(", ")
+      );
+      noValues(first.block, "I26");
+      noValues(second.block, "I27");
     },
   },
   {

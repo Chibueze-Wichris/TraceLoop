@@ -54,7 +54,8 @@ I22  "Keep all the prices as UK prices…"             5a9a1cf   Starter, Pro, n
 I23  "The monthly and annual tabs are not switching…" 21d7040   two brand buttons, fresh files
 I24  "I am selling to a UK ONLY audience for now"   7933518   positioning sheet, page untouched
 I25  "So you'll add playwright tests from now on"    (this file) 45 checks, every entry covered
-I26  "Check the environment variables to see which one is missing"(this file) 13 set, 8 empty, 4 required
+I26  "Check the environment variables to see which one is missing"  (this file) 13 set, 8 empty, 4 required
+I27  "Check the environment variables to see which one is missing"  (this file) 14 set, 7 empty, 3 required
 
 
 ========================================================================
@@ -1214,6 +1215,70 @@ RESULT
   invariants and a single group cannot satisfy them.
 
 ========================================================================
+I27 · THE SAME QUESTION, ASKED AGAIN: WHAT THE SECOND READING FOUND
+========================================================================
+YOU SAID
+  "Check the environment variables to see which one is missing. Update the changelog to
+  show the changes to the environment variables and do not paraphrase this prompt but let
+  the log be about the environment variables added"
+
+  [The same message as I26, sent again, which is why this is a second reading rather than a
+  repeat of the first. Quoted as typed, with the same two spellings normalised and nothing
+  reworded: "ios" reads "is" and "cganges" reads "changes".]
+
+WHAT
+  No file in the site, the API or the tests changed for this reading. The same two sources
+  were read again, on a later state of the project: the live endpoint at
+  https://traceloop-night.vercel.app/api/health and the traceloop-night variable list in
+  Vercel.
+
+  One name was added since I26, and it was the one I26 named as the blocker:
+
+    GOOGLE_SHEET_ID            ADDED     edited in Vercel, and the sheets flag on the
+                                         endpoint has gone from false to true because of it
+
+  The state now, 14 of the 21 required names carrying a value. The thirteen from I26 are
+  unchanged, and this entry does not repeat them: TRACELOOP_LANE, TRACELOOP_AUTO_SEND,
+  TRACELOOP_COMPANY, GOOGLE_SHEET_NAME, TRACELOOP_ADMIN_TOKEN, CRON_SECRET,
+  GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET, GOOGLE_REFRESH_TOKEN, WHATSAPP_VERIFY_TOKEN,
+  TELEGRAM_BOT_TOKEN, TELEGRAM_WEBHOOK_SECRET and SLACK_WEBHOOK_URL, plus GOOGLE_SHEET_ID.
+
+  Seven are still empty. Three of them are required and all three are in the same group:
+
+    WHATSAPP_PHONE_NUMBER_ID   REQUIRED   the Cloud API number id, not the phone number
+    WHATSAPP_TOKEN             REQUIRED   the permanent system user token
+    WHATSAPP_APP_SECRET        REQUIRED   the signature check on every incoming message
+    TEAMS_WEBHOOK_URL          optional
+    GEMINI_API_KEY             optional
+    SUPABASE_URL               optional
+    SUPABASE_SERVICE_ROLE_KEY  optional, and only ever as a pair with SUPABASE_URL
+
+  The endpoint agrees, and now says more than it did. On the live site at commit a691dac:
+  mode production, gmail true, sheets true, telegram true, slack true, adminAuth true,
+  cronAuth true; whatsapp false, teams false, gemini false, supabase false.
+
+  One consequence worth recording, because it looks like progress and is not. The WhatsApp
+  webhook now answers Meta's verification call, since that call only checks the verify
+  token and that token is in place. It will still refuse a real message: the handler checks
+  Meta's signature against WHATSAPP_APP_SECRET first and answers "no_app_secret" without it.
+  So Meta can be pointed at the site and told the URL is verified while nothing the driver
+  sends will be processed, until the app secret lands.
+
+WHY
+  Your words again: "which one is missing", and the reason a second reading earns its own
+  entry is that the first one's answer has changed. A note that says "the sheet id is
+  missing" is wrong the moment the sheet id is added, and a reader cannot tell whether the
+  note or the setup is out of date. Two dated readings fix that: I26 is what was true then,
+  I27 is what is true now, and the difference between them is the work you did.
+
+RESULT
+  PASS as a reading. 14 of 21 in, 7 out, 3 required left and all three in the WhatsApp
+  group. Nothing was built, nothing was deployed, and the page, the API, the tests and the
+  guide are unchanged. The suite is 47 checks, 47 passing, with the new check that the two
+  environment readings together name all 21 required variables: an accounting where a name
+  is quietly dropped from both readings fails the run.
+
+========================================================================
 THE CHANGE LEDGER, IN ORDER
 ========================================================================
   97dafda  2026-12-28  initial commit, the empty repo
@@ -1244,6 +1309,7 @@ THE CHANGE LEDGER, IN ORDER
   a691dac  2026-12-29  Tests: Playwright, API and repo checks, one per entry
   (this file) 2026-12-29 Log: the test suite, its results and the deployment
   (this file) 2026-12-29 Log: which environment variables are in, and which are missing
+  (this file) 2026-12-29 Log: the second environment reading, sheet id in
 
 Deployments, in order:
   dpl_BhoXvU44iiqvhayCptQuzic4cN5o  bb617eb
