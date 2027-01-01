@@ -127,6 +127,31 @@ export default [
     },
   },
   {
+    id: "I26",
+    name: "the variables I26 reports on are the documented ones, and it carries no value",
+    run() {
+      const log = read("docs/INSTRUCTION-LOG.md");
+      const start = log.indexOf("I26 · ");
+      ok(start > -1, "I26 heading present");
+      const rest = log.slice(start);
+      /* the heading sits between two rules, so look past the one right after it */
+      const body = rest.slice(rest.search(/\n={60,}/) + 1);
+      const end = body.search(/\n={60,}/);
+      const block = end === -1 ? body : body.slice(0, end);
+      /* a variable name here is upper case with at least one underscore, which keeps the
+         entry's own headings (WHAT, WHY, RESULT) out of the list */
+      const named = new Set([...block.matchAll(/\b([A-Z][A-Z0-9]*(?:_[A-Z0-9]+)+)\b/g)].map((m) => m[1]));
+      ok(named.size >= 15, "variables named in I26: " + named.size);
+      const env = read(".env.example");
+      for (const name of named) {
+        includes(env, name + "=", "I26 names " + name + ", so .env.example must document it");
+      }
+      for (const line of block.split("\n")) {
+        ok(!/=[A-Za-z0-9_\-]{12,}/.test(line), "no value may sit in I26: " + line.trim());
+      }
+    },
+  },
+  {
     id: "I14",
     name: "every log entry is atomic: YOU SAID, WHAT, WHY, RESULT",
     run() {

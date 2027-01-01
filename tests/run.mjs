@@ -126,11 +126,16 @@ async function main() {
 
     /* two checks on the log itself: the summary and the entry headings must agree, and
        every entry must have at least one check carrying its number, or the entry is an
-       untested claim */
+       untested claim. Both are whole-suite invariants, so a single group cannot satisfy
+       them and they only run on a full run. */
+    const wholeRun = chosen.length === GROUPS.length;
     const log = await fs.readFile(path.join(ROOT, "docs", "INSTRUCTION-LOG.md"), "utf8");
+    if (!wholeRun) {
+      console.log("  (the two log checks are whole-suite and only run without --only)");
+    }
     const entries = [...log.matchAll(/^I(\d+) · /gm)].map((m) => "I" + m[1]);
 
-    await suite.check("I17", "the glance list and the entry headings agree", () => {
+    if (wholeRun) await suite.check("I17", "the glance list and the entry headings agree", () => {
       ok(entries.length >= 24, "entries in the log: " + entries.length);
       const glance = log.slice(log.indexOf("AT A GLANCE"), log.indexOf("\nI1 · "));
       const listed = [...glance.matchAll(/^I(\d+)\s/gm)].map((m) => "I" + m[1]);
@@ -139,7 +144,7 @@ async function main() {
       eqList(numbers, numbers.map((_, i) => i + 1), "entries are numbered 1 to n with no gap");
     });
 
-    await suite.check("I25", "every entry in the changelog has at least one automated check", () => {
+    if (wholeRun) await suite.check("I25", "every entry in the changelog has at least one automated check", () => {
       /* this check is itself tagged I25, so it counts towards covering I25 */
       const tagged = new Set(["I25", ...suite.results.map((r) => r.id)]);
       const uncovered = entries.filter((id) => !tagged.has(id));
@@ -147,10 +152,9 @@ async function main() {
       console.log("  covered: " + entries.length + " entries, " + tagged.size + " distinct numbers used");
     });
 
-    counts.log = [
-      suite.results.slice(-2).filter((r) => r.ok).length,
-      2,
-    ];
+    if (wholeRun) {
+      counts.log = [suite.results.slice(-2).filter((r) => r.ok).length, 2];
+    }
 
     if (ctx._page) await ctx._page.close();
     if (context) await context.close();

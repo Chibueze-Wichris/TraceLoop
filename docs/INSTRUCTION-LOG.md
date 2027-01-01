@@ -54,6 +54,7 @@ I22  "Keep all the prices as UK prices…"             5a9a1cf   Starter, Pro, n
 I23  "The monthly and annual tabs are not switching…" 21d7040   two brand buttons, fresh files
 I24  "I am selling to a UK ONLY audience for now"   7933518   positioning sheet, page untouched
 I25  "So you'll add playwright tests from now on"    (this file) 45 checks, every entry covered
+I26  "Check the environment variables to see which one is missing"(this file) 13 set, 8 empty, 4 required
 
 
 ========================================================================
@@ -1124,6 +1125,95 @@ RESULT
   environment variables are untouched.
 
 ========================================================================
+I26 · WHICH ENVIRONMENT VARIABLES ARE IN, AND WHICH ONE IS MISSING
+========================================================================
+YOU SAID
+  "Check the environment variables to see which one is missing. Update the changelog to
+  show the changes to the environment variables and do not paraphrase this prompt but let
+  the log be about the environment variables added"
+
+  [Quoted as typed, with two spellings normalised and nothing reworded: "ios" reads "is",
+  and "cganges" reads "changes". This entry is about the environment variables, as you
+  asked, and not about the keys guide, the page or the tests.]
+
+WHAT
+  Nothing in the repository changed for this reading. Two sources were read and compared
+  against the 21 names that must be filled in:
+
+    the live endpoint, https://traceloop-night.vercel.app/api/health, which reports a
+    boolean per capability and never a value
+    the traceloop-night variable list in Vercel, which shows which rows have been edited
+    since they were created and hides every value behind the sensitive flag
+
+  Thirteen of the 21 required names carry a value now, counting the four plain settings
+  that were filled in when they were made:
+
+    the four choices, unchanged since I9
+      TRACELOOP_LANE            uk
+      TRACELOOP_AUTO_SEND       off
+      TRACELOOP_COMPANY         Harding Freight
+      GOOGLE_SHEET_NAME         Loads
+    the two you invented in this sitting
+      TRACELOOP_ADMIN_TOKEN     set
+      CRON_SECRET               set
+    Google, three of the four
+      GOOGLE_CLIENT_ID          set
+      GOOGLE_CLIENT_SECRET      set
+      GOOGLE_REFRESH_TOKEN      set
+    WhatsApp, one of the four
+      WHATSAPP_VERIFY_TOKEN     set
+    Telegram, both
+      TELEGRAM_BOT_TOKEN        set
+      TELEGRAM_WEBHOOK_SECRET   set
+    alerts, one of the two
+      SLACK_WEBHOOK_URL         set
+
+  Eight names are still empty. Four of them are required, and one of those four is the
+  only thing standing between the loop and a working sheet:
+
+    GOOGLE_SHEET_ID            REQUIRED  the spreadsheet's own id, from its address bar
+    WHATSAPP_PHONE_NUMBER_ID   REQUIRED  the Cloud API number id, not the phone number
+    WHATSAPP_TOKEN             REQUIRED  the permanent system user token
+    WHATSAPP_APP_SECRET        REQUIRED  proves an incoming WhatsApp call really is Meta
+    TEAMS_WEBHOOK_URL          optional  only if you want Teams as well as Slack
+    GEMINI_API_KEY             optional  only if the fallback parser is switched on
+    SUPABASE_URL               optional  only if you want the audit trail
+    SUPABASE_SERVICE_ROLE_KEY  optional  with SUPABASE_URL, as a pair
+
+  The endpoint says the same thing from its side, which is how the two readings were
+  checked against each other. On the live site at commit a691dac: mode production,
+  gmail true, telegram true, slack true, adminAuth true, cronAuth true; sheets false,
+  whatsapp false, teams false, gemini false, supabase false.
+
+  So the answer to your question is one name for the Google half and three for the
+  WhatsApp half. gmail being true already proves the three Google credentials you pasted
+  are accepted, because that flag needs all three; sheets being false can only be
+  GOOGLE_SHEET_ID, because it needs the sheet id plus the refresh token and the token is
+  already in place.
+
+WHY
+  Your reason, in your words: to know "which one is missing". The endpoint answers that for
+  ten capabilities and cannot answer it for three secrets that only a signed request would
+  prove, so the Vercel edit times were read beside it. The two together are conclusive: a
+  row edited in this sitting is filled, and a flag that is still false names the capability
+  that cannot work yet, while the four required names above account for every false flag on
+  the list.
+
+RESULT
+  PASS as a reading. No file in the site, the API or the tests was touched in that turn, and
+  nothing was deployed. Thirteen of the 21 required names carry a value and eight do not;
+  every false flag on the endpoint is accounted for by one of those eight, which is why the
+  two readings agree. The next two moves, in order: paste GOOGLE_SHEET_ID, which turns the
+  sheet capability true and unblocks the row; then the three WhatsApp values, which is the
+  longest remaining piece of setup and the only part that needs Meta's own console.
+
+  One check joined the suite with this entry, in tests/cases/repo.mjs: every variable named
+  in this block must be one .env.example documents, and no line of this block may carry a
+  value. The suite is 46 checks now, 46 passing, repo 14 of 14. That check is also the
+  reason the two whole-log checks no longer run under --only: they are whole-suite
+  invariants and a single group cannot satisfy them.
+
+========================================================================
 THE CHANGE LEDGER, IN ORDER
 ========================================================================
   97dafda  2026-12-28  initial commit, the empty repo
@@ -1153,6 +1243,7 @@ THE CHANGE LEDGER, IN ORDER
   (this file) 2026-12-29 The log: the twelfth change, the positioning sheet and README
   a691dac  2026-12-29  Tests: Playwright, API and repo checks, one per entry
   (this file) 2026-12-29 Log: the test suite, its results and the deployment
+  (this file) 2026-12-29 Log: which environment variables are in, and which are missing
 
 Deployments, in order:
   dpl_BhoXvU44iiqvhayCptQuzic4cN5o  bb617eb
