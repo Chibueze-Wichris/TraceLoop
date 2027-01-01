@@ -22,9 +22,25 @@ python3 -m http.server 4500        # then open http://localhost:4500
 npx serve .
 ```
 
+## Test it
+
+```bash
+npm install                  # once: playwright-core plus a bundled Chromium
+node tests/run.mjs           # 45 checks: repo, API, frontend, the log
+node tests/run.mjs --only api
+node scripts/test.mjs        # the 21 parser checks
+```
+
+Every check is tagged with the instruction it validates, so the suite re-measures what
+`docs/INSTRUCTION-LOG.md` recorded rather than trusting the note: the six acts, the price
+acts on both bases, the two buttons, the contrast, the API's refusals. A changelog entry
+with no check fails the run. The runner starts its own dev server, writes
+`lab/test-report.md`, and exits 1 on any failure. From now on a change ships with its
+Playwright and API checks in the same commit.
+
 ## Deploy
 
-The repo is a static site: no build step, no dependencies. On Vercel, import the repo with the framework set to Other and the build command `echo static-site-ready`, output directory `.`. `vercel.json` only adds a long cache header for the two fonts. Deployed as the `traceloop-night` project, production branch `arena/e00e6632-traceloop`.
+The site is static: no build step and no runtime dependencies. `package.json` exists for the test suite only, its two dev dependencies are never shipped, and no build script is defined. On Vercel, import the repo with the framework set to Other and the build command `echo static-site-ready`, output directory `.`. `vercel.json` adds the cache headers: no-cache for the page, revalidate for the css and js, a long immutable cache for the two fonts, no-store for the API. Deployed as the `traceloop-night` project, production branch `arena/e00e6632-traceloop`.
 
 The page also works from `file://`, since everything is relative and nothing is fetched at runtime apart from the two font files in `assets/fonts/`.
 

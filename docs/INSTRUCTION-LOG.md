@@ -1,7 +1,8 @@
 TRACELOOP · INSTRUCTION AND CHANGE LOG
 Branch arena/e00e6632-traceloop · built 29 December 2026
 Live: https://traceloop-night.vercel.app/ · production commit 21d7040, two brand buttons.
-This file is a docs-only change after it: it does not alter what the page renders.
+Everything after that commit leaves the page untouched: documentation, the test suite, and
+one API route's require paths (I25). Nothing the browser renders has changed since I23.
 
 HOW TO READ THIS
 One block per instruction, in the order you gave it. Your words come first, in a quote
@@ -52,6 +53,7 @@ I21  "No change the cards … monthly strictly or annual" d70b2ab two card sets,
 I22  "Keep all the prices as UK prices…"             5a9a1cf   Starter, Pro, no dollar signs
 I23  "The monthly and annual tabs are not switching…" 21d7040   two brand buttons, fresh files
 I24  "I am selling to a UK ONLY audience for now"   7933518   positioning sheet, page untouched
+I25  "So you'll add playwright tests from now on"    (this file) 45 checks, every entry covered
 
 
 ========================================================================
@@ -1012,6 +1014,107 @@ RESULT
 
 
 ========================================================================
+I25 · PLAYWRIGHT AND API TESTS, FROM NOW ON, FOR THE WHOLE LOG
+========================================================================
+YOU SAID
+  "So you'll add playwright tests from now on for the frontend and API tests. Add the
+  tests for the full changelog in the root to validate every change passes the result.
+  Add it as a new update in the changelog and give me the test results as well as the
+  updated changelog"
+
+  [The whole of this file was pasted under that sentence. The sentence is the
+  instruction, quoted as typed, capitals included.]
+
+WHAT
+  tests/, 45 checks in three case files and one runner. No test framework and no globals:
+  a small harness gives ok, eq, includes, excludes and matches, and every check is
+  declared with the I-number it validates, so the log becomes the specification.
+
+    tests/run.mjs             the runner: starts scripts/dev.mjs on a free port, runs the
+                              groups in order, prints one line per check, exits 1 on any
+                              failure, writes lab/test-report.md, and takes --only
+                              repo|api|frontend and --list
+    tests/cases/repo.mjs      13 checks that read files: no key, token or bearer in
+                              index.html, two font families, no em dash, the README live
+                              URL, the log committed and pointed at by the README, all 21
+                              variables in .env.example, the keys guide's 8 groups and 26
+                              names, every log entry atomic, entry numbering and the glance
+                              list agreeing, the verbatim rule in RULES, ?v= asset versions
+                              with the vercel.json cache headers, every relative require in
+                              api/ and lib/ resolving, docs/POSITIONING.md against the
+                              prices on the page
+    tests/cases/api.mjs       11 checks against the live dev server with test values for
+                              the four secrets: health, booleans only, the Polish message
+                              parsed to 19:26 auto pl, 405 and 400, loads 401 then 200,
+                              approve 401 and 409, autoSend false, chase 401 then 200,
+                              WhatsApp verify 200 and 403, Telegram and an unsigned
+                              WhatsApp post refused
+    tests/cases/frontend.mjs  18 checks in Chromium through playwright-core: the six acts,
+                              the rail's six stops and a jump, no horizontal overflow at
+                              1920, 1440, 1280, 1024 and 390, the sandbox parsing a
+                              preset, reduced motion, the split only in the loop act, the
+                              head's single answer panel, six card actions each naming its
+                              plan for a screen reader, the seller's ledger and the board
+                              gone, three cards per set, equal bands and chips, yearly on
+                              load, one basis per tab in both directions, zero dollar
+                              signs, two buttons at least 44px that say which is on, the
+                              arrow keys and one tab stop, contrast at least 4.5:1, and
+                              approve disabled until there is a draft
+    tests/lib/server.mjs      a dev server of its own on a free port, with secrets that
+                              exist inside the test process and nowhere else
+    tests/lib/browser.mjs     playwright-core driving the Chromium that @sparticuz ships,
+                              or CHROME_PATH when there is a desktop Chrome to hand
+    tests/lib/harness.mjs     the assertions, and the rule that a check names its entry
+
+  Three more checks sit outside those files: one run-wide check that no console error or
+  page error happened anywhere in the browser, one that the glance list and the entry
+  headings agree and are numbered 1 to n with no gap, and one that every heading has at
+  least one check carrying its number, so an entry added without a test fails the suite.
+
+  package.json is new and adds nothing to the site: private, no build script, two dev
+  dependencies (playwright-core, @sparticuz/chromium), and the scripts test, test:api,
+  test:frontend and test:unit. README gains a Test it section. docs/PRODUCTION.md gains
+  tests/ in "What is where" and the run commands beside scripts/test.mjs.
+
+  Writing the checks turned up two real defects. Both are fixed in this commit:
+
+    api/cron/chase.js required ../lib/pipeline.js, ../lib/auth.js and ../lib/http.js.
+    From api/cron/ those resolve to api/lib/, which does not exist, so POST
+    /api/cron/chase threw on its first call and answered 500. The three paths now read
+    ../../lib/, and a repo check resolves every relative require in api/ and lib/ so the
+    next one of these fails in a test run instead of in front of a customer.
+    package.json first carried "type": "module". That made every api/*.js an ES module
+    and took /api/health down with "require is not defined", which is exactly the kind of
+    change that looks harmless and breaks production. The field is gone: api/ and lib/
+    are CommonJS and tests/ is .mjs, which needs no flag.
+
+  Two of my own assumptions were also wrong and the checks caught them: the price act has
+  no split grid at all, the loop act is the only one left, and the head is not a .stage,
+  it is one hero__answer panel. The checks were written to the page as it is, not to the
+  note.
+
+WHY
+  You asked for tests now and for every change after this one, and for the tests to cover
+  the whole log rather than a sample. Every RESULT line in this file was measured by hand
+  on the machine that built the change. A note cannot fail; a check can. Tagging each check
+  with its entry number makes this file the specification the suite runs against, so a
+  silent regression shows up as a red line with an I-number beside it, and the log stops
+  being a description of work that has quietly drifted from the work.
+
+RESULT
+  PASS. 45 of 45 checks pass in 62 seconds on the machine that wrote them:
+
+    repo      13/13
+    api       11/11
+    frontend  19/19   (18 in the file plus the run-wide console check)
+    log        2/2    (the log agrees with itself, every entry is covered)
+
+  scripts/test.mjs still reports 21 passed, 0 failed. Nothing the browser renders changed:
+  index.html, assets/, shared/ and vercel.json are byte for byte what they were at
+  21d7040, so the page on screen is the page from I23. The only runtime file touched is
+  api/cron/chase.js, whose three require paths now point at lib/.
+
+========================================================================
 THE CHANGE LEDGER, IN ORDER
 ========================================================================
   97dafda  2026-12-28  initial commit, the empty repo
@@ -1039,6 +1142,7 @@ THE CHANGE LEDGER, IN ORDER
   612212e  2026-12-29  Log: one market, three plans, with your words and the answers
   92bc21a  2026-12-29  Log: the switch that did not switch, with your words and answers
   (this file) 2026-12-29 The log: the twelfth change, the positioning sheet and README
+  (this file) 2026-12-29 Tests: Playwright, API and repo checks, one per entry
 
 Deployments, in order:
   dpl_BhoXvU44iiqvhayCptQuzic4cN5o  bb617eb
@@ -1079,6 +1183,10 @@ RULES FOR THIS LOG
   A rule about the log is never written up as a change to the site. Where one message did
   both, the change is the entry and the rule lands here.
   The log says what changed, why, and whether it passed. It does not grade the request.
+  From I25 on, every change arrives with its checks in the same commit: Playwright for what
+  the page does, API checks for what the server answers, and a repo check for anything
+  that only lives in a file. The suite fails if an entry has no check, so a change without
+  one cannot pass.
 
 
 ========================================================================

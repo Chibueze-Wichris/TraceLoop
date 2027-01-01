@@ -23,7 +23,8 @@ lib/store.js              the row: Google Sheets, or memory when unconfigured
 lib/providers/*.js        gmail, sheets, whatsapp, telegram, alerts, gemini
 lib/audit.js              optional Supabase event log
 scripts/dev.mjs           static page + api, one command, no dependencies
-scripts/test.mjs          21 checks, the ones that keep the page honest
+scripts/test.mjs          21 parser checks, the ones that keep the page honest
+tests/                    the suite: repo, API and Playwright frontend, one check per log entry
 scripts/google-auth.mjs   one-time OAuth, prints GOOGLE_REFRESH_TOKEN
 docs/supabase.sql         the audit table
 ```
@@ -37,7 +38,18 @@ same parser, from the same file. There is no second implementation to drift.
 cp .env.example .env.local     # leave it empty for the memory store
 node scripts/dev.mjs          # http://127.0.0.1:4501
 node scripts/test.mjs         # 21 passed, 0 failed
+npm install                   # once: playwright-core and a bundled Chromium
+node tests/run.mjs            # 45 checks: repo, API, frontend, the log
 ```
+
+`node tests/run.mjs` starts its own dev server on a free port with test values for the
+four secrets, drives the page in Chromium, and tags every check with the instruction it
+validates. `--only repo`, `--only api` or `--only frontend` runs one group; `--list`
+prints the checks without running them. It exits 1 if anything fails and writes the same
+table to `lab/test-report.md`. On a minimal Linux image the bundled Chromium needs
+`libnss3 libatk1.0-0 libatk-bridge2.0-0 libcups2 libdrm2 libxkbcommon0 libxcomposite1
+libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2`, or point `CHROME_PATH` at a Chrome
+you already have.
 
 Then:
 

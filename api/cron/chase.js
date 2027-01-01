@@ -4,9 +4,9 @@
 
 "use strict";
 
-const pipeline = require("../lib/pipeline.js");
-const auth = require("../lib/auth.js");
-const { json, readRaw, parseJson, method } = require("../lib/http.js");
+const pipeline = require("../../lib/pipeline.js");
+const auth = require("../../lib/auth.js");
+const { json, readRaw, parseJson, method } = require("../../lib/http.js");
 
 module.exports = async function handler(req, res) {
   const m = method(req);

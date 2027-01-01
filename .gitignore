@@ -6,3 +6,6 @@ lab/
 .env.*
 !.env.example
 .vercel
+
+# test dependencies, installed with npm install
+node_modules/
